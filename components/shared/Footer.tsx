@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const quickLinks = [
@@ -14,11 +15,15 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-2.5 text-lg font-bold text-ink">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
-                N
-              </span>
-              <span>CLB NDEC</span>
+            <div className="flex items-center gap-2.5 text-base font-bold text-ink">
+              <Image
+                src="/images/shared/logoclb.png.png"
+                alt="Logo CLB NDEC - Câu Lạc Bộ Kinh tế số"
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 rounded-lg object-contain"
+              />
+              <span>CLB NDEC - Câu Lạc Bộ Kinh tế số</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Cổng thông tin chính thức của Câu lạc bộ NDEC — nơi kết nối sinh viên,

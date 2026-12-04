@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -25,12 +26,17 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-ink"
+          className="flex min-w-0 items-center gap-2.5 text-sm font-bold tracking-tight text-ink sm:text-base"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-white shadow-xs">
-            N
-          </span>
-          <span>CLB NDEC</span>
+          <Image
+            src="/images/shared/logoclb.png.png"
+            alt="Logo CLB NDEC - Câu Lạc Bộ Kinh tế số"
+            width={40}
+            height={40}
+            className="h-9 w-9 shrink-0 rounded-xl object-contain"
+            priority
+          />
+          <span className="truncate">CLB NDEC - Câu Lạc Bộ Kinh tế số</span>
         </Link>
 
         {/* Menu máy tính */}
