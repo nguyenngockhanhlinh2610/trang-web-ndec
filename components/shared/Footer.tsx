@@ -49,16 +49,61 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold text-ink">Kết nối với CLB</h3>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
-              <li>Email: clbndec@example.edu.vn</li>
-              <li>Fanpage: Câu lạc bộ NDEC</li>
-              <li>Địa điểm sinh hoạt: Cập nhật sau</li>
+            <p className="mt-3 text-xs font-semibold tracking-wide text-primary uppercase">
+              CLB Kinh tế số, Khoa QTKD, Trường Đại học Nguyễn Tất Thành
+            </p>
+            <ul className="mt-2.5 space-y-2 text-sm text-muted">
+              <li>
+                📞 SĐT:{" "}
+                <a
+                  href="tel:0337960063"
+                  className="transition-colors hover:text-primary"
+                >
+                  0337960063
+                </a>{" "}
+                (Lương Nguyễn Gia Huy)
+              </li>
+              <li>
+                ✉️ Email:{" "}
+                <a
+                  href="mailto:2500011610@nttu.edu.vn"
+                  className="transition-colors hover:text-primary"
+                >
+                  2500011610@nttu.edu.vn
+                </a>
+              </li>
+              <li>
+                🚩 Địa chỉ: Tầng 1, 331 Đỗ Mười, Phường An Phú Đông, TP. Hồ Chí
+                Minh, Việt Nam
+              </li>
+              <li>
+                🌐 Website:{" "}
+                <a
+                  href="https://fba.ntt.edu.vn/sinh-vien/clb-kinh-te-so/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-all transition-colors hover:text-primary"
+                >
+                  fba.ntt.edu.vn/sinh-vien/clb-kinh-te-so/
+                </a>
+              </li>
+              <li>
+                🌟 Fanpage:{" "}
+                <a
+                  href="https://www.facebook.com/CLBKinhTeSoNTTU/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-all transition-colors hover:text-primary"
+                >
+                  facebook.com/CLBKinhTeSoNTTU/
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted">
-          © {new Date().getFullYear()} CLB NDEC. Dự án phát triển bởi nhóm 5 thành viên.
+          © {new Date().getFullYear()} CLB NDEC — Câu Lạc Bộ Kinh tế số.
         </div>
       </div>
     </footer>
