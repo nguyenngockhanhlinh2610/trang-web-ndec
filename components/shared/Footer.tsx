@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const quickLinks = [
@@ -14,11 +15,15 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-2.5 text-lg font-bold text-ink">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
-                N
-              </span>
-              <span>CLB NDEC</span>
+            <div className="flex items-center gap-2.5 text-base font-bold text-ink">
+              <Image
+                src="/images/shared/logoclb.png.png"
+                alt="Logo CLB NDEC - Câu Lạc Bộ Kinh tế số"
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 rounded-lg object-contain"
+              />
+              <span>CLB NDEC - Câu Lạc Bộ Kinh tế số</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Cổng thông tin chính thức của Câu lạc bộ NDEC — nơi kết nối sinh viên,
@@ -44,16 +49,61 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold text-ink">Kết nối với CLB</h3>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
-              <li>Email: clbndec@example.edu.vn</li>
-              <li>Fanpage: Câu lạc bộ NDEC</li>
-              <li>Địa điểm sinh hoạt: Cập nhật sau</li>
+            <p className="mt-3 text-xs font-semibold tracking-wide text-primary uppercase">
+              CLB Kinh tế số, Khoa QTKD, Trường Đại học Nguyễn Tất Thành
+            </p>
+            <ul className="mt-2.5 space-y-2 text-sm text-muted">
+              <li>
+                📞 SĐT:{" "}
+                <a
+                  href="tel:0337960063"
+                  className="transition-colors hover:text-primary"
+                >
+                  0337960063
+                </a>{" "}
+                (Lương Nguyễn Gia Huy)
+              </li>
+              <li>
+                ✉️ Email:{" "}
+                <a
+                  href="mailto:2500011610@nttu.edu.vn"
+                  className="transition-colors hover:text-primary"
+                >
+                  2500011610@nttu.edu.vn
+                </a>
+              </li>
+              <li>
+                🚩 Địa chỉ: Tầng 1, 331 Đỗ Mười, Phường An Phú Đông, TP. Hồ Chí
+                Minh, Việt Nam
+              </li>
+              <li>
+                🌐 Website:{" "}
+                <a
+                  href="https://fba.ntt.edu.vn/sinh-vien/clb-kinh-te-so/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-all transition-colors hover:text-primary"
+                >
+                  fba.ntt.edu.vn/sinh-vien/clb-kinh-te-so/
+                </a>
+              </li>
+              <li>
+                🌟 Fanpage:{" "}
+                <a
+                  href="https://www.facebook.com/CLBKinhTeSoNTTU/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-all transition-colors hover:text-primary"
+                >
+                  facebook.com/CLBKinhTeSoNTTU/
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted">
-          © {new Date().getFullYear()} CLB NDEC. Dự án phát triển bởi nhóm 5 thành viên.
+          © {new Date().getFullYear()} CLB NDEC — Câu Lạc Bộ Kinh tế số.
         </div>
       </div>
     </footer>
