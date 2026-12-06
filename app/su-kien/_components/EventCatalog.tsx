@@ -41,7 +41,7 @@ export function EventCatalog({ events }: EventCatalogProps) {
               onClick={() => setFilter(tab.value)}
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors ${
                 isActive
-                  ? "border-primary-border bg-primary-light text-primary"
+                  ? "border-primary-border bg-primary-light text-primary shadow-xs"
                   : "border-transparent bg-transparent text-muted hover:bg-surface-muted hover:text-ink"
               }`}
             >
@@ -49,7 +49,7 @@ export function EventCatalog({ events }: EventCatalogProps) {
               <span
                 className={`rounded-full px-2 py-0.5 text-xs ${
                   isActive
-                    ? "bg-surface text-primary"
+                    ? "bg-primary-border/60 text-primary"
                     : "bg-surface-muted text-muted"
                 }`}
               >
