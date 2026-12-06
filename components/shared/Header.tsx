@@ -29,25 +29,28 @@ export function Header() {
           className="flex min-w-0 items-center gap-2.5 text-sm font-bold tracking-tight text-ink sm:text-base"
         >
           <Image
-            src="/images/shared/logoclb.png.png"
-            alt="Logo CLB NDEC - Câu Lạc Bộ Kinh tế số"
-            width={40}
-            height={40}
-            className="h-9 w-9 shrink-0 rounded-xl object-contain"
+            src="/images/shared/logo-ndec.png"
+            alt="Logo NDEC - CÂU LẠC BỘ KINH TẾ SỐ"
+            width={44}
+            height={44}
+            className="h-10 w-10 shrink-0 object-contain"
             priority
           />
-          <span className="truncate">CLB NDEC - Câu Lạc Bộ Kinh tế số</span>
+          <span className="truncate">NDEC - CÂU LẠC BỘ KINH TẾ SỐ</span>
         </Link>
 
         {/* Menu máy tính */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Điều hướng chính">
+        <nav
+          className="hidden items-center gap-1 md:flex"
+          aria-label="Điều hướng chính"
+        >
           {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                 isActive(item.href)
-                  ? "bg-primary-light text-primary font-semibold"
+                  ? "bg-primary-light font-semibold text-primary"
                   : "text-muted hover:bg-surface-muted hover:text-ink"
               }`}
             >
@@ -84,14 +87,14 @@ export function Header() {
                 onClick={() => setMobileOpen(false)}
                 className={`rounded-xl px-4 py-2.5 text-sm font-medium ${
                   isActive(item.href)
-                    ? "bg-primary-light text-primary font-semibold"
+                    ? "bg-primary-light font-semibold text-primary"
                     : "text-muted hover:bg-surface-muted hover:text-ink"
                 }`}
               >
                 {item.label}
               </Link>
             ))}
-            <div className="mt-2 pt-2 border-t border-border">
+            <div className="mt-2 border-t border-border pt-2">
               <Button
                 href="/ung-tuyen"
                 className="w-full"
