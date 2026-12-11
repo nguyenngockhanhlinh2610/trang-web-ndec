@@ -3,6 +3,7 @@ import Link from "next/link";
 
 const quickLinks = [
   { href: "/", label: "Trang chủ" },
+  { href: "/gioi-thieu", label: "Giới thiệu" },
   { href: "/tin-tuc", label: "Tin tức" },
   { href: "/su-kien", label: "Sự kiện" },
   { href: "/cuoc-thi", label: "Cuộc thi" },
