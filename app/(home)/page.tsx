@@ -1,4 +1,5 @@
 import { Badge, Button, Section } from "@/components/shared";
+import { IntroSplash } from "./_components/IntroSplash";
 import { StatsStrip } from "./_components/StatsStrip";
 import { QuickPreviewSections } from "./_components/QuickPreviewSections";
 import { MemberCtaBanner } from "./_components/MemberCtaBanner";
@@ -6,6 +7,9 @@ import { MemberCtaBanner } from "./_components/MemberCtaBanner";
 export default function HomePage() {
   return (
     <>
+      {/* Màn hình mở đầu 3D hiển thị tên CLB, Khoa, Trường trước khi vào trang chủ */}
+      <IntroSplash />
+
       {/* Phần đầu (Hero): Ảnh nền 3D thiên hà, lời chào nổi bật, giới thiệu ngắn và 2 nút CTA */}
       <Section className="relative overflow-hidden bg-ink py-16 text-white md:py-24">
         <img
