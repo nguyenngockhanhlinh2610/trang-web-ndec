@@ -40,24 +40,19 @@ const coreValues = [
 
 const departments = [
   {
-    name: "Ban Chuyên môn",
-    description:
-      "Nghiên cứu học thuật, xây dựng nội dung workshop, chia sẻ kiến thức về kinh tế số, AI và dữ liệu.",
-  },
-  {
     name: "Ban Truyền thông",
     description:
-      "Lên ý tưởng nội dung, thiết kế ấn phẩm, quản lý Fanpage và lan tỏa hình ảnh của CLB đến sinh viên.",
+      "Lên ý tưởng nội dung, thiết kế ấn phẩm, quản lý Fanpage và lan tỏa hình ảnh, thông tin hoạt động của CLB đến sinh viên.",
   },
   {
     name: "Ban Sự kiện",
     description:
-      "Lên kế hoạch, điều phối và tổ chức các buổi talkshow, workshop, cuộc thi và hoạt động nội bộ.",
+      "Lên kế hoạch, điều phối và tổ chức các buổi talkshow, workshop, cuộc thi học thuật và hoạt động gắn kết thành viên.",
   },
   {
-    name: "Ban Đối ngoại",
+    name: "Ban Học thuật",
     description:
-      "Kết nối diễn giả, doanh nghiệp, nhà tài trợ và các CLB bạn trong và ngoài trường.",
+      "Nghiên cứu chuyên môn, xây dựng nội dung học tập, chia sẻ kiến thức về kinh tế số, AI, dữ liệu và hỗ trợ thí sinh dự thi.",
   },
 ];
 
@@ -139,13 +134,13 @@ export default function GioiThieuPage() {
         </div>
       </Section>
 
-      {/* Cơ cấu 4 Ban chuyên môn */}
+      {/* Cơ cấu 3 Ban chuyên môn */}
       <Section
-        title="Cơ cấu 4 Ban chuyên môn"
+        title="Cơ cấu 3 Ban chuyên môn"
         subtitle="Mỗi ban là một mảnh ghép quan trọng tạo nên sức mạnh tập thể của CLB NDEC."
         className="bg-surface"
       >
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-3">
           {departments.map((dept) => (
             <Card key={dept.name} hoverable>
               <div className="flex items-center gap-2.5">
