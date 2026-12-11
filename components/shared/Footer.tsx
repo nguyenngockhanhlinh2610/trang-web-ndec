@@ -18,8 +18,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-8 md:grid-cols-[1.15fr_0.55fr_1.5fr] lg:gap-10">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        <div className="grid items-start gap-6 md:grid-cols-[1.1fr_0.45fr_1.65fr] lg:gap-8">
           <div>
             <div className="flex items-center gap-2.5 text-base font-bold text-ink">
               <Image
@@ -29,20 +29,15 @@ export function Footer() {
                 height={40}
                 className="h-10 w-10 shrink-0 object-contain"
               />
-              <span>Mô tả Câu Lạc Bộ</span>
+              <span>Câu Lạc Bộ Kinh tế số - NDEC</span>
             </div>
-            <p className="mt-3 text-sm font-semibold text-ink">
-              Câu lạc bộ Kinh tế số (NDEC)
-            </p>
-            <p className="mt-1.5 text-justify text-sm leading-relaxed text-muted">
-              Trực thuộc Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất
-              Thành — NDEC là cộng đồng dành cho sinh viên yêu thích kinh tế số,
-              công nghệ, dữ liệu và đổi mới sáng tạo cùng học tập, trải nghiệm
-              và phát triển. Là nơi kết nối giữa doanh nghiệp và sinh viên, giúp
-              sinh viên được mở rộng kiến thức, giao lưu, học hỏi và có thêm
-              nhiều kinh nghiệm thực chiến. Xây dựng môi trường hoạt động năng
-              động, chuyên nghiệp, phát huy được năng lực cá nhân của mỗi sinh
-              viên.
+            <p className="mt-3 text-justify text-sm leading-relaxed text-muted">
+              Câu lạc bộ Kinh tế số (NDEC) trực thuộc Khoa Quản trị Kinh doanh,
+              Trường Đại học Nguyễn Tất Thành là cộng đồng dành cho sinh viên
+              yêu thích kinh tế số, công nghệ, dữ liệu và đổi mới sáng tạo cùng
+              học tập, trải nghiệm và phát triển. Xây dựng môi trường hoạt động
+              năng động, chuyên nghiệp, phát huy được năng lực cá nhân của mỗi
+              sinh viên.
             </p>
           </div>
 
@@ -125,9 +120,10 @@ export function Footer() {
                 <span aria-hidden="true" className="shrink-0">
                   🚩
                 </span>
-                <span>
-                  Địa chỉ: Tầng 1, 331 Đỗ Mười, Phường An Phú Đông, TP. Hồ Chí
-                  Minh, Việt Nam
+                <span className="lg:whitespace-nowrap">
+                  Địa chỉ: Tầng 1, 331 Đỗ Mười, Phường An Phú Đông,{" "}
+                  <span className="whitespace-nowrap">TP. Hồ Chí Minh</span>,
+                  Việt Nam
                 </span>
               </li>
               <li className="flex items-start gap-2">
@@ -166,7 +162,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted">
+        <div className="mt-6 border-t border-border pt-4 text-center text-xs text-muted">
           © {new Date().getFullYear()} NDEC — CÂU LẠC BỘ KINH TẾ SỐ.
         </div>
       </div>
