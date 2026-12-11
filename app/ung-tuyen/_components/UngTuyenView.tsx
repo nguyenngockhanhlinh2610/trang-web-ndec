@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock,
-  Handshake,
   Loader2,
   Megaphone,
   MessageSquare,
@@ -58,14 +57,13 @@ const PHONE_REGEX = /^(0|\+84)[0-9]{8,10}$/;
 
 function DepartmentIcon({ id }: { id: string }) {
   switch (id) {
-    case "chuyen-mon":
-      return <BookOpen className="h-5 w-5" />;
     case "truyen-thong":
       return <Megaphone className="h-5 w-5" />;
     case "su-kien":
       return <CalendarDays className="h-5 w-5" />;
+    case "hoc-thuat":
     default:
-      return <Handshake className="h-5 w-5" />;
+      return <BookOpen className="h-5 w-5" />;
   }
 }
 
@@ -322,13 +320,13 @@ export function UngTuyenView() {
         </div>
       </Section>
 
-      {/* PHẦN 2: GIỚI THIỆU CÁC BAN ĐANG TUYỂN (2 CỘT MÁY TÍNH, 1 CỘT ĐIỆN THOẠI) */}
+      {/* PHẦN 2: GIỚI THIỆU CÁC BAN ĐANG TUYỂN (3 CỘT MÁY TÍNH, 1 CỘT ĐIỆN THOẠI) */}
       <Section
         id="cac-ban"
         title="Các Ban đang tuyển thành viên"
         subtitle="Chọn một Ban phù hợp nhất với sở thích và định hướng phát triển của bạn. Bạn chưa có nhiều kinh nghiệm cũng đừng lo — chỉ cần tinh thần ham học hỏi!"
       >
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {DEPARTMENTS.map((dept) => {
             const isSelected = values.department === dept.name;
             return (
