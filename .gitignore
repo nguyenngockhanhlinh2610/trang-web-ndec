@@ -1,26 +1,18 @@
 # Dependencies
-/node_modules
-/.pnp
-.pnp.js
+node_modules/
 
-# Build outputs
-/.next/
-/out/
-/build
-/dist
+# Build output
+dist/
+dist-ssr/
 
-# Environment variables (Không bao giờ đưa lên GitHub)
+# Local env files
 .env
-.env*.local
+.env.local
+.env.*.local
 
-# Logs & Debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# OS & Editor
+# Editor / OS
 .DS_Store
 Thumbs.db
+*.local
+.vite/
 *.tsbuildinfo
-next-env.d.ts
