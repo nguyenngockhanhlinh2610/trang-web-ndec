@@ -36,12 +36,7 @@ export default function HomePage() {
               <Button href="/ung-tuyen" size="lg">
                 Ứng tuyển ngay
               </Button>
-              <Button
-                href="/su-kien"
-                variant="outline"
-                size="lg"
-                className="border-primary-border/50 bg-ink/40 text-white hover:border-primary-border hover:bg-primary/30 hover:text-white"
-              >
+              <Button href="/su-kien" variant="secondary" size="lg">
                 Khám phá sự kiện
               </Button>
             </div>
