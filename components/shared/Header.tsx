@@ -3,15 +3,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import {
+  CalendarDays,
+  Home,
+  LogIn,
+  Menu,
+  Newspaper,
+  Trophy,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 import { Button } from "./Button";
 
 const navLinks = [
-  { href: "/", label: "Trang chủ" },
-  { href: "/tin-tuc", label: "Tin tức" },
-  { href: "/su-kien", label: "Sự kiện" },
-  { href: "/cuoc-thi", label: "Cuộc thi" },
+  { href: "/", label: "Trang chủ", icon: Home },
+  { href: "/tin-tuc", label: "Tin tức", icon: Newspaper },
+  { href: "/su-kien", label: "Sự kiện", icon: CalendarDays },
+  { href: "/cuoc-thi", label: "Cuộc thi", icon: Trophy },
 ];
 
 export function Header() {
@@ -44,22 +52,27 @@ export function Header() {
           className="hidden items-center gap-1 md:flex"
           aria-label="Điều hướng chính"
         >
-          {navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-                isActive(item.href)
-                  ? "bg-primary-light font-semibold text-primary"
-                  : "text-muted hover:bg-surface-muted hover:text-ink"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navLinks.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  isActive(item.href)
+                    ? "bg-primary-light font-semibold text-primary"
+                    : "text-muted hover:bg-surface-muted hover:text-ink"
+                }`}
+              >
+                <Icon className="h-4 w-4 shrink-0" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
           <div className="ml-3">
-            <Button href="/ung-tuyen" size="sm">
-              Ứng tuyển CLB
+            <Button href="/dang-nhap" size="sm">
+              <LogIn className="h-4 w-4 shrink-0" />
+              <span>Đăng nhập</span>
             </Button>
           </div>
         </nav>
@@ -80,27 +93,32 @@ export function Header() {
       {mobileOpen && (
         <div className="border-t border-border bg-surface px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-1.5" aria-label="Menu di động">
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`rounded-xl px-4 py-2.5 text-sm font-medium ${
-                  isActive(item.href)
-                    ? "bg-primary-light font-semibold text-primary"
-                    : "text-muted hover:bg-surface-muted hover:text-ink"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium ${
+                    isActive(item.href)
+                      ? "bg-primary-light font-semibold text-primary"
+                      : "text-muted hover:bg-surface-muted hover:text-ink"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
             <div className="mt-2 border-t border-border pt-2">
               <Button
-                href="/ung-tuyen"
+                href="/dang-nhap"
                 className="w-full"
                 onClick={() => setMobileOpen(false)}
               >
-                Ứng tuyển thành viên CLB
+                <LogIn className="h-4 w-4 shrink-0" />
+                <span>Đăng nhập</span>
               </Button>
             </div>
           </nav>
