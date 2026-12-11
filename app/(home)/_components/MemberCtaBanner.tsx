@@ -13,8 +13,8 @@ export function MemberCtaBanner() {
               Sẵn sàng đồng hành cùng Câu lạc bộ Kinh tế Số?
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-primary-light sm:text-base">
-              Đăng ký gia nhập một trong bốn ban chuyên môn: Chuyên môn, Truyền thông,
-              Sự kiện hoặc Đối ngoại để rèn luyện kỹ năng thực chiến và mở rộng mạng lưới kết nối.
+              Đăng ký gia nhập một trong ba ban chuyên môn: Chuyên môn, Truyền thông
+              hoặc Sự kiện để rèn luyện kỹ năng thực chiến và mở rộng mạng lưới kết nối.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">

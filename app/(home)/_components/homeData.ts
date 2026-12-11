@@ -48,9 +48,9 @@ export const LATEST_NEWS: LatestNewsItem[] = [
     id: "news-2",
     tag: "Tuyển thành viên",
     date: "02/12/2026",
-    title: "Mở đơn tuyển thành viên Gen 8 cho 4 ban chuyên môn tại NDEC",
+    title: "Mở đơn tuyển thành viên Gen 8 cho 3 ban chuyên môn tại NDEC",
     summary:
-      "Cơ hội gia nhập Ban Chuyên môn, Ban Truyền thông, Ban Sự kiện và Ban Đối ngoại dành cho sinh viên yêu thích kinh tế số.",
+      "Cơ hội gia nhập Ban Chuyên môn, Ban Truyền thông và Ban Sự kiện dành cho sinh viên yêu thích kinh tế số.",
   },
   {
     id: "news-3",

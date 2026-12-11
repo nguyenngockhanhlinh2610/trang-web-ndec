@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 
 const VALID_DEPARTMENTS = [
-  "Ban Chuyên môn",
   "Ban Truyền thông",
   "Ban Sự kiện",
-  "Ban Đối ngoại",
+  "Ban Học thuật",
 ] as const;
 
 type DepartmentName = (typeof VALID_DEPARTMENTS)[number];
