@@ -32,9 +32,9 @@ export default function HomePage() {
               <span className="text-primary-border">kiến tạo giá trị số</span> cùng sinh viên NDEC
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-light/90 sm:text-lg">
-              Câu lạc bộ Kinh tế Số (NDEC) là cộng đồng học thuật và thực hành năng động,
-              nơi sinh viên cùng khám phá kinh tế số, phân tích dữ liệu, công nghệ tài chính
-              (Fintech) và phát triển dự án thực tế.
+              Trực thuộc Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành – NDEC là
+              cộng đồng dành cho sinh viên yêu thích kinh tế số, công nghệ, dữ liệu và đổi mới
+              sáng tạo cùng học tập, trải nghiệm và phát triển.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/ung-tuyen" size="lg">
