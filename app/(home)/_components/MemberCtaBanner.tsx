@@ -21,7 +21,8 @@ export function MemberCtaBanner() {
             <Button
               href="/ung-tuyen"
               size="lg"
-              className="bg-surface text-primary hover:bg-primary-light"
+              variant="secondary"
+              className="shadow-sm"
             >
               Ứng tuyển ngay
             </Button>
