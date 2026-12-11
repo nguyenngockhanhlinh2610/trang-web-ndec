@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   CalendarDays,
   Home,
+  Info,
   LogIn,
   Menu,
   Newspaper,
@@ -17,6 +18,7 @@ import { Button } from "./Button";
 
 const navLinks = [
   { href: "/", label: "Trang chủ", icon: Home },
+  { href: "/gioi-thieu", label: "Giới thiệu", icon: Info },
   { href: "/tin-tuc", label: "Tin tức", icon: Newspaper },
   { href: "/su-kien", label: "Sự kiện", icon: CalendarDays },
   { href: "/cuoc-thi", label: "Cuộc thi", icon: Trophy },
@@ -49,7 +51,7 @@ export function Header() {
 
         {/* Menu máy tính */}
         <nav
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-1 lg:flex"
           aria-label="Điều hướng chính"
         >
           {navLinks.map((item) => {
@@ -58,7 +60,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive(item.href)
                     ? "bg-primary-light font-semibold text-primary"
                     : "text-muted hover:bg-surface-muted hover:text-ink"
@@ -69,8 +71,8 @@ export function Header() {
               </Link>
             );
           })}
-          <div className="ml-3">
-            <Button href="/dang-nhap" size="sm">
+          <div className="ml-2 shrink-0">
+            <Button href="/dang-nhap" size="sm" className="whitespace-nowrap">
               <LogIn className="h-4 w-4 shrink-0" />
               <span>Đăng nhập</span>
             </Button>
@@ -81,7 +83,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg p-2 text-muted hover:bg-surface-muted hover:text-ink md:hidden"
+          className="inline-flex items-center justify-center rounded-lg p-2 text-muted hover:bg-surface-muted hover:text-ink lg:hidden"
           aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
           aria-expanded={mobileOpen}
         >
@@ -91,7 +93,7 @@ export function Header() {
 
       {/* Menu điện thoại */}
       {mobileOpen && (
-        <div className="border-t border-border bg-surface px-4 py-4 md:hidden">
+        <div className="border-t border-border bg-surface px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-1.5" aria-label="Menu di động">
             {navLinks.map((item) => {
               const Icon = item.icon;
