@@ -21,9 +21,103 @@ interface ApplyPayload {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^(0|\+84)[0-9]{8,10}$/;
+const DEFAULT_RECEIVER_EMAIL = "2500011610@nttu.edu.vn";
 
 function normalizeString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
+}
+
+function escapeHtml(input: string): string {
+  return input
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+interface ApplicationRecord {
+  applicationId: string;
+  submittedAt: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  schoolClassCohort: string;
+  department: string;
+  profileLink: string;
+  reason: string;
+}
+
+async function sendViaWeb3Forms(
+  accessKey: string,
+  data: ApplicationRecord
+): Promise<boolean> {
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      access_key: accessKey,
+      subject: `[NDEC] Đơn ứng tuyển mới - ${data.fullName} (${data.department})`,
+      from_name: "Cổng Ứng Tuyển CLB NDEC",
+      replyto: data.email,
+      "Mã đơn": data.applicationId,
+      "Họ và tên": data.fullName,
+      Email: data.email,
+      "Số điện thoại": data.phone,
+      "Trường / Lớp / Khóa": data.schoolClassCohort,
+      "Ban ứng tuyển": data.department,
+      "Link Facebook / CV": data.profileLink || "Không cung cấp",
+      "Lý do tham gia": data.reason,
+      "Thời gian gửi": data.submittedAt,
+    }),
+  });
+
+  if (!response.ok) return false;
+  const result = (await response.json()) as { success?: boolean };
+  return Boolean(result.success);
+}
+
+async function sendViaResend(
+  apiKey: string,
+  receiverEmail: string,
+  data: ApplicationRecord
+): Promise<boolean> {
+  const html = `
+    <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #0f172a;">
+      <h2 style="color: #1d4ed8;">Đơn ứng tuyển thành viên CLB NDEC mới</h2>
+      <p><strong>Mã đơn:</strong> ${escapeHtml(data.applicationId)}</p>
+      <p><strong>Thời gian gửi:</strong> ${escapeHtml(data.submittedAt)}</p>
+      <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;" />
+      <p><strong>Họ và tên:</strong> ${escapeHtml(data.fullName)}</p>
+      <p><strong>Email ứng viên:</strong> ${escapeHtml(data.email)}</p>
+      <p><strong>Số điện thoại:</strong> ${escapeHtml(data.phone)}</p>
+      <p><strong>Trường / Lớp / Khóa:</strong> ${escapeHtml(data.schoolClassCohort)}</p>
+      <p><strong>Ban ứng tuyển:</strong> ${escapeHtml(data.department)}</p>
+      <p><strong>Link Facebook / CV:</strong> ${escapeHtml(data.profileLink || "Không cung cấp")}</p>
+      <p><strong>Lý do muốn tham gia CLB:</strong></p>
+      <p style="background: #f8fafc; padding: 12px; border-radius: 8px; white-space: pre-line;">${escapeHtml(data.reason)}</p>
+    </div>
+  `;
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: process.env.RESEND_FROM_EMAIL || "CLB NDEC <onboarding@resend.dev>",
+      to: [receiverEmail],
+      reply_to: data.email,
+      subject: `[NDEC] Đơn ứng tuyển mới - ${data.fullName} (${data.department})`,
+      html,
+    }),
+  });
+
+  return response.ok;
 }
 
 export async function POST(request: Request) {
@@ -80,7 +174,10 @@ export async function POST(request: Request) {
     errors.department = "Ban bạn chọn không nằm trong danh sách đang tuyển.";
   }
 
-  if (profileLink && !/^(https?:\/\/|www\.|fb\.com|facebook\.com)/i.test(profileLink)) {
+  if (
+    profileLink &&
+    !/^(https?:\/\/|www\.|fb\.com|facebook\.com)/i.test(profileLink)
+  ) {
     errors.profileLink =
       "Đường dẫn nên bắt đầu bằng https:// hoặc link Facebook/CV hợp lệ.";
   }
@@ -102,14 +199,70 @@ export async function POST(request: Request) {
     );
   }
 
-  const submittedAt = new Date().toISOString();
+  const submittedAt = new Date().toLocaleString("vi-VN", {
+    timeZone: "Asia/Ho_Chi_Minh",
+  });
   const applicationId = `NDEC-${Date.now().toString(36).toUpperCase()}`;
+  const receiverEmail =
+    process.env.APPLY_RECEIVER_EMAIL || DEFAULT_RECEIVER_EMAIL;
+
+  const record: ApplicationRecord = {
+    applicationId,
+    submittedAt,
+    fullName,
+    email,
+    phone: compactPhone,
+    schoolClassCohort,
+    department,
+    profileLink,
+    reason,
+  };
+
+  const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY;
+  const resendKey = process.env.RESEND_API_KEY;
+
+  if (!web3formsKey && !resendKey) {
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          "Hệ thống gửi email chưa được cấu hình khóa API (WEB3FORMS_ACCESS_KEY hoặc RESEND_API_KEY). Vui lòng liên hệ Ban Quản trị CLB.",
+      },
+      { status: 503 }
+    );
+  }
+
+  try {
+    const sent = web3formsKey
+      ? await sendViaWeb3Forms(web3formsKey, record)
+      : await sendViaResend(resendKey!, receiverEmail, record);
+
+    if (!sent) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Không thể gửi email đơn ứng tuyển lúc này. Vui lòng thử lại sau ít phút.",
+        },
+        { status: 502 }
+      );
+    }
+  } catch {
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          "Có lỗi kết nối khi gửi đơn ứng tuyển. Vui lòng thử lại sau ít phút.",
+      },
+      { status: 502 }
+    );
+  }
 
   return NextResponse.json(
     {
       success: true,
       message:
-        "Gửi đơn ứng tuyển thành công! Cảm ơn bạn đã đăng ký tham gia Câu lạc bộ NDEC.",
+        "Gửi đơn ứng tuyển thành công! Thông tin của bạn đã được chuyển về email Ban Nhân sự CLB NDEC.",
       applicationId,
       submittedAt,
       data: {
