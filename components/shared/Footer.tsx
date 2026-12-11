@@ -17,17 +17,18 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2.5 text-base font-bold text-ink">
               <Image
-                src="/images/shared/logoclb.png.png"
-                alt="Logo CLB NDEC - Câu Lạc Bộ Kinh tế số"
-                width={36}
-                height={36}
-                className="h-9 w-9 shrink-0 rounded-lg object-contain"
+                src="/images/shared/logo-ndec.png"
+                alt="Logo NDEC - CÂU LẠC BỘ KINH TẾ SỐ"
+                width={40}
+                height={40}
+                className="h-10 w-10 shrink-0 object-contain"
               />
-              <span>CLB NDEC - Câu Lạc Bộ Kinh tế số</span>
+              <span>NDEC - CÂU LẠC BỘ KINH TẾ SỐ</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Cổng thông tin chính thức của Câu lạc bộ NDEC — nơi kết nối sinh viên,
-              chia sẻ kiến thức, tổ chức sự kiện và các cuộc thi học thuật.
+              Cổng thông tin chính thức của Câu lạc bộ Kinh tế số (NDEC) — nơi
+              kết nối sinh viên, chia sẻ kiến thức, tổ chức sự kiện và các cuộc
+              thi học thuật.
             </p>
           </div>
 
@@ -103,7 +104,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted">
-          © {new Date().getFullYear()} CLB NDEC — Câu Lạc Bộ Kinh tế số.
+          © {new Date().getFullYear()} NDEC — CÂU LẠC BỘ KINH TẾ SỐ.
         </div>
       </div>
     </footer>
