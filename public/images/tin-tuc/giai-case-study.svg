@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#eff6ff"/>
+  <circle cx="650" cy="90" r="110" fill="#bfdbfe" fill-opacity="0.45"/>
+  <rect x="96" y="76" width="608" height="298" rx="24" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="136" y="112" width="174" height="28" rx="14" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="223" y="131" text-anchor="middle" fill="#0284c7" font-family="system-ui, sans-serif" font-size="13" font-weight="700">CASE STUDY GUIDE</text>
+  <rect x="136" y="168" width="120" height="168" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="196" y="216" text-anchor="middle" fill="#1d4ed8" font-family="system-ui, sans-serif" font-size="28" font-weight="800">01</text>
+  <text x="196" y="248" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Xác định</text>
+  <text x="196" y="268" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="12">vấn đề</text>
+  <rect x="274" y="168" width="120" height="168" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="334" y="216" text-anchor="middle" fill="#1d4ed8" font-family="system-ui, sans-serif" font-size="28" font-weight="800">02</text>
+  <text x="334" y="248" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Phân tích</text>
+  <text x="334" y="268" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="12">dữ liệu</text>
+  <rect x="412" y="168" width="120" height="168" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="472" y="216" text-anchor="middle" fill="#0284c7" font-family="system-ui, sans-serif" font-size="28" font-weight="800">03</text>
+  <text x="472" y="248" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Đề xuất</text>
+  <text x="472" y="268" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="12">giải pháp</text>
+  <rect x="550" y="168" width="120" height="168" rx="14" fill="#1d4ed8"/>
+  <text x="610" y="216" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="28" font-weight="800">04</text>
+  <text x="610" y="248" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Trình bày</text>
+  <text x="610" y="268" text-anchor="middle" fill="#dbeafe" font-family="system-ui, sans-serif" font-size="12">thuyết phục</text>
+</svg>

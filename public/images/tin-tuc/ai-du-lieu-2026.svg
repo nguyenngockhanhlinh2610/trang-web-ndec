@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="120" y1="90" x2="680" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg1)"/>
+  <circle cx="670" cy="95" r="110" fill="#bfdbfe" fill-opacity="0.45"/>
+  <circle cx="120" cy="370" r="130" fill="#bfdbfe" fill-opacity="0.35"/>
+  <rect x="96" y="76" width="608" height="298" rx="24" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="132" y="114" width="144" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="204" y="133" text-anchor="middle" fill="#1d4ed8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">AI &amp; DỮ LIỆU</text>
+  <rect x="132" y="168" width="250" height="168" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="160" y="264" width="28" height="48" rx="6" fill="#93c5fd"/>
+  <rect x="202" y="232" width="28" height="80" rx="6" fill="#3b82f6"/>
+  <rect x="244" y="200" width="28" height="112" rx="6" fill="#1d4ed8"/>
+  <rect x="286" y="246" width="28" height="66" rx="6" fill="#0284c7"/>
+  <rect x="328" y="190" width="28" height="122" rx="6" fill="url(#accent1)"/>
+  <path d="M174 248 L216 218 L258 186 L300 226 L342 176" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="342" cy="176" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+  <rect x="412" y="168" width="256" height="74" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <circle cx="450" cy="205" r="18" fill="#1d4ed8"/>
+  <path d="M443 205 L448 210 L458 199" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="484" y="190" width="148" height="12" rx="6" fill="#1e40af" fill-opacity="0.85"/>
+  <rect x="484" y="212" width="108" height="10" rx="5" fill="#64748b" fill-opacity="0.4"/>
+  <rect x="412" y="262" width="256" height="74" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="434" y="284" width="170" height="12" rx="6" fill="#0f172a" fill-opacity="0.8"/>
+  <rect x="434" y="306" width="130" height="10" rx="5" fill="#64748b" fill-opacity="0.45"/>
+</svg>
