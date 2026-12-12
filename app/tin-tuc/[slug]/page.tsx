@@ -93,11 +93,11 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
         </p>
 
         <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-surface shadow-xs">
-          <div className="aspect-[16/9] max-h-[460px] w-full overflow-hidden bg-primary-light">
+          <div className="flex w-full items-center justify-center bg-surface">
             <img
               src={post.coverImage}
               alt={post.coverAlt}
-              className="h-full w-full object-cover"
+              className="max-h-[640px] w-full object-contain"
             />
           </div>
         </div>

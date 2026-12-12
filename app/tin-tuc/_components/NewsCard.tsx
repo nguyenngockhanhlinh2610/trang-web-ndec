@@ -13,12 +13,12 @@ export function NewsCard({ post }: NewsCardProps) {
     <Card hoverable className="group flex h-full flex-col overflow-hidden !p-0">
       <Link
         href={`/tin-tuc/${post.slug}`}
-        className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border bg-primary-light"
+        className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border bg-surface"
       >
         <img
           src={post.coverImage}
           alt={post.coverAlt}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
         />
         <div className="absolute top-3 left-3">
           <NewsCategoryBadge category={post.category} onImage />
