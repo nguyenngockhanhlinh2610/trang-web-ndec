@@ -7,6 +7,8 @@ const quickLinks = [
   { href: "/su-kien", label: "Sự kiện" },
   { href: "/cuoc-thi", label: "Cuộc thi" },
   { href: "/ung-tuyen", label: "Ứng tuyển thành viên" },
+  { href: "/dieu-le-clb", label: "Điều lệ CLB" },
+  { href: "/ve-nganh-kinh-te-so", label: "Về ngành Kinh tế số" },
 ];
 
 export function Footer() {
