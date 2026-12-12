@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { NEWS_CATEGORIES, type NewsCategory } from "@/content/posts";
+import { isNewsAdmin } from "@/content/posts/adminAuth";
 import {
   buildNewsPostFromInput,
   getAllNewsPostsAsync,
@@ -20,6 +21,13 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!(await isNewsAdmin())) {
+    return NextResponse.json(
+      { error: "Chỉ quản trị viên (Admin) mới có quyền đăng bài." },
+      { status: 401 }
+    );
+  }
+
   try {
     const body = (await request.json()) as {
       title?: string;

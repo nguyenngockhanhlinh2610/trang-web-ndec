@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Badge, Button, Card, Section } from "@/components/shared";
 import { NEWS_CATEGORIES } from "@/content/posts";
+import { isNewsAdmin } from "@/content/posts/adminAuth";
 import { getAllNewsPostsAsync } from "@/content/posts/store";
 import { NewsCatalog } from "./_components/NewsCatalog";
 import { NewsCategoryBadge } from "./_components/NewsCategoryBadge";
@@ -23,7 +24,10 @@ export const metadata: Metadata = {
 };
 
 export default async function TinTucPage() {
-  const posts = await getAllNewsPostsAsync();
+  const [posts, isAdmin] = await Promise.all([
+    getAllNewsPostsAsync(),
+    isNewsAdmin(),
+  ]);
   const featuredPost = posts.find((post) => post.featured) ?? posts[0];
 
   const stats = [
@@ -80,10 +84,12 @@ export default async function TinTucPage() {
             </p>
 
             <div className="mt-5 flex flex-wrap gap-3">
-              <Button href="/tin-tuc/quan-ly" variant="outline" size="sm">
-                Đăng bài &amp; Đồng bộ Facebook
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+              {isAdmin && (
+                <Button href="/tin-tuc/quan-ly" variant="outline" size="sm">
+                  Đăng bài &amp; Đồng bộ Facebook
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              )}
               <a
                 href="https://www.facebook.com/share/1LkGEVEFGj/?mibextid=wwXIfr"
                 target="_blank"

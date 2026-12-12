@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   CheckCircle2,
   Facebook,
+  LogOut,
   RefreshCw,
   Send,
   Settings2,
@@ -17,6 +19,7 @@ interface NewsStudioProps {
 }
 
 export function NewsStudio({ envConfigured }: NewsStudioProps) {
+  const router = useRouter();
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState<NewsCategory>("Hoạt động CLB");
   const [author, setAuthor] = useState("Ban Truyền thông NDEC");
@@ -155,8 +158,24 @@ export function NewsStudio({ envConfigured }: NewsStudioProps) {
     }
   };
 
+  const handleLogout = async () => {
+    await fetch("/api/tin-tuc/admin-auth", { method: "DELETE" });
+    router.refresh();
+  };
+
   return (
-    <div className="grid gap-8 lg:grid-cols-12">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary-border bg-surface px-5 py-3.5 shadow-xs">
+        <p className="text-sm font-medium text-ink">
+          Đang đăng nhập với quyền <span className="font-bold text-primary">Admin CLB NDEC</span>
+        </p>
+        <Button type="button" variant="outline" size="sm" onClick={handleLogout}>
+          <LogOut className="h-4 w-4" />
+          Đăng xuất Admin
+        </Button>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-12">
       <div className="lg:col-span-7">
         <Card>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -450,6 +469,7 @@ export function NewsStudio({ envConfigured }: NewsStudioProps) {
             </p>
           </div>
         </Card>
+      </div>
       </div>
     </div>
   );

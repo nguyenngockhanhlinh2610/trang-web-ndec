@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { Badge, Button, Section } from "@/components/shared";
+import { isNewsAdmin } from "@/content/posts/adminAuth";
+import { AdminLoginGate } from "../_components/AdminLoginGate";
 import { NewsStudio } from "../_components/NewsStudio";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +13,8 @@ export const metadata: Metadata = {
     "Đăng bài viết mới lên website NDEC và đồng bộ 2 chiều với Facebook Page.",
 };
 
-export default function TinTucQuanLyPage() {
+export default async function TinTucQuanLyPage() {
+  const isAdmin = await isNewsAdmin();
   const envConfigured = Boolean(
     process.env.FACEBOOK_PAGE_ID && process.env.FACEBOOK_PAGE_ACCESS_TOKEN
   );
@@ -26,7 +29,7 @@ export default function TinTucQuanLyPage() {
           </Button>
         </div>
 
-        <Badge variant="primary">Đồng bộ 2 chiều</Badge>
+        <Badge variant="primary">Chỉ dành cho Admin</Badge>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
           Đăng bài &amp; Liên kết{" "}
           <span className="text-primary">Facebook Page</span>
@@ -38,7 +41,11 @@ export default function TinTucQuanLyPage() {
       </Section>
 
       <Section>
-        <NewsStudio envConfigured={envConfigured} />
+        {isAdmin ? (
+          <NewsStudio envConfigured={envConfigured} />
+        ) : (
+          <AdminLoginGate />
+        )}
       </Section>
     </div>
   );

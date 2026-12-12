@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isNewsAdmin } from "@/content/posts/adminAuth";
 import {
   mapFacebookPostToNewsPost,
   readSyncedPosts,
@@ -15,6 +16,16 @@ interface GraphApiPost {
 }
 
 export async function POST(request: Request) {
+  if (!(await isNewsAdmin())) {
+    return NextResponse.json(
+      {
+        error:
+          "Chỉ quản trị viên (Admin) mới có quyền đồng bộ bài viết từ Facebook.",
+      },
+      { status: 401 }
+    );
+  }
+
   try {
     const body = (await request.json().catch(() => ({}))) as {
       facebookPageId?: string;
