@@ -31,6 +31,43 @@ export const NEWS_CATEGORIES: NewsCategory[] = [
 
 export const NEWS_POSTS: NewsPost[] = [
   {
+    slug: "onchain-campus-2-co-hoi-trong-nganh-kinh-te-so-le-ra-mat-clb-va-ky-ket-mou-hba",
+    title:
+      "Onchain Campus #2: Cơ hội trong ngành Kinh tế số (Lễ ra mắt CLB & Ký kết MOU với HBA)",
+    category: "Hoạt động CLB",
+    publishedAt: "03/07/2026",
+    readTime: "4 phút đọc",
+    author: "Khoa QTKD & CLB NDEC",
+    authorRole: "CLB NDEC x HBA x MEXC Ventures",
+    coverImage: "/images/tin-tuc/onchain-campus-2-chinh-thuc.jpg",
+    coverAlt:
+      "Poster sự kiện Onchain Campus #2: Cơ hội trong ngành Kinh tế số - Lễ ra mắt CLB NDEC và Ký kết MOU với HBA",
+    summary:
+      "13:00 – 17:00, Thứ Sáu 03/07/2026 tại Thư viện Lầu 3, Cơ sở An Phú Đông. Gồm Lễ ra mắt CLB NDEC, ký kết MOU với Chi hội Blockchain TP.HCM (HBA) và tọa đàm Blockchain, AI, nghề nghiệp Kinh tế số.",
+    highlights: [
+      "Thời gian tổ chức (theo lịch cập nhật): 13:00 – 17:00, Thứ Sáu 03/07/2026.",
+      "Địa điểm: Thư viện Lầu 3, Cơ sở An Phú Đông, Trường Đại học Nguyễn Tất Thành.",
+      "Lễ ra mắt CLB NDEC và ký kết hợp tác (MOU) với Chi hội Blockchain TP.HCM (HBA).",
+      "Tọa đàm chuyên đề về Blockchain, AI và cơ hội nghề nghiệp trong ngành Kinh tế số cùng HBA & MEXC Ventures.",
+    ],
+    content: [
+      "Chương trình Onchain Campus #2 với chủ đề 'Cơ hội trong ngành Kinh tế số' được phối hợp tổ chức bởi Khoa Quản trị Kinh doanh (QTKD), Câu lạc bộ Kinh tế Số NDEC cùng Chi hội Blockchain TP.HCM (HBA) và MEXC Ventures.",
+      "Theo thông báo điều chỉnh lịch mới nhất, sự kiện diễn ra vào khung giờ 13:00 – 17:00, Thứ Sáu ngày 03/07/2026 tại Thư viện Lầu 3, Cơ sở An Phú Đông.",
+      "Điểm nhấn của chương trình là Lễ ra mắt chính thức CLB NDEC và nghi thức ký kết Biên bản ghi nhớ hợp tác (MOU) với Chi hội Blockchain TP.HCM (HBA), mở ra nhiều cơ hội kết nối học thuật, thực tập và dự án thực tế cho sinh viên.",
+      "Bên cạnh đó, phiên tọa đàm chuyên sâu mang đến góc nhìn cập nhật về ứng dụng Blockchain, trí tuệ nhân tạo (AI) và lộ trình phát triển nghề nghiệp trong hệ sinh thái Kinh tế số.",
+      "Sau chương trình, CLB NDEC cũng đã gửi lời tri ân tới các đơn vị doanh nghiệp và diễn giả đồng hành thông qua video tổng kết trên Fanpage chính thức.",
+    ],
+    tags: [
+      "Onchain Campus #2",
+      "Lễ ra mắt CLB",
+      "MOU HBA",
+      "Blockchain & AI",
+      "MEXC Ventures",
+    ],
+    facebookPermalink:
+      "https://www.facebook.com/CLBKinhTeSoNTTU/posts/pfbid02m6Gx4pmAQbeYHRmfdD4VZgoqw2kZv8M9vBT1VjxPs7tLnuXEUyiBsCr2KLfaERZal",
+  },
+  {
     slug: "nttu-digital-economics-club-ndec-chinh-thuc-ra-mat-va-mo-dang-ky-thanh-vien",
     title:
       "[THÔNG BÁO] NTTU Digital Economics Club (NDEC) Chính thức ra mắt & Mở đăng ký thành viên",
