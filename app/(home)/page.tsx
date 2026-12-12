@@ -1,4 +1,5 @@
 import { Badge, Button, Section } from "@/components/shared";
+import { Cosmic3DCanvas } from "./_components/Cosmic3DCanvas";
 import { StatsStrip } from "./_components/StatsStrip";
 import { QuickPreviewSections } from "./_components/QuickPreviewSections";
 import { MemberCtaBanner } from "./_components/MemberCtaBanner";
@@ -6,16 +7,17 @@ import { MemberCtaBanner } from "./_components/MemberCtaBanner";
 export default function HomePage() {
   return (
     <>
-      {/* Phần đầu (Hero): Ảnh nền 3D thiên hà, lời chào nổi bật, giới thiệu ngắn và 2 nút CTA */}
+      {/* Phần đầu (Hero): Ảnh nền 3D thiên hà + lớp 3D tương tác theo chuột, lời chào và 2 nút CTA */}
       <Section className="relative overflow-hidden bg-ink py-16 text-white md:py-24">
         <img
           src="/images/trang-chu/hero-galaxy.jpg"
           alt="Hình nền 3D phong cách thiên hà của Câu lạc bộ Kinh tế Số NDEC"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
         />
+        <Cosmic3DCanvas />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/15"
+          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-ink/90 via-ink/60 to-ink/15"
         />
 
         <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
