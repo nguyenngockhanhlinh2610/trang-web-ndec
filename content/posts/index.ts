@@ -65,7 +65,7 @@ export const NEWS_POSTS: NewsPost[] = [
       "MEXC Ventures",
     ],
     facebookPermalink:
-      "https://www.facebook.com/CLBKinhTeSoNTTU/posts/pfbid02m6Gx4pmAQbeYHRmfdD4VZgoqw2kZv8M9vBT1VjxPs7tLnuXEUyiBsCr2KLfaERZal",
+      "https://www.facebook.com/share/p/19mhrt48Et/?mibextid=wwXIfr",
   },
   {
     slug: "nttu-digital-economics-club-ndec-chinh-thuc-ra-mat-va-mo-dang-ky-thanh-vien",
