@@ -434,7 +434,7 @@ export function NewsStudio({ envConfigured }: NewsStudioProps) {
                 : "Kéo bài mới từ Facebook Page"}
             </Button>
             <a
-              href="https://www.facebook.com/share/1LkGEVEFGj/?mibextid=wwXIfr"
+              href="https://www.facebook.com/CLBKinhTeSoNTTU"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"

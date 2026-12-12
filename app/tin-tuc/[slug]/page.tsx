@@ -168,6 +168,17 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
                   <Clock className="h-4 w-4 shrink-0 text-primary" />
                   <span>Thời gian đọc: {post.readTime}</span>
                 </div>
+                {post.facebookPermalink && (
+                  <a
+                    href={post.facebookPermalink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary-border bg-surface px-3.5 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary-light"
+                  >
+                    Xem bài viết gốc trên Facebook
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
 
               <div className="mt-6 rounded-xl border border-primary-border bg-primary-light/60 p-4">

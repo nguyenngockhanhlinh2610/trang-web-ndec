@@ -91,7 +91,7 @@ export default async function TinTucPage() {
                 </Button>
               )}
               <a
-                href="https://www.facebook.com/share/1LkGEVEFGj/?mibextid=wwXIfr"
+                href="https://www.facebook.com/CLBKinhTeSoNTTU"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary-light"

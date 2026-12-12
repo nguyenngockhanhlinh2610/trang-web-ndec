@@ -19,6 +19,7 @@ export interface NewsPost {
   highlights: string[];
   content: string[];
   tags: string[];
+  facebookPermalink?: string;
 }
 
 export const NEWS_CATEGORIES: NewsCategory[] = [
@@ -29,6 +30,41 @@ export const NEWS_CATEGORIES: NewsCategory[] = [
 ];
 
 export const NEWS_POSTS: NewsPost[] = [
+  {
+    slug: "nttu-digital-economics-club-ndec-chinh-thuc-ra-mat-va-mo-dang-ky-thanh-vien",
+    title:
+      "[THÔNG BÁO] NTTU Digital Economics Club (NDEC) Chính thức ra mắt & Mở đăng ký thành viên",
+    category: "Tuyển thành viên",
+    publishedAt: "07/05/2026",
+    readTime: "3 phút đọc",
+    author: "Ban Chủ nhiệm CLB NDEC",
+    authorRole: "NTTU Digital Economics Club",
+    coverImage: "/images/tin-tuc/ra-mat-clb-ndec.jpg",
+    coverAlt:
+      "Thông báo chính thức ra mắt NTTU Digital Economics Club (NDEC) và mở đăng ký thành viên",
+    featured: true,
+    summary:
+      "Công bố Quyết định thành lập số 813/QĐ-NTT, giới thiệu Ban Chủ nhiệm đầu tiên và mở form đăng ký thành viên.",
+    highlights: [
+      "Công bố chính thức Quyết định thành lập CLB Kinh tế Số NTTU số 813/QĐ-NTT.",
+      "Ra mắt Ban Chủ nhiệm đầu tiên đồng hành cùng sinh viên trong nhiệm kỳ mới.",
+      "Mở form đăng ký thành viên dành cho sinh viên yêu thích kinh tế số và công nghệ.",
+    ],
+    content: [
+      "Câu lạc bộ Kinh tế Số Trường Đại học Nguyễn Tất Thành – NTTU Digital Economics Club (NDEC) chính thức ra mắt theo Quyết định thành lập số 813/QĐ-NTT, đánh dấu bước khởi đầu cho một sân chơi học thuật và thực hành chuyên sâu về kinh tế số dành cho sinh viên.",
+      "Tại bài công bố ra mắt (được ghim trong mục Đáng chú ý trên Fanpage chính thức của CLB), NDEC trân trọng giới thiệu Ban Chủ nhiệm đầu tiên – những gương mặt tiên phong kết nối tri thức chuyên môn, hoạt động nghiên cứu và trải nghiệm doanh nghiệp.",
+      "Song song với sự kiện ra mắt, CLB chính thức mở form đăng ký thành viên để chào đón những bạn sinh viên năng động, đam mê chuyển đổi số, phân tích dữ liệu, thương mại điện tử và đổi mới sáng tạo cùng gia nhập đại gia đình NDEC.",
+    ],
+    tags: [
+      "Ra mắt CLB",
+      "813/QĐ-NTT",
+      "Tuyển thành viên",
+      "NTTU",
+      "NDEC",
+    ],
+    facebookPermalink:
+      "https://www.facebook.com/CLBKinhTeSoNTTU/posts/pfbid02aoDxGqdH1U4pxnNYxrdxuW76Se6ZzgE5ANLRLeLeFetQqpU5C666UUsu4Mx4Pzxhl",
+  },
   {
     slug: "ndec-khoi-dong-chuoi-chuyen-de-ai-va-du-lieu-2026",
     title:
@@ -41,7 +77,6 @@ export const NEWS_POSTS: NewsPost[] = [
     coverImage: "/images/tin-tuc/ai-du-lieu-2026.svg",
     coverAlt:
       "Minh họa chuỗi chuyên đề AI và Dữ liệu cho sinh viên của CLB NDEC năm 2026",
-    featured: true,
     summary:
       "Chuỗi workshop thực hành giúp thành viên tiếp cận phân tích dữ liệu thương mại điện tử và ứng dụng AI trong quản trị.",
     highlights: [
