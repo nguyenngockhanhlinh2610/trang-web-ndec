@@ -18,6 +18,7 @@ export function QuickPreviewSections() {
       {/* 1. Tin tức mới nhất */}
       <Section
         id="tin-tuc-moi"
+        className="bg-surface"
         title="Tin tức mới nhất"
         subtitle="Cập nhật nhanh các hoạt động nổi bật, thông báo tuyển thành viên và bài viết chuyên môn từ NDEC."
         action={
@@ -55,7 +56,7 @@ export function QuickPreviewSections() {
       {/* 2. Sự kiện sắp tới */}
       <Section
         id="su-kien-sap-toi"
-        className="bg-primary-light/35 border-y border-border"
+        className="border-y border-primary-border/60 bg-primary-light/45"
         title="Sự kiện sắp tới"
         subtitle="Tham gia workshop, talkshow và buổi chia sẻ thực chiến cùng chuyên gia trong ngành."
         action={
@@ -93,6 +94,7 @@ export function QuickPreviewSections() {
       {/* 3. Cuộc thi nổi bật */}
       <Section
         id="cuoc-thi-noi-bat"
+        className="bg-surface"
         title="Cuộc thi nổi bật"
         subtitle="Thử thách tư duy chiến lược, giải quyết bài toán thực tế và rinh giải thưởng hấp dẫn."
         action={
