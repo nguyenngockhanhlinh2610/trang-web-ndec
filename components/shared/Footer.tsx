@@ -1,8 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 const quickLinks = [
   { href: "/", label: "Trang chủ" },
+  { href: "/gioi-thieu", label: "Giới thiệu" },
   { href: "/tin-tuc", label: "Tin tức" },
   { href: "/su-kien", label: "Sự kiện" },
   { href: "/cuoc-thi", label: "Cuộc thi" },
@@ -12,100 +16,155 @@ const quickLinks = [
 ];
 
 export function Footer() {
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(true);
+
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-3">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        <div className="grid items-start gap-6 md:grid-cols-[1.1fr_0.45fr_1.65fr] lg:gap-8">
           <div>
             <div className="flex items-center gap-2.5 text-base font-bold text-ink">
               <Image
                 src="/images/shared/logo-ndec.png"
-                alt="Logo NDEC - CÂU LẠC BỘ KINH TẾ SỐ"
+                alt="Logo NDEC - Câu lạc bộ Kinh tế số"
                 width={40}
                 height={40}
                 className="h-10 w-10 shrink-0 object-contain"
               />
-              <span>NDEC - CÂU LẠC BỘ KINH TẾ SỐ</span>
+              <span>Câu Lạc Bộ Kinh tế số - NDEC</span>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Cổng thông tin chính thức của Câu lạc bộ Kinh tế số (NDEC) — nơi
-              kết nối sinh viên, chia sẻ kiến thức, tổ chức sự kiện và các cuộc
-              thi học thuật.
+            <p className="mt-3 text-justify text-sm leading-relaxed text-muted">
+              Câu lạc bộ Kinh tế số (NDEC) trực thuộc Khoa Quản trị Kinh doanh,
+              Trường Đại học Nguyễn Tất Thành là cộng đồng dành cho sinh viên
+              yêu thích kinh tế số, công nghệ, dữ liệu và đổi mới sáng tạo cùng
+              học tập, trải nghiệm và phát triển. Xây dựng môi trường hoạt động
+              năng động, chuyên nghiệp, phát huy được năng lực cá nhân của mỗi
+              sinh viên.
             </p>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold text-ink">Chuyên mục</h3>
-            <ul className="mt-3 space-y-2">
-              {quickLinks.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-muted transition-colors hover:text-primary"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="md:pt-1.5">
+            <button
+              type="button"
+              onClick={() => setIsCategoriesOpen((prev) => !prev)}
+              aria-expanded={isCategoriesOpen}
+              className="flex w-full items-center justify-between gap-2 text-left text-base font-semibold text-ink transition-colors hover:text-primary md:w-auto md:justify-start"
+            >
+              <span>Chuyên mục</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+                className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                  isCategoriesOpen ? "rotate-180" : "rotate-0"
+                }`}
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </button>
+            {isCategoriesOpen && (
+              <ul className="mt-3 space-y-2">
+                {quickLinks.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="text-sm text-muted transition-colors hover:text-primary"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold text-ink">Kết nối với CLB</h3>
-            <p className="mt-3 text-xs font-semibold tracking-wide text-primary uppercase">
+          <div className="md:pt-1.5">
+            <h3 className="text-base font-semibold text-ink">Kết nối với CLB</h3>
+            <p className="mt-3 text-xs font-semibold text-primary uppercase md:whitespace-nowrap">
               CLB Kinh tế số, Khoa QTKD, Trường Đại học Nguyễn Tất Thành
             </p>
             <ul className="mt-2.5 space-y-2 text-sm text-muted">
-              <li>
-                📞 SĐT:{" "}
-                <a
-                  href="tel:0337960063"
-                  className="transition-colors hover:text-primary"
-                >
-                  0337960063
-                </a>{" "}
-                (Lương Nguyễn Gia Huy)
+              <li className="flex items-start gap-2">
+                <span aria-hidden="true" className="shrink-0">
+                  📞
+                </span>
+                <span className="md:whitespace-nowrap">
+                  SĐT:{" "}
+                  <a
+                    href="tel:0337960063"
+                    className="transition-colors hover:text-primary"
+                  >
+                    0337960063
+                  </a>{" "}
+                  (Lương Nguyễn Gia Huy)
+                </span>
               </li>
-              <li>
-                ✉️ Email:{" "}
-                <a
-                  href="mailto:2500011610@nttu.edu.vn"
-                  className="transition-colors hover:text-primary"
-                >
-                  2500011610@nttu.edu.vn
-                </a>
+              <li className="flex items-start gap-2">
+                <span aria-hidden="true" className="shrink-0">
+                  ✉️
+                </span>
+                <span className="md:whitespace-nowrap">
+                  Email:{" "}
+                  <a
+                    href="mailto:2500011610@nttu.edu.vn"
+                    className="transition-colors hover:text-primary"
+                  >
+                    2500011610@nttu.edu.vn
+                  </a>
+                </span>
               </li>
-              <li>
-                🚩 Địa chỉ: Tầng 1, 331 Đỗ Mười, Phường An Phú Đông, TP. Hồ Chí
-                Minh, Việt Nam
+              <li className="flex items-start gap-2">
+                <span aria-hidden="true" className="shrink-0">
+                  🚩
+                </span>
+                <span className="lg:whitespace-nowrap">
+                  Địa chỉ: Tầng 1, 331 Đỗ Mười, Phường An Phú Đông,{" "}
+                  <span className="whitespace-nowrap">TP. Hồ Chí Minh</span>,
+                  Việt Nam
+                </span>
               </li>
-              <li>
-                🌐 Website:{" "}
-                <a
-                  href="https://fba.ntt.edu.vn/sinh-vien/clb-kinh-te-so/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="break-all transition-colors hover:text-primary"
-                >
-                  fba.ntt.edu.vn/sinh-vien/clb-kinh-te-so/
-                </a>
+              <li className="flex items-start gap-2">
+                <span aria-hidden="true" className="shrink-0">
+                  🌐
+                </span>
+                <span className="md:whitespace-nowrap">
+                  Website:{" "}
+                  <a
+                    href="https://fba.ntt.edu.vn/sinh-vien/clb-kinh-te-so/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-primary"
+                  >
+                    fba.ntt.edu.vn/sinh-vien/clb-kinh-te-so/
+                  </a>
+                </span>
               </li>
-              <li>
-                🌟 Fanpage:{" "}
-                <a
-                  href="https://www.facebook.com/CLBKinhTeSoNTTU/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="break-all transition-colors hover:text-primary"
-                >
-                  facebook.com/CLBKinhTeSoNTTU/
-                </a>
+              <li className="flex items-start gap-2">
+                <span aria-hidden="true" className="shrink-0">
+                  🌟
+                </span>
+                <span className="md:whitespace-nowrap">
+                  Fanpage:{" "}
+                  <a
+                    href="https://www.facebook.com/CLBKinhTeSoNTTU/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-primary"
+                  >
+                    facebook.com/CLBKinhTeSoNTTU/
+                  </a>
+                </span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-8 border-t border-border pt-6 text-center text-xs text-muted">
+        <div className="mt-6 border-t border-border pt-4 text-center text-xs text-muted">
           © {new Date().getFullYear()} NDEC — CÂU LẠC BỘ KINH TẾ SỐ.
         </div>
       </div>

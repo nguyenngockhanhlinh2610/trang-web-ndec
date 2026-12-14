@@ -45,18 +45,6 @@ export const RECRUITMENT_STEPS: RecruitmentStep[] = [
 
 export const DEPARTMENTS: DepartmentItem[] = [
   {
-    id: "chuyen-mon",
-    name: "Ban Chuyên môn",
-    shortTag: "Học thuật & Nghiên cứu",
-    summary:
-      "Trực tiếp nghiên cứu các chủ đề kinh tế số, xây dựng nội dung chuyên sâu cho bài viết, talkshow và bộ đề cuộc thi của CLB.",
-    highlights: [
-      "Nghiên cứu kiến thức kinh tế số, chuyển đổi số và công nghệ",
-      "Biên soạn tài liệu sinh hoạt chuyên môn & đề thi học thuật",
-      "Hỗ trợ cố vấn nội dung cho các sự kiện lớn của NDEC",
-    ],
-  },
-  {
     id: "truyen-thong",
     name: "Ban Truyền thông",
     shortTag: "Sáng tạo & Hình ảnh",
@@ -81,15 +69,15 @@ export const DEPARTMENTS: DepartmentItem[] = [
     ],
   },
   {
-    id: "doi-ngoai",
-    name: "Ban Đối ngoại",
-    shortTag: "Kết nối & Hợp tác",
+    id: "hoc-thuat",
+    name: "Ban Học thuật",
+    shortTag: "Nghiên cứu & Chuyên môn",
     summary:
-      "Là cầu nối giữa CLB NDEC với diễn giả, doanh nghiệp, nhà tài trợ và các câu lạc bộ đối tác trong và ngoài trường.",
+      "Trực tiếp nghiên cứu các chủ đề kinh tế số, xây dựng nội dung chuyên sâu cho bài viết, talkshow và bộ đề cuộc thi của CLB.",
     highlights: [
-      "Tìm kiếm, làm việc với nhà tài trợ và đối tác truyền thông",
-      "Liên hệ, mời diễn giả và khách mời chuyên gia cho chương trình",
-      "Chăm sóc và duy trì mối quan hệ hợp tác bền vững cho CLB",
+      "Nghiên cứu kiến thức kinh tế số, chuyển đổi số và công nghệ",
+      "Biên soạn tài liệu sinh hoạt chuyên môn & đề thi học thuật",
+      "Hỗ trợ cố vấn nội dung cho các sự kiện lớn của NDEC",
     ],
   },
 ];

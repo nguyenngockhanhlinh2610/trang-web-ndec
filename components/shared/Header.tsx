@@ -8,6 +8,7 @@ import {
   CalendarDays,
   GraduationCap,
   Home,
+  Info,
   LogIn,
   Menu,
   Newspaper,
@@ -20,6 +21,7 @@ import { Button } from "./Button";
 
 const navLinks = [
   { href: "/", label: "Trang chủ", icon: Home },
+  { href: "/gioi-thieu", label: "Giới thiệu", icon: Info },
   { href: "/tin-tuc", label: "Tin tức", icon: Newspaper },
   { href: "/su-kien", label: "Sự kiện", icon: CalendarDays },
   { href: "/cuoc-thi", label: "Cuộc thi", icon: Trophy },
@@ -60,7 +62,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           {/* Menu máy tính */}
           <nav
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-1 lg:flex"
             aria-label="Điều hướng chính"
           >
             {navLinks.map((item) => {
@@ -69,7 +71,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     isActive(item.href)
                       ? "bg-primary-light font-semibold text-primary"
                       : "text-muted hover:bg-surface-muted hover:text-ink"
@@ -80,8 +82,8 @@ export function Header() {
                 </Link>
               );
             })}
-            <div className="ml-3">
-              <Button href="/dang-nhap" size="sm">
+            <div className="ml-2 shrink-0">
+              <Button href="/dang-nhap" size="sm" className="whitespace-nowrap">
                 <LogIn className="h-4 w-4 shrink-0" />
                 <span>Đăng nhập</span>
               </Button>
@@ -106,7 +108,7 @@ export function Header() {
 
         {/* Menu thả xuống cho laptop/PC */}
         {menuOpen && (
-          <div className="absolute right-4 top-full z-50 mt-2 hidden w-64 rounded-2xl border border-border bg-surface p-2 shadow-lg sm:right-6 md:block lg:right-8">
+          <div className="absolute right-4 top-full z-50 mt-2 hidden w-64 rounded-2xl border border-border bg-surface p-2 shadow-lg sm:right-6 lg:right-8 lg:block">
             <nav className="flex flex-col gap-1" aria-label="Menu mở rộng">
               {drawerLinks.map((item) => {
                 const Icon = item.icon;
@@ -144,7 +146,7 @@ export function Header() {
 
       {/* Menu điện thoại */}
       {menuOpen && (
-        <div className="border-t border-border bg-surface px-4 py-4 md:hidden">
+        <div className="border-t border-border bg-surface px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-1.5" aria-label="Menu di động">
             {drawerLinks.map((item) => {
               const Icon = item.icon;
