@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Calendar,
+  ExternalLink,
   GraduationCap,
   MapPin,
   Trophy,
@@ -175,12 +176,25 @@ export function ContestCard({ contest }: ContestCardProps) {
           </div>
 
           <div className="mt-6 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-muted">
-              Đơn vị tổ chức:{" "}
-              <span className="font-semibold text-ink">
-                {contest.organizer}
-              </span>
-            </p>
+            <div className="space-y-1">
+              <p className="text-sm text-muted">
+                Đơn vị:{" "}
+                <span className="font-semibold text-ink">
+                  {contest.organizer}
+                </span>
+              </p>
+              {contest.postLinks[0] && (
+                <a
+                  href={contest.postLinks[0].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  {contest.postLinks[0].label}
+                </a>
+              )}
+            </div>
             <Button
               href={`/cuoc-thi/${contest.slug}`}
               variant={isOpen ? "primary" : isEnded ? "outline" : "secondary"}

@@ -22,6 +22,11 @@ export interface ContestRuleGroup {
   items: string[];
 }
 
+export interface ContestPostLink {
+  label: string;
+  url: string;
+}
+
 export interface ClubContest {
   slug: string;
   title: string;
@@ -37,6 +42,9 @@ export interface ClubContest {
   organizer: string;
   banner: string;
   bannerAlt: string;
+  galleryImage?: string;
+  galleryImageAlt?: string;
+  postLinks: ContestPostLink[];
   summary: string;
   introduction: string[];
   objectives: string[];
@@ -47,374 +55,246 @@ export interface ClubContest {
 
 export const CLUB_CONTESTS: ClubContest[] = [
   {
-    slug: "ndec-digital-economy-challenge-2026",
-    title: "NDEC Digital Economy Challenge 2026",
-    tagline: "Kiến tạo giải pháp chuyển đổi số cho doanh nghiệp Việt",
-    category: "Kinh tế số & Giải quyết tình huống",
-    status: "open",
-    season: "Mùa giải 2026",
-    totalPrize: "50.000.000 VNĐ",
-    registrationDeadline: "30/12/2026",
-    teamSize: "Đội 3 – 4 sinh viên",
-    eligibility: "Sinh viên các trường Đại học, Cao đẳng trên toàn quốc",
-    location: "Vòng loại Online & Chung kết tại Hội trường lớn B2",
-    organizer: "Câu lạc bộ Kinh tế Số NDEC",
-    banner: "/images/cuoc-thi/ndec-digital-economy-challenge-2026.jpg",
-    bannerAlt:
-      "Banner cuộc thi NDEC Digital Economy Challenge 2026 với chủ đề chuyển đổi số doanh nghiệp",
-    summary:
-      "Cuộc thi học thuật thường niên lớn nhất của CLB NDEC, nơi các đội thi phân tích bài toán thực tiễn từ doanh nghiệp và đề xuất chiến lược kinh tế số khả thi.",
-    introduction: [
-      "NDEC Digital Economy Challenge 2026 là sân chơi học thuật chuyên sâu dành cho sinh viên yêu thích lĩnh vực kinh tế số, thương mại điện tử, chiến lược kinh doanh và chuyển đổi số.",
-      "Trong mùa giải năm nay, các đội thi sẽ tiếp cận đề bài thực tế do doanh nghiệp đối tác đặt hàng, từ đó nghiên cứu thị trường, phân tích dữ liệu vận hành và xây dựng lộ trình chuyển đổi số toàn diện.",
-      "Xuyên suốt 3 vòng thi, thí sinh có cơ hội làm việc cùng đội ngũ cố vấn (Mentor) là các quản lý cấp cao, chuyên gia công nghệ và đại diện doanh nghiệp để hoàn thiện tư duy chiến lược lẫn kỹ năng thuyết trình.",
-    ],
-    objectives: [
-      "Ứng dụng kiến thức kinh tế số và phân tích dữ liệu vào tình huống kinh doanh thực tế.",
-      "Rèn luyện tư duy phản biện, làm việc nhóm và kỹ năng bảo vệ đề án trước Hội đồng Giám khảo.",
-      "Kết nối trực tiếp với mạng lưới doanh nghiệp đối tác và mở rộng cơ hội thực tập, việc làm.",
-      "Nhận giấy chứng nhận tham gia và thành tích chính thức từ Câu lạc bộ NDEC.",
-    ],
-    timeline: [
-      {
-        phase: "Vòng 0",
-        date: "01/12/2026 – 30/12/2026",
-        title: "Mở đơn đăng ký & Phổ biến đề bài",
-        description:
-          "Các đội thi đăng ký trực tuyến, xác nhận danh sách thành viên và tham dự buổi Information Day giải đáp đề thi.",
-        isCurrent: true,
-      },
-      {
-        phase: "Vòng 1",
-        date: "02/01/2027 – 12/01/2027",
-        title: "Vòng Sơ loại: Giải đề án trực tuyến",
-        description:
-          "Các đội nộp bản đề xuất chiến lược chuyển đổi số (tối đa 15 trang slide). Ban Giám khảo chọn ra Top 12 đội xuất sắc nhất.",
-      },
-      {
-        phase: "Vòng 2",
-        date: "16/01/2027 – 28/01/2027",
-        title: "Vòng Bán kết: Mentoring & Thuyết trình chuyên sâu",
-        description:
-          "Top 12 được ghép cặp cùng Mentor doanh nghiệp để hoàn thiện mô hình tài chính, kế hoạch triển khai và thi vấn đáp chọn Top 5.",
-      },
-      {
-        phase: "Vòng 3",
-        date: "07/02/2027",
-        title: "Đêm Chung kết & Trao giải",
-        description:
-          "Top 5 tranh tài trực tiếp trên sân khấu lớn qua 2 phần thi: Thuyết trình giải pháp và Phản biện trực tiếp cùng Ban Giám khảo.",
-      },
-    ],
-    prizes: [
-      {
-        rank: "Giải Nhất",
-        title: "Quán quân Digital Economy Challenge",
-        value: "20.000.000 VNĐ",
-        quantity: "01 giải",
-        featured: true,
-        benefits: [
-          "Hiện kim 20.000.000 VNĐ kèm Cúp vô địch và Giấy chứng nhận",
-          "Suất ưu tiên phỏng vấn thực tập tại doanh nghiệp đối tác",
-          "Học bổng khóa đào tạo Phân tích Dữ liệu Kinh doanh",
-        ],
-      },
-      {
-        rank: "Giải Nhì",
-        title: "Á quân cuộc thi",
-        value: "12.000.000 VNĐ",
-        quantity: "01 giải",
-        benefits: [
-          "Hiện kim 12.000.000 VNĐ kèm Kỷ niệm chương và Giấy chứng nhận",
-          "Buổi cố vấn nghề nghiệp 1-1 cùng Ban Giám khảo",
-          "Gói tài liệu chuyên sâu về Kinh tế Số",
-        ],
-      },
-      {
-        rank: "Giải Ba",
-        title: "Giải Ba chung cuộc",
-        value: "8.000.000 VNĐ",
-        quantity: "01 giải",
-        benefits: [
-          "Hiện kim 8.000.000 VNĐ kèm Kỷ niệm chương và Giấy chứng nhận",
-          "Quà tặng từ nhà tài trợ và CLB NDEC",
-        ],
-      },
-      {
-        rank: "Giải Phụ",
-        title: "Giải Khuyến khích & Đội thi Ấn tượng",
-        value: "10.000.000 VNĐ",
-        quantity: "02 giải (5.000.000 VNĐ/giải)",
-        benefits: [
-          "Dành cho 02 đội Top 5 còn lại và đội có phần thuyết trình được yêu thích nhất",
-          "Giấy chứng nhận thành tích và quà tặng từ Ban Tổ chức",
-        ],
-      },
-    ],
-    rules: [
-      {
-        title: "Đối tượng & Hình thức đội thi",
-        items: [
-          "Sinh viên đang theo học tại các trường Đại học, Cao đẳng trên toàn quốc (không giới hạn chuyên ngành).",
-          "Mỗi đội gồm 3 đến 4 thành viên; mỗi thí sinh chỉ được đăng ký tham gia tối đa 01 đội thi.",
-          "Thành viên Ban Tổ chức trực tiếp ra đề không được phép tham gia dự thi nhằm đảm bảo tính công bằng.",
-        ],
-      },
-      {
-        title: "Quy định nộp bài & Bản quyền",
-        items: [
-          "Bài dự thi phải là sản phẩm trí tuệ của đội, chưa từng đạt giải tại các cuộc thi khác.",
-          "Bài nộp Vòng 1 định dạng PDF, dung lượng tối đa 20MB, nộp đúng hạn trước 23:59 ngày 12/01/2027.",
-          "Mọi hành vi sao chép, đạo văn hoặc gian lận số liệu sẽ bị hủy kết quả ngay lập tức.",
-        ],
-      },
-      {
-        title: "Tiêu chí chấm điểm",
-        items: [
-          "Tính sáng tạo và mức độ phù hợp với bối cảnh chuyển đổi số (25%).",
-          "Chiều sâu phân tích dữ liệu, thị trường và mô hình tài chính (30%).",
-          "Tính khả thi và lộ trình triển khai thực tế tại doanh nghiệp (25%).",
-          "Kỹ năng trình bày, trực quan hóa và phản biện trước Hội đồng (20%).",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "fintech-innovation-hackathon-2026",
-    title: "FinTech Innovation Hackathon 2026",
-    tagline: "36 giờ kiến tạo nguyên mẫu sản phẩm tài chính số đột phá",
-    category: "Hackathon & Sản phẩm số",
-    status: "upcoming",
-    season: "Mùa giải 2026 – 2027",
-    totalPrize: "35.000.000 VNĐ",
-    registrationDeadline: "15/01/2027",
-    teamSize: "Đội 3 – 5 sinh viên",
-    eligibility: "Sinh viên khối ngành Kinh tế, Tài chính, CNTT và Thiết kế",
-    location: "Không gian Sáng tạo Innovation Hub",
-    organizer: "CLB NDEC & Đối tác Công nghệ Tài chính",
-    banner: "/images/cuoc-thi/fintech-innovation-hackathon-2026.jpg",
-    bannerAlt:
-      "Banner cuộc thi FinTech Innovation Hackathon 2026 của Câu lạc bộ NDEC",
-    summary:
-      "Đấu trường lập trình và thiết kế sản phẩm trong 36 giờ liên tục nhằm giải quyết các bài toán thanh toán thông minh, quản lý tài chính cá nhân và ngân hàng mở.",
-    introduction: [
-      "FinTech Innovation Hackathon 2026 khuyến khích sự kết hợp đa ngành giữa sinh viên công nghệ, thiết kế giao diện (UI/UX) và kinh tế – tài chính để tạo ra những nguyên mẫu sản phẩm số có giá trị ứng dụng cao.",
-      "Trong 36 giờ tăng tốc, các đội thi sẽ biến ý tưởng thành sản phẩm mẫu (Prototype/MVP) hoàn chỉnh dưới sự đồng hành xuyên suốt của các kỹ sư phần mềm và chuyên gia sản phẩm Fintech.",
-      "Đây là cơ hội lý tưởng để sinh viên trải nghiệm quy trình phát triển sản phẩm tốc độ cao và gọi vốn thử nghiệm trước hội đồng chuyên môn.",
-    ],
-    objectives: [
-      "Thúc đẩy tư duy sáng tạo sản phẩm số kết hợp giữa công nghệ và mô hình kinh doanh tài chính.",
-      "Xây dựng được nguyên mẫu (Prototype hoặc MVP) chạy thử trực tiếp ngay tại cuộc thi.",
-      "Cọ xát với các tiêu chuẩn bảo mật, trải nghiệm người dùng và tăng trưởng sản phẩm Fintech.",
-    ],
-    timeline: [
-      {
-        phase: "Giai đoạn 1",
-        date: "20/12/2026 – 15/01/2027",
-        title: "Mở đăng ký & Ghép đội liên ngành",
-        description:
-          "Tiếp nhận đăng ký theo đội hoặc cá nhân cần ghép nhóm; công bố chủ đề nhánh và tài liệu API mẫu.",
-        isCurrent: true,
-      },
-      {
-        phase: "Giai đoạn 2",
-        date: "18/01/2027 – 22/01/2027",
-        title: "Sàng lọc ý tưởng (Idea Screening)",
-        description:
-          "Các đội gửi bản mô tả ý tưởng 2 trang; Ban Chuyên môn tuyển chọn 15 đội chính thức bước vào Hackathon.",
-      },
-      {
-        phase: "Giai đoạn 3",
-        date: "30/01/2027 – 31/01/2027",
-        title: "36 Giờ Hackathon Thực chiến",
-        description:
-          "Xây dựng sản phẩm liên tục tại Innovation Hub cùng 3 phiên kiểm tra tiến độ (Checkpoint) với Mentor kỹ thuật.",
-      },
-      {
-        phase: "Giai đoạn 4",
-        date: "Chiều 31/01/2027",
-        title: "Demo Day & Trao giải",
-        description:
-          "Trình diễn trực tiếp sản phẩm mẫu (5 phút demo + 5 phút hỏi đáp) và vinh danh các đội chiến thắng.",
-      },
-    ],
-    prizes: [
-      {
-        rank: "Giải Nhất",
-        title: "Best FinTech Product",
-        value: "15.000.000 VNĐ",
-        quantity: "01 giải",
-        featured: true,
-        benefits: [
-          "Hiện kim 15.000.000 VNĐ kèm Cúp và Giấy chứng nhận",
-          "Gói hạ tầng Cloud trị giá 10.000.000 VNĐ hỗ trợ phát triển sản phẩm",
-          "Cơ hội ươm tạo dự án cùng đối tác Fintech",
-        ],
-      },
-      {
-        rank: "Giải Nhì",
-        title: "Giải Nhì Hackathon",
-        value: "10.000.000 VNĐ",
-        quantity: "01 giải",
-        benefits: [
-          "Hiện kim 10.000.000 VNĐ kèm Giấy chứng nhận",
-          "Quà tặng công nghệ từ nhà tài trợ",
-        ],
-      },
-      {
-        rank: "Giải Ba",
-        title: "Giải Ba Hackathon",
-        value: "6.000.000 VNĐ",
-        quantity: "01 giải",
-        benefits: [
-          "Hiện kim 6.000.000 VNĐ kèm Giấy chứng nhận",
-          "Bộ quà tặng lưu niệm CLB NDEC",
-        ],
-      },
-      {
-        rank: "Giải Chuyên đề",
-        title: "Thiết kế UI/UX Xuất sắc nhất",
-        value: "4.000.000 VNĐ",
-        quantity: "01 giải",
-        benefits: [
-          "Hiện kim 4.000.000 VNĐ dành cho sản phẩm có trải nghiệm người dùng tốt nhất",
-          "Giấy chứng nhận từ Ban Tổ chức",
-        ],
-      },
-    ],
-    rules: [
-      {
-        title: "Cơ cấu đội thi khuyến nghị",
-        items: [
-          "Mỗi đội gồm 3 – 5 thành viên, khuyến khích có đủ vai trò: Kinh doanh, Thiết kế và Lập trình.",
-          "Tất cả thành viên cần có mặt đầy đủ trong lễ khai mạc và phiên Demo Day.",
-        ],
-      },
-      {
-        title: "Quy định kỹ thuật trong 36 giờ",
-        items: [
-          "Mã nguồn và thiết kế sản phẩm phải được xây dựng mới trong thời gian diễn ra Hackathon.",
-          "Được phép sử dụng các thư viện mã nguồn mở và API công khai theo danh mục Ban Tổ chức cho phép.",
-          "Đội thi phải đẩy mã nguồn hoặc link prototype lên hệ thống nộp bài trước thời điểm đóng cổng.",
-        ],
-      },
-      {
-        title: "Tiêu chí đánh giá sản phẩm",
-        items: [
-          "Mức độ hoàn thiện của nguyên mẫu sản phẩm (35%).",
-          "Giá trị giải quyết bài toán người dùng và mô hình kinh doanh (30%).",
-          "Trải nghiệm giao diện (UI/UX) và tính sáng tạo công nghệ (20%).",
-          "Khả năng trình diễn và trả lời câu hỏi tại Demo Day (15%).",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "data-analytics-case-2026",
-    title: "NDEC Data Analytics Case Competition 2026",
-    tagline: "Khai phá dữ liệu – Dẫn lối quyết định kinh doanh thông minh",
-    category: "Phân tích dữ liệu kinh doanh",
+    slug: "sang-tao-cung-gen-ai-2026",
+    title: "Cuộc thi “Sáng tạo cùng Gen A.I”",
+    tagline:
+      "Chọn đại diện NTTU thi quốc tế cùng ĐH CJCU (Đài Loan)",
+    category: "Cuộc thi (CLB NDEC chia sẻ phát động)",
     status: "ended",
     season: "Mùa giải 2026",
-    totalPrize: "25.000.000 VNĐ",
-    registrationDeadline: "10/10/2026",
-    teamSize: "Đội 2 – 3 sinh viên",
-    eligibility: "Sinh viên quan tâm đến Data Analytics và Business Intelligence",
-    location: "Hội trường C1, Khu giảng đường Trung tâm",
-    organizer: "Ban Chuyên môn CLB NDEC",
-    banner: "/images/cuoc-thi/data-analytics-case-2026.jpg",
+    totalPrize: "Suất thi quốc tế ĐH CJCU",
+    registrationDeadline: "09/11/2026",
+    teamSize: "Nhóm 1 – 5 sinh viên",
+    eligibility: "Sinh viên Trường Đại học Nguyễn Tất Thành (NTTU)",
+    location: "Trường Đại học Nguyễn Tất Thành (NTTU)",
+    organizer: "CLB Tiếng Anh tổ chức • CLB NDEC chia sẻ phát động",
+    banner: "/images/cuoc-thi/sang-tao-cung-gen-ai-2026.jpg",
     bannerAlt:
-      "Banner cuộc thi NDEC Data Analytics Case Competition 2026 về phân tích dữ liệu kinh doanh",
+      "Poster Cuộc thi Sáng tạo cùng Gen A.I do CLB Tiếng Anh NTTU tổ chức và CLB NDEC chia sẻ phát động",
+    postLinks: [
+      {
+        label: "Xem bài viết phát động trên Facebook CLB NDEC",
+        url: "https://www.facebook.com/CLBKinhTeSoNTTU/posts/pfbid02SXTscX5LgchzyMjk7ZEPGZoFGB38TPrv8zYeXJwxRh5yDhoNGkNgoM8XGPddkGfTl",
+      },
+    ],
     summary:
-      "Cuộc thi phân tích bộ dữ liệu thương mại điện tử thực tế giúp sinh viên thể hiện năng lực xử lý dữ liệu, trực quan hóa dashboard và đề xuất tăng trưởng.",
+      "Nhóm 1–5 sinh viên viết bài luận tiếng Anh ứng dụng Gen A.I giải quyết vấn đề thực tiễn và thuyết trình vòng chung kết để chọn đại diện NTTU thi quốc tế cùng ĐH CJCU Đài Loan.",
     introduction: [
-      "NDEC Data Analytics Case Competition 2026 đã thu hút hơn 85 đội thi đăng ký tranh tài với bộ dữ liệu hơn 150.000 giao dịch bán lẻ trực tuyến.",
-      "Thí sinh sử dụng SQL, Python, Power BI hoặc Tableau để phát hiện xu hướng hành vi khách hàng, tối ưu tỷ lệ giữ chân và xây dựng dashboard báo cáo trực quan cho ban lãnh đạo.",
-      "Mùa giải 2026 đã khép lại thành công tốt đẹp với 05 đề án xuất sắc nhất được vinh danh và chia sẻ làm tài liệu học tập cho cộng đồng sinh viên NDEC.",
+      "Cuộc thi “Sáng tạo cùng Gen A.I” do Câu lạc bộ Tiếng Anh NTTU tổ chức và được Câu lạc bộ Kinh tế Số NDEC chia sẻ phát động rộng rãi tới cộng đồng sinh viên.",
+      "Các đội thi gồm 1–5 thành viên viết bài luận bằng tiếng Anh đề xuất giải pháp ứng dụng trí tuệ nhân tạo tạo sinh (Gen A.I) nhằm giải quyết các vấn đề thực tiễn.",
+      "Những nhóm xuất sắc nhất bước vào vòng chung kết thuyết trình để tuyển chọn đội đại diện Trường Đại học Nguyễn Tất Thành (NTTU) tham gia thi đấu quốc tế cùng Đại học CJCU (Đài Loan).",
     ],
     objectives: [
-      "Nâng cao kỹ năng làm sạch, phân tích và kể chuyện bằng dữ liệu (Data Storytelling).",
-      "Thực hành xây dựng dashboard chuẩn doanh nghiệp phục vụ ra quyết định kinh doanh.",
-      "Tạo tiền đề cho sinh viên theo đuổi lộ trình nghề nghiệp Data Analyst / BI Analyst.",
+      "Ứng dụng Gen A.I để giải quyết bài toán thực tiễn bằng tư duy sáng tạo.",
+      "Rèn luyện kỹ năng viết luận học thuật và thuyết trình bằng tiếng Anh.",
+      "Cơ hội trở thành đại diện NTTU giao lưu và thi đấu quốc tế cùng ĐH CJCU Đài Loan.",
     ],
     timeline: [
       {
-        phase: "Vòng 1",
-        date: "20/09/2026 – 10/10/2026",
-        title: "Đăng ký & Tiếp nhận bộ dữ liệu mẫu",
+        phase: "Vòng nộp bài",
+        date: "Hạn chót: 09/11/2026",
+        title: "Nộp bài luận tiếng Anh ứng dụng Gen A.I",
         description:
-          "Các đội đăng ký tham gia và tham dự buổi hướng dẫn đọc hiểu cấu trúc dữ liệu thương mại điện tử.",
+          "Nhóm 1–5 sinh viên hoàn thiện bài luận tiếng Anh trình bày ý tưởng và giải pháp ứng dụng Gen A.I giải quyết vấn đề thực tiễn.",
       },
       {
-        phase: "Vòng 2",
-        date: "12/10/2026 – 22/10/2026",
-        title: "Phân tích dữ liệu & Xây dựng Dashboard",
+        phase: "Vòng Chung kết",
+        date: "Sau vòng sơ loại",
+        title: "Thuyết trình & Chọn đại diện NTTU",
         description:
-          "Các đội hoàn thiện báo cáo phân tích và file dashboard tương tác nộp cho Hội đồng chuyên môn.",
-      },
-      {
-        phase: "Vòng 3",
-        date: "01/11/2026",
-        title: "Chung kết Thuyết trình & Vinh danh",
-        description:
-          "Top 5 đội thi trình bày phát hiện từ dữ liệu, đề xuất giải pháp tăng trưởng và nhận giải thưởng.",
+          "Các nhóm xuất sắc thuyết trình trực tiếp để chọn đại diện NTTU thi quốc tế cùng ĐH CJCU Đài Loan.",
       },
     ],
     prizes: [
       {
-        rank: "Giải Nhất",
-        title: "Quán quân Data Analytics 2026",
-        value: "12.000.000 VNĐ",
-        quantity: "01 giải",
+        rank: "Giải Đặc biệt",
+        title: "Đại diện NTTU thi quốc tế cùng ĐH CJCU (Đài Loan)",
+        value: "Suất thi quốc tế",
+        quantity: "Theo quy định BTC",
         featured: true,
         benefits: [
-          "Hiện kim 12.000.000 VNĐ kèm Cúp và Giấy chứng nhận",
-          "Học bổng khóa học Business Intelligence chuyên sâu",
-        ],
-      },
-      {
-        rank: "Giải Nhì",
-        title: "Giải Nhì chung cuộc",
-        value: "7.000.000 VNĐ",
-        quantity: "01 giải",
-        benefits: [
-          "Hiện kim 7.000.000 VNĐ kèm Giấy chứng nhận",
-          "Quà tặng từ nhà tài trợ chuyên môn",
-        ],
-      },
-      {
-        rank: "Giải Ba",
-        title: "Giải Ba chung cuộc",
-        value: "4.000.000 VNĐ",
-        quantity: "01 giải",
-        benefits: [
-          "Hiện kim 4.000.000 VNĐ kèm Giấy chứng nhận",
-        ],
-      },
-      {
-        rank: "Giải Phụ",
-        title: "Dashboard Trực quan Ấn tượng",
-        value: "2.000.000 VNĐ",
-        quantity: "01 giải",
-        benefits: [
-          "Hiện kim 2.000.000 VNĐ và Giấy chứng nhận từ Ban Tổ chức",
+          "Trở thành đại diện Trường ĐH Nguyễn Tất Thành (NTTU) tham dự đấu trường quốc tế cùng Đại học CJCU Đài Loan",
+          "Cơ hội giao lưu học thuật và trình bày giải pháp Gen A.I trước hội đồng quốc tế",
         ],
       },
     ],
     rules: [
       {
-        title: "Quy định về công cụ & dữ liệu",
+        title: "Hình thức & Đối tượng dự thi",
         items: [
-          "Đội thi được tự do sử dụng Excel, SQL, Python, R, Power BI hoặc Tableau.",
-          "Chỉ sử dụng bộ dữ liệu do Ban Tổ chức cung cấp và các nguồn dữ liệu công khai có trích dẫn rõ ràng.",
+          "Tham gia theo nhóm từ 1 đến 5 sinh viên.",
+          "Viết bài luận bằng tiếng Anh ứng dụng Gen A.I giải quyết vấn đề thực tiễn và thuyết trình tại vòng chung kết.",
+          "Nộp bài đúng hạn trước ngày 09/11/2026 theo hướng dẫn tại bài viết phát động.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ceo-thoi-dai-so-2026",
+    title: "Cuộc thi “CEO Thời đại số” 2026",
+    tagline:
+      "Bản lĩnh điều hành và tư duy chiến lược trong kỷ nguyên kinh tế số",
+    category: "Cuộc thi (Chia sẻ từ Ngành QTKD - NTTU)",
+    status: "ended",
+    season: "Mùa giải 2026",
+    totalPrize: "19.000.000 VNĐ",
+    registrationDeadline: "22/08/2026",
+    teamSize: "Đội 2 – 7 thành viên",
+    eligibility: "Sinh viên Trường Đại học Nguyễn Tất Thành (NTTU)",
+    location: "Trường Đại học Nguyễn Tất Thành (NTTU)",
+    organizer: "Ngành Quản trị kinh doanh – NTTU (CLB NDEC chia sẻ phát động)",
+    banner: "/images/cuoc-thi/ceo-thoi-dai-so-2026.jpg",
+    bannerAlt:
+      "Poster Cuộc thi CEO Thời đại số 2026 được CLB NDEC chia sẻ từ Ngành Quản trị kinh doanh NTTU",
+    postLinks: [
+      {
+        label: "Xem bài viết trên Facebook CLB NDEC",
+        url: "https://www.facebook.com/CLBKinhTeSoNTTU/posts/pfbid0316UHz4j4gxyvis8vcFr9gd8UG2QPfnHoKheTPXEVEaqSwFToeKZp4ZTwzxoAAYCyl",
+      },
+    ],
+    summary:
+      "Cuộc thi do Ngành Quản trị kinh doanh – NTTU tổ chức (CLB NDEC chia sẻ phát động). Hạn nộp bài 22/08/2026, Chung kết 12/09/2026 với tổng giải thưởng 19 triệu VNĐ.",
+    introduction: [
+      "Cuộc thi “CEO Thời đại số” 2026 được Ngành Quản trị kinh doanh – Trường Đại học Nguyễn Tất Thành (NTTU) tổ chức và được Câu lạc bộ NDEC chia sẻ đến đông đảo sinh viên.",
+      "Sân chơi quy tụ các đội thi gồm 2–7 thành viên cùng nhập vai nhà điều hành doanh nghiệp, giải quyết các bài toán quản trị và chuyển đổi số trong bối cảnh thị trường hiện đại.",
+      "Cuộc thi có tổng giá trị giải thưởng lên tới 19 triệu VNĐ, thu hút sự quan tâm và tham gia sôi nổi của các đội thi sinh viên.",
+    ],
+    objectives: [
+      "Phát triển tư duy điều hành, lãnh đạo và ra quyết định kinh doanh số.",
+      "Rèn luyện kỹ năng phối hợp đội nhóm từ 2–7 thành viên.",
+      "Cọ xát thực tiễn cùng hội đồng chuyên môn Ngành Quản trị kinh doanh – NTTU.",
+    ],
+    timeline: [
+      {
+        phase: "Nộp bài dự thi",
+        date: "Hạn nộp: 22/08/2026",
+        title: "Hoàn thiện & Nộp đề án dự thi",
+        description:
+          "Các đội từ 2 đến 7 thành viên đăng ký và hoàn thành bài dự thi gửi về Ban Tổ chức trước ngày 22/08/2026.",
+      },
+      {
+        phase: "Chung kết",
+        date: "12/09/2026",
+        title: "Đêm Chung kết “CEO Thời đại số” 2026",
+        description:
+          "Các đội xuất sắc nhất tranh tài trực tiếp tại vòng Chung kết ngày 12/09/2026 để chinh phục tổng giải thưởng 19 triệu VNĐ.",
+      },
+    ],
+    prizes: [
+      {
+        rank: "Tổng cơ cấu giải thưởng",
+        title: "Tổng giải thưởng mùa giải 2026",
+        value: "19.000.000 VNĐ",
+        quantity: "Theo cơ cấu BTC",
+        featured: true,
+        benefits: [
+          "Tổng giá trị giải thưởng 19 triệu VNĐ dành cho các đội đạt thành tích cao tại Chung kết 12/09/2026",
+          "Giấy chứng nhận tham gia và thành tích từ Ban Tổ chức",
+        ],
+      },
+    ],
+    rules: [
+      {
+        title: "Thông tin đội thi & Mốc thời gian",
+        items: [
+          "Mỗi đội dự thi gồm từ 2 đến 7 thành viên.",
+          "Hạn chót nộp bài dự thi: 22/08/2026.",
+          "Vòng Chung kết diễn ra vào ngày 12/09/2026.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "sinh-vien-kinh-doanh-so-nttu-2026",
+    title: "Cuộc thi Sinh viên Kinh doanh số – Lần I | NTTU 2026",
+    tagline:
+      "6 đội xuất sắc nhất Chung kết với 3 hạng mục: Sáng tạo, Thực chiến, Tiềm năng",
+    category: "Cuộc thi (CLB NDEC đồng tổ chức)",
+    status: "ended",
+    season: "Lần I • 2026",
+    totalPrize: "3 Hạng mục giải thưởng",
+    registrationDeadline: "14/08/2026 (Chung kết)",
+    teamSize: "Top 6 đội Chung kết",
+    eligibility: "Sinh viên Trường Đại học Nguyễn Tất Thành (NTTU)",
+    location: "Trường Đại học Nguyễn Tất Thành (NTTU)",
+    organizer: "CLB NDEC đồng tổ chức cùng Khoa QTKD & Ngành Kinh tế số – NTTU",
+    banner: "/images/cuoc-thi/sinh-vien-kinh-doanh-so-nttu-2026.jpg",
+    bannerAlt:
+      "Hình ảnh tổng kết chúc mừng Cuộc thi Sinh viên Kinh doanh số – Lần I NTTU 2026",
+    galleryImage: "/images/cuoc-thi/sinh-vien-kinh-doanh-so-nttu-top6-2026.jpg",
+    galleryImageAlt:
+      "Hình ảnh Top 6 đội Chung kết Cuộc thi Sinh viên Kinh doanh số – Lần I NTTU 2026",
+    postLinks: [
+      {
+        label: "Bài viết Tổng kết chúc mừng (CLB NDEC)",
+        url: "https://www.facebook.com/CLBKinhTeSoNTTU/posts/pfbid0PMEAHqjhxLkT6nhCNrA6KHH6HoG2o96QC7NmoiquDC7qFHhxXtnhvSF52E5aEBgWl",
+      },
+      {
+        label: "Bài viết Top 6 Chung kết (Khoa QTKD NTTU)",
+        url: "https://www.facebook.com/KhoaQuantriKinhdoanh.NTTU/posts/pfbid0U1JdQGqTeqFiNH5s8jc4c6o68EK9hiTdW8SdUYGFHQwg4oN7chYFww1jH8TNG8Yrl",
+      },
+    ],
+    summary:
+      "Chung kết ngày 14/08/2026 (13:00 – 17:00). 6 đội vào Chung kết và đạt các hạng mục giải thưởng: M2C, The Z-Marketing (Sáng tạo); Nấm Mối Đen Digital Lab, Nova (Thực chiến); NEXORA, GPD & Flex (Tiềm năng).",
+    introduction: [
+      "Cuộc thi Sinh viên Kinh doanh số – Lần I | NTTU 2026 do Câu lạc bộ Kinh tế Số NDEC đồng tổ chức cùng Khoa Quản trị Kinh doanh và Ngành Kinh tế số – Trường Đại học Nguyễn Tất Thành (NTTU).",
+      "Vòng Chung kết diễn ra vào ngày 14/08/2026 (từ 13:00 đến 17:00) với sự tranh tài ấn tượng của 6 đội thi xuất sắc nhất.",
+      "Kết thúc chương trình, Ban Tổ chức đã vinh danh cả 6 đội vào Chung kết ở 3 hạng mục giải thưởng: Sáng tạo (M2C, The Z-Marketing), Thực chiến (Nấm Mối Đen Digital Lab, Nova) và Tiềm năng (NEXORA, GPD & Flex).",
+    ],
+    objectives: [
+      "Tạo sân chơi học thuật thực chiến đầu tiên dành riêng cho sinh viên Kinh doanh số tại NTTU.",
+      "Khuyến khích tinh thần đổi mới sáng tạo, triển khai giải pháp số gắn với thực tế thị trường.",
+      "Kết nối sinh viên với giảng viên Khoa QTKD, Ngành Kinh tế số và CLB NDEC.",
+    ],
+    timeline: [
+      {
+        phase: "Chung kết",
+        date: "14/08/2026 (13:00 – 17:00)",
+        title: "Vòng Chung kết & Lễ Vinh danh 6 đội xuất sắc",
+        description:
+          "6 đội vào Chung kết tranh tài trực tiếp từ 13:00 – 17:00 ngày 14/08/2026 và nhận các hạng mục giải thưởng Sáng tạo, Thực chiến, Tiềm năng.",
+      },
+    ],
+    prizes: [
+      {
+        rank: "Hạng mục Sáng tạo",
+        title: "Đội M2C & Đội The Z-Marketing",
+        value: "Giải Sáng tạo",
+        quantity: "02 đội xuất sắc",
+        featured: true,
+        benefits: [
+          "Vinh danh 02 đội đạt giải Sáng tạo: M2C và The Z-Marketing",
+          "Ghi nhận ý tưởng đột phá và cách tiếp cận mới mẻ trong kinh doanh số",
         ],
       },
       {
-        title: "Tiêu chí đánh giá",
+        rank: "Hạng mục Thực chiến",
+        title: "Đội Nấm Mối Đen Digital Lab & Đội Nova",
+        value: "Giải Thực chiến",
+        quantity: "02 đội xuất sắc",
+        benefits: [
+          "Vinh danh 02 đội đạt giải Thực chiến: Nấm Mối Đen Digital Lab và Nova",
+          "Đánh giá cao tính ứng dụng và khả năng triển khai thực tế",
+        ],
+      },
+      {
+        rank: "Hạng mục Tiềm năng",
+        title: "Đội NEXORA & Đội GPD & Flex",
+        value: "Giải Tiềm năng",
+        quantity: "02 đội xuất sắc",
+        benefits: [
+          "Vinh danh 02 đội đạt giải Tiềm năng: NEXORA và GPD & Flex",
+          "Khích lệ tinh thần phát triển và hoàn thiện mô hình kinh doanh số",
+        ],
+      },
+    ],
+    rules: [
+      {
+        title: "Kết quả Top 6 Chung kết ngày 14/08/2026",
         items: [
-          "Độ chính xác trong xử lý và mô hình hóa dữ liệu (35%).",
-          "Chất lượng góc nhìn (Insight) và khuyến nghị kinh doanh (35%).",
-          "Tính thẩm mỹ, trực quan của Dashboard và kỹ năng thuyết trình (30%).",
+          "Hạng mục Sáng tạo: M2C, The Z-Marketing.",
+          "Hạng mục Thực chiến: Nấm Mối Đen Digital Lab, Nova.",
+          "Hạng mục Tiềm năng: NEXORA, GPD & Flex.",
         ],
       },
     ],
