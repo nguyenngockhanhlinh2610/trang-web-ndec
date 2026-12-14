@@ -153,12 +153,12 @@ export default async function ContestDetailPage({
           })}
         </div>
 
-        <div className="mt-7 overflow-hidden rounded-2xl border border-border bg-surface shadow-xs">
-          <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden bg-primary-light">
+        <div className="mt-7 overflow-hidden rounded-2xl border border-primary-border bg-gradient-to-br from-primary-light via-surface to-primary-light/70 p-4 shadow-xs sm:p-6">
+          <div className="flex items-center justify-center overflow-hidden rounded-xl border border-border bg-surface p-2">
             <img
               src={contest.banner}
               alt={contest.bannerAlt}
-              className="h-full w-full object-cover"
+              className="max-h-[520px] w-auto max-w-full rounded-lg object-contain"
             />
           </div>
         </div>

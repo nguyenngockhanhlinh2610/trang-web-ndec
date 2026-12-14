@@ -35,22 +35,22 @@ export default function CuocThiPage() {
   const stats = [
     {
       icon: Trophy,
-      label: "Giải thưởng nổi bật",
-      value: "19 Triệu & Suất CJCU",
+      label: "Giải thưởng CEO Thời đại số",
+      value: "19 Triệu VNĐ",
+    },
+    {
+      icon: Award,
+      label: "Cuộc thi Sáng tạo Gen A.I",
+      value: "Suất ĐH CJCU",
     },
     {
       icon: CalendarClock,
-      label: "Tổng cuộc thi mùa giải 2026",
+      label: "Tổng sân chơi mùa giải 2026",
       value: `${contests.length} cuộc thi`,
     },
     {
       icon: Users,
-      label: "Cuộc thi đang mở đăng ký",
-      value: `${activeCount} cuộc thi`,
-    },
-    {
-      icon: Award,
-      label: "Đơn vị phối hợp & phát động",
+      label: "Đơn vị phối hợp tổ chức",
       value: "NTTU • QTKD • NDEC",
     },
   ];
@@ -119,7 +119,9 @@ export default function CuocThiPage() {
                   size="lg"
                   variant="outline"
                 >
-                  Chi tiết cuộc thi đang mở
+                  {featuredContest.status === "open"
+                    ? "Chi tiết cuộc thi đang mở"
+                    : "Xem tiêu điểm mùa giải"}
                 </Button>
               )}
             </div>
