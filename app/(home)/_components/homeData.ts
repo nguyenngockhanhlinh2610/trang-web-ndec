@@ -29,6 +29,49 @@ export interface LatestNewsItem {
   summary: string;
 }
 
+export interface ClubLeadershipOverview {
+  name: string;
+  badgeText: string;
+  shortDesc: string;
+  description: string;
+  highlights: string[];
+  advisors: DepartmentMember[];
+  executives: DepartmentMember[];
+}
+
+export const CLUB_LEADERSHIP_OVERVIEW: ClubLeadershipOverview = {
+  name: "Ban Cố vấn & Chủ Nhiệm NDEC",
+  badgeText: "Định hướng & Điều hành",
+  shortDesc:
+    "Đồng hành định hướng học thuật, bảo trợ chuyên môn và điều phối chung mọi hoạt động của Câu lạc bộ.",
+  description:
+    "Ban Cố vấn gồm quý Thầy/Cô Khoa Quản trị Kinh doanh – Trường Đại học Nguyễn Tất Thành cùng các chuyên gia doanh nghiệp, kết hợp cùng Chủ Nhiệm & Phó Chủ nhiệm NDEC trong việc định hướng chiến lược, phê duyệt kế hoạch và kết nối 3 ban chuyên môn.",
+  highlights: [
+    "Định hướng chiến lược, nội dung học thuật và chuẩn chuyên môn cho CLB",
+    "Điều phối chung và đại diện CLB làm việc với Khoa, Nhà trường và đối tác",
+    "Cố vấn dự án, cuộc thi và kết nối cơ hội thực tập cho thành viên",
+  ],
+  advisors: [
+    {
+      name: "ThS. Trần Thanh Tùng",
+      role: "Cố vấn chuyên môn",
+      cohort: "Phó Trưởng Bộ môn Kinh tế số",
+    },
+  ],
+  executives: [
+    {
+      name: "Lương Nguyễn Gia Huy",
+      role: "Chủ nhiệm CLB NDEC",
+      cohort: "Điều hành chung • Nhiệm kỳ 2026–2027",
+    },
+    {
+      name: "Đào Nguyễn Quỳnh Như",
+      role: "Phó Chủ nhiệm CLB NDEC",
+      cohort: "Phụ trách Đối ngoại & Vận hành",
+    },
+  ],
+};
+
 export const CLUB_DEPARTMENTS: ClubDepartment[] = [
   {
     id: "truyen-thong",
@@ -43,14 +86,14 @@ export const CLUB_DEPARTMENTS: ClubDepartment[] = [
       "Lên kế hoạch chiến dịch quảng bá các cuộc thi, workshop và đợt tuyển thành viên",
     ],
     head: {
-      name: "Nguyễn Minh Anh",
+      name: "Ninh Nguyễn Quang Sơn",
       role: "Trưởng ban Truyền thông",
-      cohort: "K23 • Quản trị Kinh doanh",
+      cohort: "Ban Truyền thông • NDEC",
     },
     deputy: {
-      name: "Trần Gia Bảo",
+      name: "Nguyễn Ngọc Khánh Linh",
       role: "Phó ban Truyền thông",
-      cohort: "K24 • Marketing số",
+      cohort: "Ban Truyền thông • NDEC",
     },
     members: [
       { name: "Lê Thảo Vy", role: "Content Creator", cohort: "K24" },
@@ -74,9 +117,9 @@ export const CLUB_DEPARTMENTS: ClubDepartment[] = [
       "Quản lý hậu cần, đón tiếp đại biểu và xử lý tình huống tại sự kiện",
     ],
     head: {
-      name: "Phạm Tuấn Kiệt",
+      name: "Lý Thị Mỹ Thì",
       role: "Trưởng ban Sự kiện",
-      cohort: "K23 • Quản trị Kinh doanh",
+      cohort: "Ban Sự kiện • NDEC",
     },
     deputy: {
       name: "Ngô Bảo Trâm",
@@ -105,9 +148,9 @@ export const CLUB_DEPARTMENTS: ClubDepartment[] = [
       "Xây dựng ngân hàng đề thi và cố vấn chuyên môn cho các đội thi CLB",
     ],
     head: {
-      name: "Lê Hoàng Long",
+      name: "Nguyễn Phạm Khánh Nhi",
       role: "Trưởng ban Học thuật",
-      cohort: "K23 • Kinh tế số",
+      cohort: "Ban Học thuật • NDEC",
     },
     deputy: {
       name: "Vũ Thị Thanh Trúc",
