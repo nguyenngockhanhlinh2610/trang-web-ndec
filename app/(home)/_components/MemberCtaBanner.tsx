@@ -2,8 +2,8 @@ import { Badge, Button, Card, Section } from "@/components/shared";
 
 export function MemberCtaBanner() {
   return (
-    <Section className="pt-4 pb-16">
-      <Card className="border-primary-border bg-gradient-to-br from-primary to-accent p-8 text-white shadow-md md:p-12">
+    <Section className="border-t border-primary-border/60 bg-gradient-to-b from-surface-muted to-primary-light/40 py-12 md:py-16">
+      <Card className="border-primary-border bg-gradient-to-br from-ink via-primary-hover to-primary p-8 text-white shadow-md md:p-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <Badge className="bg-surface/15 text-white border-white/25">

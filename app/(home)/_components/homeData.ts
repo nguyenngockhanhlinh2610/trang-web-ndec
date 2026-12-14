@@ -4,6 +4,23 @@ export interface ClubStat {
   detail: string;
 }
 
+export interface DepartmentMember {
+  name: string;
+  role: string;
+  cohort: string;
+}
+
+export interface ClubDepartment {
+  id: "truyen-thong" | "su-kien" | "hoc-thuat";
+  name: string;
+  shortDesc: string;
+  description: string;
+  highlights: string[];
+  head: DepartmentMember;
+  deputy: DepartmentMember;
+  members: DepartmentMember[];
+}
+
 export interface LatestNewsItem {
   id: string;
   tag: string;
@@ -11,6 +28,102 @@ export interface LatestNewsItem {
   title: string;
   summary: string;
 }
+
+export const CLUB_DEPARTMENTS: ClubDepartment[] = [
+  {
+    id: "truyen-thong",
+    name: "Ban Truyền thông",
+    shortDesc:
+      "Xây dựng hình ảnh, sản xuất nội dung số, thiết kế ấn phẩm và lan tỏa hoạt động của NDEC.",
+    description:
+      "Ban Truyền thông là cầu nối đưa hình ảnh và các giá trị học thuật của CLB Kinh tế Số NDEC đến gần hơn với sinh viên toàn trường thông qua chiến dịch truyền thông đa nền tảng, thiết kế đồ họa và sản xuất video.",
+    highlights: [
+      "Quản lý fanpage, website và các kênh truyền thông chính thức của CLB",
+      "Thiết kế ấn phẩm sự kiện, bộ nhận diện thương hiệu và video truyền thông",
+      "Lên kế hoạch chiến dịch quảng bá các cuộc thi, workshop và đợt tuyển thành viên",
+    ],
+    head: {
+      name: "Nguyễn Minh Anh",
+      role: "Trưởng ban Truyền thông",
+      cohort: "K23 • Quản trị Kinh doanh",
+    },
+    deputy: {
+      name: "Trần Gia Bảo",
+      role: "Phó ban Truyền thông",
+      cohort: "K24 • Marketing số",
+    },
+    members: [
+      { name: "Lê Thảo Vy", role: "Content Creator", cohort: "K24" },
+      { name: "Phạm Hoàng Phúc", role: "Thiết kế đồ họa", cohort: "K24" },
+      { name: "Võ Ngọc Hân", role: "Nhiếp ảnh & Hậu kỳ", cohort: "K25" },
+      { name: "Đặng Quốc Huy", role: "Quay & Dựng video", cohort: "K25" },
+      { name: "Huỳnh Khánh Linh", role: "Biên tập nội dung", cohort: "K25" },
+      { name: "Bùi Tấn Tài", role: "Quản trị kênh số", cohort: "K25" },
+    ],
+  },
+  {
+    id: "su-kien",
+    name: "Ban Sự kiện",
+    shortDesc:
+      "Lên ý tưởng, điều phối hậu cần và tổ chức thành công các talkshow, workshop, cuộc thi.",
+    description:
+      "Ban Sự kiện chịu trách nhiệm từ khâu xây dựng kịch bản, điều phối nhân sự, kết nối diễn giả đến vận hành trực tiếp tại hội trường, mang lại trải nghiệm chuyên nghiệp cho mọi chương trình của NDEC.",
+    highlights: [
+      "Xây dựng kịch bản chi tiết, timeline và điều phối sân khấu chương trình",
+      "Kết nối khách mời, diễn giả doanh nghiệp và các đơn vị đồng hành",
+      "Quản lý hậu cần, đón tiếp đại biểu và xử lý tình huống tại sự kiện",
+    ],
+    head: {
+      name: "Phạm Tuấn Kiệt",
+      role: "Trưởng ban Sự kiện",
+      cohort: "K23 • Quản trị Kinh doanh",
+    },
+    deputy: {
+      name: "Ngô Bảo Trâm",
+      role: "Phó ban Sự kiện",
+      cohort: "K24 • Kinh doanh Quốc tế",
+    },
+    members: [
+      { name: "Trịnh Hoàng Nam", role: "Điều phối sân khấu", cohort: "K24" },
+      { name: "Lý Mỹ Duyên", role: "Đối ngoại & Diễn giả", cohort: "K24" },
+      { name: "Phan Đức Mạnh", role: "Kỹ thuật & Âm thanh", cohort: "K25" },
+      { name: "Nguyễn Ngọc Nhi", role: "Biên tập kịch bản", cohort: "K25" },
+      { name: "Lâm Gia Hưng", role: "Hậu cần & Vận hành", cohort: "K25" },
+      { name: "Đỗ Phương Uyên", role: "MC & Điều phối khách mời", cohort: "K25" },
+    ],
+  },
+  {
+    id: "hoc-thuat",
+    name: "Ban Học thuật",
+    shortDesc:
+      "Nghiên cứu kinh tế số, phân tích dữ liệu, xây dựng đề thi và dẫn dắt các nhóm học tập.",
+    description:
+      "Ban Học thuật là nòng cốt chuyên môn của NDEC, nơi các thành viên cùng nghiên cứu xu hướng kinh tế số, Fintech, AI ứng dụng và xây dựng nội dung cho các buổi sinh hoạt chuyên đề cũng như cuộc thi học thuật.",
+    highlights: [
+      "Biên soạn tài liệu, case study về kinh tế số, dữ liệu và công nghệ tài chính",
+      "Tổ chức các buổi training nội bộ, workshop thực hành công cụ phân tích",
+      "Xây dựng ngân hàng đề thi và cố vấn chuyên môn cho các đội thi CLB",
+    ],
+    head: {
+      name: "Lê Hoàng Long",
+      role: "Trưởng ban Học thuật",
+      cohort: "K23 • Kinh tế số",
+    },
+    deputy: {
+      name: "Vũ Thị Thanh Trúc",
+      role: "Phó ban Học thuật",
+      cohort: "K24 • Tài chính – Ngân hàng",
+    },
+    members: [
+      { name: "Nguyễn Trọng Nghĩa", role: "Phân tích dữ liệu", cohort: "K24" },
+      { name: "Trương Minh Thư", role: "Nghiên cứu Fintech", cohort: "K24" },
+      { name: "Hoàng Gia Khánh", role: "Ứng dụng AI trong KD", cohort: "K25" },
+      { name: "Mai Ngọc Ánh", role: "Biên soạn học liệu", cohort: "K25" },
+      { name: "Vương Quốc Đạt", role: "Case Study & Chiến lược", cohort: "K25" },
+      { name: "Cao Thị Bích Ngọc", role: "Thương mại điện tử", cohort: "K25" },
+    ],
+  },
+];
 
 export const CLUB_STATS: ClubStat[] = [
   {
