@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#eff6ff"/>
+  <circle cx="140" cy="350" r="120" fill="#bfdbfe" fill-opacity="0.45"/>
+  <circle cx="670" cy="100" r="110" fill="#bfdbfe" fill-opacity="0.45"/>
+  <rect x="96" y="76" width="608" height="298" rx="24" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="136" y="112" width="164" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="218" y="131" text-anchor="middle" fill="#1d4ed8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">HOẠT ĐỘNG CLB</text>
+  <circle cx="280" cy="240" r="44" fill="#1d4ed8"/>
+  <circle cx="400" cy="220" r="52" fill="#0284c7"/>
+  <circle cx="520" cy="240" r="44" fill="#3b82f6"/>
+  <path d="M262 240 H298 M280 222 V258" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <text x="400" y="227" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="800">NDEC</text>
+  <path d="M506 240 L516 250 L536 230" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="328" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Ngày hội Kết nối Thành viên • 2026 – 2027</text>
+</svg>
