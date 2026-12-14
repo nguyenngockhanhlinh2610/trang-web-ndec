@@ -27,7 +27,7 @@ export function QuickPreviewSections() {
           </Button>
         }
       >
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {LATEST_NEWS.map((item) => (
             <Card key={item.id} hoverable className="flex flex-col justify-between">
               <div>

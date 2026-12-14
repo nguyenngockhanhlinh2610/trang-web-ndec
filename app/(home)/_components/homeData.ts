@@ -65,7 +65,7 @@ export const CLUB_LEADERSHIP_OVERVIEW: ClubLeadershipOverview = {
       cohort: "Điều hành chung • Nhiệm kỳ 2026–2027",
     },
     {
-      name: "Đào Nguyễn Quỳnh Như",
+      name: "Nguyễn Đào Quỳnh Như",
       role: "Phó Chủ nhiệm CLB NDEC",
       cohort: "Phụ trách Đối ngoại & Vận hành",
     },
@@ -193,27 +193,21 @@ export const CLUB_STATS: ClubStat[] = [
 
 export const LATEST_NEWS: LatestNewsItem[] = [
   {
-    id: "news-1",
+    id: "onchain-campus-2",
     tag: "Hoạt động CLB",
-    date: "08/12/2026",
-    title: "NDEC khởi động chuỗi chuyên đề AI & Dữ liệu cho sinh viên năm 2026",
+    date: "03/07/2026",
+    title:
+      "Onchain Campus #2: Cơ hội trong ngành Kinh tế số (Lễ ra mắt CLB & Ký kết MOU với HBA)",
     summary:
-      "Chuỗi workshop thực hành giúp thành viên tiếp cận phân tích dữ liệu thương mại điện tử và ứng dụng AI trong quản trị.",
+      "13:00 – 17:00, Thứ Sáu 03/07/2026 tại Thư viện Lầu 3, Cơ sở An Phú Đông. Gồm Lễ ra mắt CLB NDEC, ký kết MOU với Chi hội Blockchain TP.HCM (HBA) và tọa đàm Blockchain, AI, nghề nghiệp Kinh tế số.",
   },
   {
-    id: "news-2",
+    id: "nttu-ndec-ra-mat",
     tag: "Tuyển thành viên",
-    date: "02/12/2026",
-    title: "Mở đơn tuyển thành viên Gen 8 cho 3 ban chuyên môn tại NDEC",
+    date: "07/05/2026",
+    title:
+      "[THÔNG BÁO] NTTU Digital Economics Club (NDEC) Chính thức ra mắt & Mở đăng ký thành viên",
     summary:
-      "Cơ hội gia nhập Ban Chuyên môn, Ban Truyền thông và Ban Sự kiện dành cho sinh viên yêu thích kinh tế số.",
-  },
-  {
-    id: "news-3",
-    tag: "Chia sẻ kiến thức",
-    date: "25/11/2026",
-    title: "Tổng kết những điểm nhấn từ Mini Bootcamp Thiết kế Sản phẩm Số",
-    summary:
-      "Hơn 60 sinh viên đã hoàn thành nguyên mẫu giao diện đầu tiên và nhận góp ý trực tiếp từ mentor doanh nghiệp.",
+      "Công bố Quyết định thành lập số 813/QĐ-NTT, giới thiệu Ban Chủ nhiệm đầu tiên và mở form đăng ký thành viên.",
   },
 ];

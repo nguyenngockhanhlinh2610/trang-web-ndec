@@ -34,7 +34,7 @@ export const SAMPLE_CHARACTERS: CarouselCharacterItem[] = [
   },
   {
     id: "char-5",
-    name: "Đào Nguyễn Quỳnh Như",
+    name: "Nguyễn Đào Quỳnh Như",
     role: "Phó Chủ nhiệm CLB NDEC",
     description: "Phụ trách vận hành nội bộ và kết nối 3 ban chuyên môn.",
     image: createAvatarPlaceholder("QN", "#0284c7"),

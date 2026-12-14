@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { Badge, Button, Card } from "@/components/shared";
-import { CharacterCarousel } from "./filmstrip/CharacterCarousel";
+import { Scene as CharacterWaveScene } from "./threeui/Scene";
 import {
   CLUB_DEPARTMENTS,
   CLUB_LEADERSHIP_OVERVIEW,
@@ -230,14 +230,7 @@ export function StatsStrip() {
                     Di chuột hoặc kéo ngang để tương tác
                   </span>
                 </div>
-                <CharacterCarousel
-                  speed={0.79}
-                  scale={1.0}
-                  opacity={1.0}
-                  hue={0}
-                  saturation={1.0}
-                  brightness={1.0}
-                />
+                <CharacterWaveScene />
               </div>
             </Card>
           )}
