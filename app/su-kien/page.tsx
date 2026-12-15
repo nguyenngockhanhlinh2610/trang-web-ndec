@@ -25,31 +25,31 @@ export default function SuKienPage() {
   const featuredEvent = upcomingEvents[0] ?? events[0];
 
   const themes = [
-    "Workshop Chuyên môn",
-    "Talkshow & Kết nối",
-    "Bootcamp Thực chiến",
+    "Workshop & Chuyên đề AI/Web3",
+    "Unitour & Lễ ra mắt CLB",
+    "Tuyển thành viên & Gala NTTU",
   ];
 
   const stats = [
     {
       icon: CalendarClock,
-      label: "Sự kiện sắp diễn ra",
+      label: "Chương trình đang diễn ra",
       value: `${upcomingEvents.length} sự kiện`,
     },
     {
       icon: Sparkles,
-      label: "Tổng chương trình đã & đang mở",
+      label: "Tổng sự kiện năm 2026",
       value: `${events.length} hoạt động`,
     },
     {
       icon: Mic,
-      label: "Diễn giả từ doanh nghiệp",
-      value: "10+ chuyên gia",
+      label: "Đối tác & Diễn giả",
+      value: "HBA • BBO • GSA",
     },
     {
       icon: Users,
-      label: "Đối tượng tham dự",
-      value: "Sinh viên NDEC & Toàn trường",
+      label: "Đơn vị đồng hành",
+      value: "NTTU • QTKD • NDEC",
     },
   ];
 

@@ -6,6 +6,8 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  ExternalLink,
+  Film,
   MapPin,
   Mic,
   Users,
@@ -73,7 +75,7 @@ export default async function EventDetailPage({
     },
     {
       icon: Users,
-      label: "Quy mô dự kiến",
+      label: "Đối tượng / Quy mô",
       value: event.capacity,
       highlight: false,
     },
@@ -139,15 +141,30 @@ export default async function EventDetailPage({
           })}
         </div>
 
-        <div className="mt-7 overflow-hidden rounded-2xl border border-border bg-surface shadow-xs">
-          <div className="aspect-[16/9] max-h-[460px] w-full overflow-hidden bg-primary-light">
-            <img
-              src={event.poster}
-              alt={event.posterAlt}
-              className="h-full w-full object-cover"
-            />
+        {event.poster ? (
+          <div className="mt-7 overflow-hidden rounded-2xl border border-primary-border bg-gradient-to-br from-primary-light via-surface to-primary-light/70 p-4 shadow-xs sm:p-6">
+            <div className="flex items-center justify-center overflow-hidden rounded-xl border border-border bg-surface p-2">
+              <img
+                src={event.poster}
+                alt={event.posterAlt}
+                className="max-h-[520px] w-auto max-w-full rounded-lg object-contain"
+              />
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="mt-7 rounded-2xl border border-primary-border bg-gradient-to-br from-primary-light via-surface to-primary-light/70 p-8 text-center shadow-xs">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-border bg-surface text-primary">
+              <Film className="h-7 w-7" />
+            </span>
+            <p className="mt-3 text-lg font-bold text-ink">
+              Bài đăng dạng Video Reel trên Facebook
+            </p>
+            <p className="mt-1 text-sm text-muted">
+              Sự kiện này không có ảnh tĩnh — bạn có thể xem trực tiếp video
+              Reel ở liên kết bên dưới.
+            </p>
+          </div>
+        )}
 
         {/* Mục lục chuyển nhanh tới từng phần */}
         <nav
@@ -214,6 +231,55 @@ export default async function EventDetailPage({
                     ))}
                   </ul>
                 </div>
+
+                {event.postLinks.length > 0 && (
+                  <div className="mt-6 rounded-2xl border border-border bg-surface-muted/70 p-5">
+                    <h3 className="text-sm font-bold uppercase tracking-wide text-ink">
+                      Bài viết &amp; Video chính thức trên Facebook
+                    </h3>
+                    <div className="mt-3 flex flex-wrap gap-2.5">
+                      {event.postLinks.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-xl border border-primary-border bg-surface px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
+                        >
+                          <ExternalLink className="h-4 w-4 shrink-0" />
+                          <span>{link.label}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {event.galleryImages && event.galleryImages.length > 0 && (
+                  <div className="mt-6 space-y-4">
+                    <h3 className="text-base font-bold text-ink">
+                      Hình ảnh lịch trình &amp; tổng kết (Recap)
+                    </h3>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {event.galleryImages.map((img) => (
+                        <div
+                          key={img.src}
+                          className="overflow-hidden rounded-2xl border border-primary-border/80 bg-surface-muted"
+                        >
+                          <div className="flex h-64 items-center justify-center bg-surface p-2">
+                            <img
+                              src={img.src}
+                              alt={img.alt}
+                              className="max-h-full max-w-full rounded-lg object-contain"
+                            />
+                          </div>
+                          <p className="border-t border-border bg-surface px-4 py-2.5 text-xs font-medium text-muted sm:text-sm">
+                            {img.alt}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </Card>
             </div>
 
@@ -316,7 +382,7 @@ export default async function EventDetailPage({
                   <Mic className="mt-1 h-4 w-4 shrink-0 text-primary" />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-                      Diễn giả / Điều phối
+                      Đơn vị / Diễn giả
                     </p>
                     <p className="mt-0.5 text-sm font-medium leading-relaxed text-ink sm:text-base">
                       {event.speaker}
@@ -328,7 +394,7 @@ export default async function EventDetailPage({
                   <Users className="mt-1 h-4 w-4 shrink-0 text-primary" />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-                      Quy mô dự kiến
+                      Đối tượng / Quy mô
                     </p>
                     <p className="mt-0.5 text-base font-semibold text-ink">
                       {event.capacity}
