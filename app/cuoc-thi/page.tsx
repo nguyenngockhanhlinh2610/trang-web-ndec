@@ -27,31 +27,31 @@ export default function CuocThiPage() {
     contests.find((c) => c.status === "open") ?? contests[0];
 
   const themes = [
-    "Chiến lược Kinh tế Số",
-    "FinTech & Sản phẩm Số",
-    "Phân tích Dữ liệu Kinh doanh",
+    "Gen A.I & Tiếng Anh",
+    "CEO Thời đại số",
+    "Sinh viên Kinh doanh số",
   ];
 
   const stats = [
     {
       icon: Trophy,
-      label: "Tổng giải thưởng mùa giải",
-      value: "110+ Triệu VNĐ",
-    },
-    {
-      icon: CalendarClock,
-      label: "Cuộc thi đang & sắp mở",
-      value: `${activeCount} cuộc thi`,
-    },
-    {
-      icon: Users,
-      label: "Sinh viên tham gia mỗi năm",
-      value: "500+ thí sinh",
+      label: "Giải thưởng CEO Thời đại số",
+      value: "19 Triệu VNĐ",
     },
     {
       icon: Award,
-      label: "Doanh nghiệp & Mentor đồng hành",
-      value: "20+ đối tác",
+      label: "Cuộc thi Sáng tạo Gen A.I",
+      value: "Suất ĐH CJCU",
+    },
+    {
+      icon: CalendarClock,
+      label: "Tổng sân chơi mùa giải 2026",
+      value: `${contests.length} cuộc thi`,
+    },
+    {
+      icon: Users,
+      label: "Đơn vị phối hợp tổ chức",
+      value: "NTTU • QTKD • NDEC",
     },
   ];
 
@@ -119,7 +119,9 @@ export default function CuocThiPage() {
                   size="lg"
                   variant="outline"
                 >
-                  Chi tiết cuộc thi đang mở
+                  {featuredContest.status === "open"
+                    ? "Chi tiết cuộc thi đang mở"
+                    : "Xem tiêu điểm mùa giải"}
                 </Button>
               )}
             </div>
@@ -132,7 +134,9 @@ export default function CuocThiPage() {
                 <div className="flex items-center justify-between gap-2 bg-primary px-6 py-3.5 text-white">
                   <span className="inline-flex items-center gap-2 text-sm font-bold">
                     <Sparkles className="h-4 w-4" />
-                    Tâm điểm đang mở đăng ký
+                    {featuredContest.status === "open"
+                      ? "Tâm điểm đang mở đăng ký"
+                      : "Tiêu điểm mùa giải 2026"}
                   </span>
                   <span className="rounded-full bg-primary-hover px-3 py-0.5 text-xs font-semibold text-primary-light">
                     {featuredContest.season}
@@ -192,7 +196,9 @@ export default function CuocThiPage() {
                       size="lg"
                       className="w-full"
                     >
-                      Xem thể lệ &amp; Đăng ký ngay
+                      {featuredContest.status === "open"
+                        ? "Xem thể lệ & Đăng ký ngay"
+                        : "Xem chi tiết cuộc thi"}
                       <ArrowRight className="h-4 w-4" />
                     </Button>
                   </div>

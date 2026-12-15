@@ -8,6 +8,7 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  ExternalLink,
   GraduationCap,
   MapPin,
   ShieldCheck,
@@ -152,12 +153,12 @@ export default async function ContestDetailPage({
           })}
         </div>
 
-        <div className="mt-7 overflow-hidden rounded-2xl border border-border bg-surface shadow-xs">
-          <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden bg-primary-light">
+        <div className="mt-7 overflow-hidden rounded-2xl border border-primary-border bg-gradient-to-br from-primary-light via-surface to-primary-light/70 p-4 shadow-xs sm:p-6">
+          <div className="flex items-center justify-center overflow-hidden rounded-xl border border-border bg-surface p-2">
             <img
               src={contest.banner}
               alt={contest.bannerAlt}
-              className="h-full w-full object-cover"
+              className="max-h-[520px] w-auto max-w-full rounded-lg object-contain"
             />
           </div>
         </div>
@@ -227,6 +228,43 @@ export default async function ContestDetailPage({
                     ))}
                   </ul>
                 </div>
+
+                {contest.postLinks.length > 0 && (
+                  <div className="mt-6 rounded-2xl border border-border bg-surface-muted/70 p-5">
+                    <h3 className="text-sm font-bold uppercase tracking-wide text-ink">
+                      Bài viết thông báo &amp; tổng kết chính thức
+                    </h3>
+                    <div className="mt-3 flex flex-wrap gap-2.5">
+                      {contest.postLinks.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-xl border border-primary-border bg-surface px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
+                        >
+                          <ExternalLink className="h-4 w-4 shrink-0" />
+                          <span>{link.label}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {contest.galleryImage && (
+                  <div className="mt-6 overflow-hidden rounded-2xl border border-primary-border bg-surface-muted">
+                    <img
+                      src={contest.galleryImage}
+                      alt={contest.galleryImageAlt ?? contest.title}
+                      className="h-auto w-full object-cover"
+                    />
+                    {contest.galleryImageAlt && (
+                      <p className="border-t border-border bg-surface px-4 py-2.5 text-sm font-medium text-muted">
+                        {contest.galleryImageAlt}
+                      </p>
+                    )}
+                  </div>
+                )}
               </Card>
             </div>
 
