@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Badge, Button, Card, Section } from "@/components/shared";
 import { getAllEvents } from "@/content/events";
 import { getAllContests } from "@/content/contests";
+import { SectionHeaderBox } from "./SectionHeaderBox";
 import { LATEST_NEWS } from "./homeData";
 
 export function QuickPreviewSections() {
@@ -16,17 +17,16 @@ export function QuickPreviewSections() {
   return (
     <>
       {/* 1. Tin tức mới nhất */}
-      <Section
-        id="tin-tuc-moi"
-        className="bg-surface"
-        title="Tin tức mới nhất"
-        subtitle="Cập nhật nhanh các hoạt động nổi bật, thông báo tuyển thành viên và bài viết chuyên môn từ NDEC."
-        action={
-          <Button href="/tin-tuc" variant="outline" size="sm">
-            Xem tất cả tin tức
-          </Button>
-        }
-      >
+      <Section id="tin-tuc-moi" className="bg-surface">
+        <SectionHeaderBox
+          title="Tin tức mới nhất"
+          subtitle="Cập nhật nhanh các hoạt động nổi bật, thông báo tuyển thành viên và bài viết chuyên môn từ NDEC."
+          action={
+            <Button href="/tin-tuc" variant="outline" size="sm">
+              Xem tất cả tin tức
+            </Button>
+          }
+        />
         <div className="grid gap-6 md:grid-cols-2">
           {LATEST_NEWS.map((item) => (
             <Card key={item.id} hoverable className="flex flex-col justify-between">
@@ -57,14 +57,16 @@ export function QuickPreviewSections() {
       <Section
         id="su-kien-sap-toi"
         className="border-y border-primary-border/60 bg-primary-light/45"
-        title="Sự kiện sắp tới"
-        subtitle="Tham gia workshop, talkshow và buổi chia sẻ thực chiến cùng chuyên gia trong ngành."
-        action={
-          <Button href="/su-kien" variant="outline" size="sm">
-            Xem tất cả sự kiện
-          </Button>
-        }
       >
+        <SectionHeaderBox
+          title="Sự kiện sắp tới"
+          subtitle="Tham gia workshop, talkshow và buổi chia sẻ thực chiến cùng chuyên gia trong ngành."
+          action={
+            <Button href="/su-kien" variant="outline" size="sm">
+              Xem tất cả sự kiện
+            </Button>
+          }
+        />
         <div className="grid gap-6 md:grid-cols-2">
           {upcomingEvents.map((event) => (
             <Card key={event.slug} hoverable className="flex flex-col justify-between">
@@ -92,17 +94,16 @@ export function QuickPreviewSections() {
       </Section>
 
       {/* 3. Cuộc thi nổi bật */}
-      <Section
-        id="cuoc-thi-noi-bat"
-        className="bg-surface"
-        title="Cuộc thi nổi bật"
-        subtitle="Thử thách tư duy chiến lược, giải quyết bài toán thực tế và rinh giải thưởng hấp dẫn."
-        action={
-          <Button href="/cuoc-thi" variant="outline" size="sm">
-            Xem tất cả cuộc thi
-          </Button>
-        }
-      >
+      <Section id="cuoc-thi-noi-bat" className="bg-surface">
+        <SectionHeaderBox
+          title="Cuộc thi nổi bật"
+          subtitle="Thử thách tư duy chiến lược, giải quyết bài toán thực tế và rinh giải thưởng hấp dẫn."
+          action={
+            <Button href="/cuoc-thi" variant="outline" size="sm">
+              Xem tất cả cuộc thi
+            </Button>
+          }
+        />
         <div className="grid gap-6 md:grid-cols-2">
           {featuredContests.map((contest) => (
             <Card key={contest.slug} hoverable className="flex flex-col justify-between">

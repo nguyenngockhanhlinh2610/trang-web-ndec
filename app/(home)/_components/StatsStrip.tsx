@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { Badge, Button, Card } from "@/components/shared";
+import { SectionHeaderBox } from "./SectionHeaderBox";
 import { Scene as CharacterWaveScene } from "./threeui/Scene";
 import {
   CLUB_DEPARTMENTS,
@@ -51,14 +52,10 @@ export function StatsStrip() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Khối trên: Gộp chung Ban Cố vấn & Chủ Nhiệm NDEC thành 1 mục */}
         <div className="mb-10">
-          <div className="mb-5">
-            <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
-              Ban Cố vấn &amp; Điều hành NDEC
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              Chọn để xem thông tin Ban Cố vấn, Chủ Nhiệm NDEC và định hướng hoạt động của Câu lạc bộ.
-            </p>
-          </div>
+          <SectionHeaderBox
+            title="Ban Cố vấn & Điều hành NDEC"
+            subtitle="Chọn để xem thông tin Ban Cố vấn, Chủ Nhiệm NDEC và định hướng hoạt động của Câu lạc bộ."
+          />
 
           <button
             type="button"
@@ -214,6 +211,11 @@ export function StatsStrip() {
                           {member.role}
                         </p>
                         <p className="truncate text-xs text-muted">{member.cohort}</p>
+                        {member.email && (
+                          <p className="truncate text-[11px] text-accent">
+                            {member.email}
+                          </p>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -237,16 +239,10 @@ export function StatsStrip() {
         </div>
 
         {/* Khối dưới: 3 Ban Chuyên Môn Tại NDEC */}
-        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
-              3 Ban Chuyên Môn Tại NDEC
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              Chọn từng ban để xem mô tả chi tiết, Trưởng ban, Phó ban và các thành viên đang tham gia.
-            </p>
-          </div>
-        </div>
+        <SectionHeaderBox
+          title="3 Ban Chuyên Môn Tại NDEC"
+          subtitle="Chọn từng ban để xem mô tả chi tiết, Trưởng ban, Phó ban và các thành viên đang tham gia."
+        />
 
         {/* 3 mục: Ban Truyền thông, Ban Sự kiện, Ban Học thuật */}
         <div className="grid gap-5 md:grid-cols-3">

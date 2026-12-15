@@ -12,8 +12,11 @@ export type CharacterProfilePayload = {
   role: string;
 };
 
+export type CharacterWaveGroup = "executive" | "advisor";
+
 export type CharacterCarouselProps = {
   variant?: CharacterCarouselVariant;
+  group?: CharacterWaveGroup;
   speed?: number;
   scale?: number;
   opacity?: number;
@@ -49,7 +52,10 @@ function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(maximum, Math.max(minimum, value));
 }
 
-function buildFocusedDocument(variant: CharacterCarouselVariant) {
+function buildFocusedDocument(
+  variant: CharacterCarouselVariant,
+  group: CharacterWaveGroup
+) {
   const focusStyles = `<style data-character-carousel-focus>
 :root { --character-carousel-scale: 1; }
 html, body, .stage { width: 100%; height: 100%; margin: 0; overflow: hidden; }
@@ -57,6 +63,7 @@ html, body, .stage { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .deck { transform: scale(var(--character-carousel-scale)); transform-origin: 50% 50%; }
 </style>`;
   const controls = `<script data-character-carousel-controls>
+window.__CHARACTER_WAVE_GROUP = ${JSON.stringify(group)};
 (function () {
   var nativeFrame = window.requestAnimationFrame.bind(window);
   var clock = { real: null, virtual: null };
@@ -101,6 +108,7 @@ html, body, .stage { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 
 export function CharacterCarousel({
   variant = CHARACTER_CAROUSEL_DEFAULTS.variant,
+  group = "executive",
   speed = CHARACTER_CAROUSEL_DEFAULTS.speed,
   scale = CHARACTER_CAROUSEL_DEFAULTS.scale,
   opacity = CHARACTER_CAROUSEL_DEFAULTS.opacity,
@@ -119,7 +127,7 @@ export function CharacterCarousel({
   const safeSpeed = clamp(speed, 0, 2.5);
   const safeScale = clamp(scale, 0.7, 1.3);
   const paused = !hostVisible || !documentVisible || safeSpeed === 0;
-  const source = useMemo(() => buildFocusedDocument(variant), [variant]);
+  const source = useMemo(() => buildFocusedDocument(variant, group), [variant, group]);
 
   const postControls = useCallback(() => {
     iframeRef.current?.contentWindow?.postMessage(

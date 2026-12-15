@@ -8,6 +8,7 @@ export interface DepartmentMember {
   name: string;
   role: string;
   cohort: string;
+  email?: string;
 }
 
 export interface ClubDepartment {
@@ -53,9 +54,54 @@ export const CLUB_LEADERSHIP_OVERVIEW: ClubLeadershipOverview = {
   ],
   advisors: [
     {
+      name: "TS. Bùi Văn Thời",
+      role: "Phó Trưởng Khoa • Tiến sĩ",
+      cohort: "Khoa QTKD, Trường Đại học Nguyễn Tất Thành",
+      email: "bvthoi@ntt.edu.vn",
+    },
+    {
       name: "ThS. Trần Thanh Tùng",
-      role: "Cố vấn chuyên môn",
-      cohort: "Phó Trưởng Bộ môn Kinh tế số",
+      role: "Phó Trưởng Bộ môn Kinh tế số • Thạc sĩ",
+      cohort: "Khoa QTKD, Trường Đại học Nguyễn Tất Thành",
+      email: "tran.tung@ntt.edu.vn",
+    },
+    {
+      name: "Nguyễn Minh Phú",
+      role: "Trưởng Ban Hoạt động • Cử nhân",
+      cohort: "Chi hội Blockchain TP. HCM",
+      email: "phunm@hcmba.vn",
+    },
+    {
+      name: "Đỗ Anh Việt",
+      role: "Giám Đốc • Cử nhân",
+      cohort: "Công Ty TNHH TM DV GTVSEO & Công Ty TNHH TMDV The AI Growth",
+      email: "Vincent@gtvseo.com",
+    },
+    {
+      name: "Nguyễn Minh Sang",
+      role: "Chuyên gia đào tạo Công nghệ số • Kỹ sư",
+      cohort: "Cardano Vietnam Community",
+      email: "nguyenminhsang1508@gmail.com",
+    },
+    {
+      name: "Đỗ Đức Châu",
+      role: "Giám Đốc • Cử nhân",
+      cohort: "Công Ty TNHH Giải Pháp Công Nghệ Tre Việt",
+    },
+    {
+      name: "Bùi Văn Hưng",
+      role: "Co-Founder • Cử nhân",
+      cohort: "Công Ty TNHH Giải Pháp Công Nghệ Tre Việt",
+    },
+    {
+      name: "Mai Thanh Nhã",
+      role: "Giám Đốc • Cử nhân",
+      cohort: "Công ty TNHH OLYM3",
+    },
+    {
+      name: "Bùi Quang Minh",
+      role: "Ambassador Leader • Cử nhân",
+      cohort: "Midnight Network",
     },
   ],
   executives: [
