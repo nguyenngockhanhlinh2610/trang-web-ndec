@@ -61,9 +61,7 @@ export function HeroSection() {
                 Chào mừng đến với CLB Kinh tế Số NDEC
               </Badge>
               <h1 className="mt-4 text-3xl font-bold tracking-tight text-white drop-shadow-sm sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-                Kết nối tri thức,{" "}
-                <span className="text-primary-light">kiến tạo giá trị số</span> cùng Câu Lạc Bộ{" "}
-                <span className="whitespace-nowrap">Kinh tế số - NDEC</span>
+                <span className="text-primary-light">NDEC</span> - CÂU LẠC BỘ KINH TẾ SỐ
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/95 drop-shadow-sm sm:text-lg">
                 Trực thuộc Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành – NDEC là
