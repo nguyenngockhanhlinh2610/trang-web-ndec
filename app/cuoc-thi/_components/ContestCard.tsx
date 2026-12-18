@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Calendar,
+  ExternalLink,
   GraduationCap,
   MapPin,
   Trophy,
@@ -25,48 +26,44 @@ export function ContestCard({ contest }: ContestCardProps) {
       className="group overflow-hidden border-primary-border/80 !p-0"
     >
       <div className="grid lg:grid-cols-12">
-        {/* Cột ảnh minh họa */}
-        <Link
-          href={`/cuoc-thi/${contest.slug}`}
-          className="relative block aspect-[16/10] w-full overflow-hidden border-b border-border bg-primary-light lg:col-span-5 lg:aspect-auto lg:min-h-[380px] lg:border-r lg:border-b-0"
-        >
-          <img
-            src={contest.banner}
-            alt={contest.bannerAlt}
-            className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-              isEnded ? "opacity-85 grayscale-[20%]" : ""
-            }`}
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent" />
-
-          <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
-            <ContestStatusBadge status={contest.status} onImage />
-            <Badge
-              variant="neutral"
-              className="!border-surface/30 !bg-ink/70 !text-white backdrop-blur-xs"
-            >
+        {/* Cột ảnh poster: bố cục khung trưng bày thông minh, hiển thị trọn vẹn 100% ảnh gốc không bị cắt chữ */}
+        <div className="flex flex-col justify-between gap-4 border-b border-border bg-gradient-to-br from-primary-light via-surface to-primary-light/70 p-4 sm:p-5 lg:col-span-5 lg:border-r lg:border-b-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <ContestStatusBadge status={contest.status} />
+            <Badge variant="neutral" className="!bg-surface">
               {contest.season}
             </Badge>
           </div>
 
-          <div className="absolute right-4 bottom-4 left-4">
-            <div className="inline-flex items-center gap-3 rounded-xl border border-primary-border bg-surface/95 px-4 py-2.5 shadow-sm backdrop-blur-xs">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
-                <Trophy className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-medium text-muted">
-                  Tổng giá trị giải thưởng
-                </p>
-                <p className="text-lg font-bold text-primary">
-                  {contest.totalPrize}
-                </p>
-              </div>
+          <Link
+            href={`/cuoc-thi/${contest.slug}`}
+            className="flex h-64 w-full items-center justify-center overflow-hidden rounded-2xl border border-primary-border/70 bg-surface p-2 shadow-xs sm:h-72 lg:h-80"
+          >
+            <img
+              src={contest.banner}
+              alt={contest.bannerAlt}
+              className={`max-h-full max-w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.02] ${
+                isEnded ? "opacity-95" : ""
+              }`}
+            />
+          </Link>
+
+          <div className="flex items-center gap-3 rounded-xl border border-primary-border bg-surface px-4 py-3 shadow-xs">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+              <Trophy className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-muted">
+                Giải thưởng / Vinh danh
+              </p>
+              <p className="text-base font-bold text-primary sm:text-lg">
+                {contest.totalPrize}
+              </p>
             </div>
           </div>
-        </Link>
+        </div>
 
-        {/* Cột thông tin chi tiết đầy đủ, không cắt chữ */}
+        {/* Cột thông tin chi tiết bên phải */}
         <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -87,13 +84,13 @@ export function ContestCard({ contest }: ContestCardProps) {
               {contest.summary}
             </p>
 
-            {/* Khung thông tin chính: bố cục 2 cột rộng rãi, hiển thị trọn vẹn nội dung */}
+            {/* Khung thông tin chính: 2 cột cân đối, không cắt chữ */}
             <div className="mt-5 grid gap-3.5 rounded-xl border border-primary-border/80 bg-primary-light/60 p-4 sm:grid-cols-2">
               <div className="flex items-start gap-2.5">
                 <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <div>
                   <p className="text-xs font-medium text-muted">
-                    Hạn chót đăng ký
+                    Mốc thời gian chính
                   </p>
                   <p className="text-sm font-bold text-ink sm:text-base">
                     {contest.registrationDeadline}
@@ -117,7 +114,7 @@ export function ContestCard({ contest }: ContestCardProps) {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <div>
                   <p className="text-xs font-medium text-muted">
-                    Địa điểm tổ chức
+                    Địa điểm / Phạm vi
                   </p>
                   <p className="text-sm font-semibold text-ink">
                     {contest.location}
@@ -138,22 +135,26 @@ export function ContestCard({ contest }: ContestCardProps) {
               </div>
             </div>
 
-            {/* Lộ trình tóm tắt rõ tên vòng + thời gian */}
+            {/* Lộ trình tóm tắt */}
             <div className="mt-5">
               <p className="text-xs font-bold uppercase tracking-wide text-muted">
                 Lộ trình {contest.timeline.length} chặng thi chính
               </p>
-              <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+              <div
+                className={`mt-2.5 grid gap-2 ${
+                  contest.timeline.length > 1 ? "sm:grid-cols-2" : ""
+                }`}
+              >
                 {contest.timeline.map((step, index) => (
                   <div
                     key={index}
-                    className={`rounded-xl border px-3 py-2 text-sm ${
+                    className={`rounded-xl border px-3.5 py-2.5 text-sm ${
                       step.isCurrent
                         ? "border-primary-border bg-primary-light"
                         : "border-border bg-surface-muted/70"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
                         className={`font-bold ${
                           step.isCurrent ? "text-primary" : "text-ink"
@@ -161,11 +162,11 @@ export function ContestCard({ contest }: ContestCardProps) {
                       >
                         {step.phase}
                       </span>
-                      <span className="text-xs font-medium text-muted">
+                      <span className="text-xs font-semibold text-primary">
                         {step.date}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs font-medium text-muted sm:text-sm">
+                    <p className="mt-1 text-xs font-medium text-muted sm:text-sm">
                       {step.title}
                     </p>
                   </div>
@@ -175,12 +176,25 @@ export function ContestCard({ contest }: ContestCardProps) {
           </div>
 
           <div className="mt-6 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-muted">
-              Đơn vị tổ chức:{" "}
-              <span className="font-semibold text-ink">
-                {contest.organizer}
-              </span>
-            </p>
+            <div className="space-y-1">
+              <p className="text-sm text-muted">
+                Đơn vị:{" "}
+                <span className="font-semibold text-ink">
+                  {contest.organizer}
+                </span>
+              </p>
+              {contest.postLinks[0] && (
+                <a
+                  href={contest.postLinks[0].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  {contest.postLinks[0].label}
+                </a>
+              )}
+            </div>
             <Button
               href={`/cuoc-thi/${contest.slug}`}
               variant={isOpen ? "primary" : isEnded ? "outline" : "secondary"}
