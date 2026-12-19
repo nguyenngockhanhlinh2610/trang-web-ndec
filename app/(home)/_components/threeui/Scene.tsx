@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   GraduationCap,
+  Mail,
   Sparkles,
   Users,
   X,
@@ -14,6 +15,7 @@ import { Badge } from "@/components/shared";
 import {
   CharacterCarousel,
   type CharacterProfilePayload,
+  type CharacterWaveGroup,
 } from "./CharacterCarousel";
 
 interface MemberFacebookProfile {
@@ -22,22 +24,132 @@ interface MemberFacebookProfile {
   badgeText: string;
   department: string;
   unit: string;
+  email?: string;
   bio: string;
   highlights: string[];
 }
 
 const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
   {
+    name: "TS. Bùi Văn Thời",
+    role: "Cố vấn chuyên môn • Tiến sĩ",
+    badgeText: "Ban Cố vấn",
+    department: "Phó Trưởng Khoa Quản trị Kinh doanh",
+    unit: "Khoa QTKD, Trường Đại học Nguyễn Tất Thành",
+    email: "bvthoi@ntt.edu.vn",
+    bio: "Đồng hành định hướng chiến lược phát triển, bảo trợ học thuật và kết nối nguồn lực cho CLB Kinh tế Số NDEC.",
+    highlights: [
+      "Định hướng chiến lược và bảo trợ chuyên môn cho hoạt động của CLB",
+      "Kết nối Khoa Quản trị Kinh doanh, Nhà trường và mạng lưới chuyên gia",
+      "Cố vấn phát triển các chương trình học thuật quy mô lớn cho sinh viên",
+    ],
+  },
+  {
     name: "ThS. Trần Thanh Tùng",
-    role: "Cố vấn chuyên môn",
+    role: "Cố vấn chuyên môn • Thạc sĩ",
     badgeText: "Ban Cố vấn",
     department: "Phó Trưởng Bộ môn Kinh tế số",
-    unit: "Khoa Quản trị Kinh doanh • Trường Đại học Nguyễn Tất Thành",
+    unit: "Khoa QTKD, Trường Đại học Nguyễn Tất Thành",
+    email: "tran.tung@ntt.edu.vn",
     bio: "Đồng hành định hướng học thuật, cố vấn chuyên môn và kết nối mạng lưới nghiên cứu kinh tế số cho CLB NDEC.",
     highlights: [
-      "Định hướng chiến lược và nội dung chuyên môn cho các chương trình của CLB",
+      "Định hướng nội dung chuyên môn về kinh tế số và chuyển đổi số cho CLB",
       "Cố vấn đề tài nghiên cứu khoa học, cuộc thi học thuật và dự án sinh viên",
       "Kết nối giảng viên, chuyên gia ngành và đối tác doanh nghiệp cùng NDEC",
+    ],
+  },
+  {
+    name: "Nguyễn Minh Phú",
+    role: "Cố vấn chuyên môn • Cử nhân",
+    badgeText: "Ban Cố vấn",
+    department: "Trưởng Ban Hoạt động Chi hội Blockchain TP. HCM",
+    unit: "Chi hội Blockchain TP. HCM",
+    email: "phunm@hcmba.vn",
+    bio: "Cố vấn kết nối hệ sinh thái Web3, Blockchain và các chương trình cộng đồng công nghệ cho sinh viên NDEC.",
+    highlights: [
+      "Cố vấn tổ chức các chương trình tọa đàm công nghệ và Onchain Campus",
+      "Kết nối mạng lưới chuyên gia, cộng đồng Blockchain TP. HCM (HBA)",
+      "Hỗ trợ định hướng nghề nghiệp trong lĩnh vực kinh tế số & Web3",
+    ],
+  },
+  {
+    name: "Đỗ Anh Việt",
+    role: "Cố vấn chuyên môn • Cử nhân",
+    badgeText: "Ban Cố vấn",
+    department: "Giám Đốc",
+    unit: "Công Ty TNHH TM DV GTVSEO và Công Ty TNHH TMDV The AI Growth",
+    email: "Vincent@gtvseo.com",
+    bio: "Cố vấn thực chiến về tăng trưởng số, Digital Marketing, SEO và ứng dụng AI trong kinh doanh.",
+    highlights: [
+      "Chia sẻ kinh nghiệm triển khai chiến lược tăng trưởng số & AI thực tế",
+      "Cố vấn chuyên môn cho các dự án truyền thông, marketing số của CLB",
+      "Kết nối cơ hội học hỏi thực tiễn và thực tập doanh nghiệp cho sinh viên",
+    ],
+  },
+  {
+    name: "Nguyễn Minh Sang",
+    role: "Cố vấn chuyên môn • Kỹ sư",
+    badgeText: "Ban Cố vấn",
+    department: "Chuyên gia đào tạo Công nghệ số",
+    unit: "Cardano Vietnam Community",
+    email: "nguyenminhsang1508@gmail.com",
+    bio: "Chuyên gia đào tạo công nghệ số, đồng hành chia sẻ kiến thức công nghệ nền tảng và đổi mới sáng tạo cùng NDEC.",
+    highlights: [
+      "Cố vấn nội dung đào tạo về công nghệ số và ứng dụng thực tế",
+      "Đồng hành hướng dẫn sinh viên tiếp cận các hệ sinh thái công nghệ mới",
+      "Hỗ trợ chuyên môn cho các buổi workshop và cuộc thi công nghệ",
+    ],
+  },
+  {
+    name: "Đỗ Đức Châu",
+    role: "Cố vấn chuyên môn • Cử nhân",
+    badgeText: "Ban Cố vấn",
+    department: "Giám Đốc",
+    unit: "Công Ty TNHH Giải Pháp Công Nghệ Tre Việt",
+    bio: "Cố vấn định hướng giải pháp công nghệ, chuyển đổi số doanh nghiệp và kỹ năng triển khai dự án thực tế.",
+    highlights: [
+      "Cố vấn góc nhìn doanh nghiệp về giải pháp công nghệ và chuyển đổi số",
+      "Góp ý hoàn thiện sản phẩm, mô hình dự án cho các đội thi sinh viên",
+      "Mở rộng cơ hội kết nối doanh nghiệp công nghệ với CLB NDEC",
+    ],
+  },
+  {
+    name: "Bùi Văn Hưng",
+    role: "Cố vấn chuyên môn • Cử nhân",
+    badgeText: "Ban Cố vấn",
+    department: "Co-Founder",
+    unit: "Công Ty TNHH Giải Pháp Công Nghệ Tre Việt",
+    bio: "Đồng hành chia sẻ kinh nghiệm khởi nghiệp công nghệ, xây dựng đội ngũ và phát triển sản phẩm số.",
+    highlights: [
+      "Cố vấn tư duy khởi nghiệp, xây dựng và vận hành dự án công nghệ",
+      "Chia sẻ kinh nghiệm thực chiến từ góc độ nhà sáng lập doanh nghiệp",
+      "Hỗ trợ định hướng kỹ năng nghề nghiệp cho thành viên NDEC",
+    ],
+  },
+  {
+    name: "Mai Thanh Nhã",
+    role: "Cố vấn chuyên môn • Cử nhân",
+    badgeText: "Ban Cố vấn",
+    department: "Giám Đốc",
+    unit: "Công ty TNHH OLYM3",
+    bio: "Cố vấn phát triển cộng đồng công nghệ, Web3 và hỗ trợ các sáng kiến đổi mới sáng tạo của sinh viên.",
+    highlights: [
+      "Cố vấn xây dựng các sân chơi công nghệ và hackathon cho sinh viên",
+      "Kết nối nguồn lực mentor và cộng đồng công nghệ OLYM3",
+      "Định hướng phát triển kỹ năng hội nhập trong ngành kinh tế số",
+    ],
+  },
+  {
+    name: "Bùi Quang Minh",
+    role: "Cố vấn chuyên môn • Cử nhân",
+    badgeText: "Ban Cố vấn",
+    department: "Ambassador Leader",
+    unit: "Midnight Network",
+    bio: "Cố vấn mở rộng kết nối cộng đồng công nghệ quốc tế và nâng cao năng lực ngoại ngữ – chuyên môn số.",
+    highlights: [
+      "Chia sẻ kinh nghiệm phát triển cộng đồng đại sứ công nghệ",
+      "Cố vấn chuyên đề về bảo mật dữ liệu và ứng dụng công nghệ mới",
+      "Kết nối sinh viên NDEC với các chương trình học thuật và cộng đồng mở",
     ],
   },
   {
@@ -127,6 +239,8 @@ function getInitials(name: string): string {
 }
 
 export function Scene() {
+  const [activeGroup, setActiveGroup] =
+    useState<CharacterWaveGroup>("executive");
   const [selectedProfile, setSelectedProfile] =
     useState<MemberFacebookProfile | null>(null);
 
@@ -171,9 +285,50 @@ export function Scene() {
 
   return (
     <>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div
+          role="tablist"
+          aria-label="Chọn nhóm nhân sự trên dải phim"
+          className="inline-flex rounded-xl border border-border bg-surface-muted p-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeGroup === "executive"}
+            onClick={() => setActiveGroup("executive")}
+            className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+              activeGroup === "executive"
+                ? "bg-primary text-white shadow-xs"
+                : "text-muted hover:text-ink"
+            }`}
+          >
+            Ban Điều hành (6)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeGroup === "advisor"}
+            onClick={() => setActiveGroup("advisor")}
+            className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+              activeGroup === "advisor"
+                ? "bg-primary text-white shadow-xs"
+                : "text-muted hover:text-ink"
+            }`}
+          >
+            Ban Cố vấn (9)
+          </button>
+        </div>
+
+        <span className="text-xs text-muted">
+          Bấm vào thẻ thành viên để xem hồ sơ chi tiết
+        </span>
+      </div>
+
       <div className="shader-frame">
         <CharacterCarousel
+          key={activeGroup}
           variant="wave"
+          group={activeGroup}
           speed={1.00}
           scale={1.00}
           opacity={1.00}
@@ -277,6 +432,15 @@ export function Scene() {
                     />
                     <span>{selectedProfile.unit}</span>
                   </li>
+                  {selectedProfile.email && (
+                    <li className="flex items-start gap-2.5">
+                      <Mail
+                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                        aria-hidden="true"
+                      />
+                      <span>{selectedProfile.email}</span>
+                    </li>
+                  )}
                   <li className="flex items-start gap-2.5">
                     <Users
                       className="mt-0.5 h-4 w-4 shrink-0 text-primary"
