@@ -1,0 +1,158 @@
+"use client";
+
+import { useEffect, useMemo, type CSSProperties } from "react";
+import source from "./sources/button-index";
+
+export type NeuformIsolatedEffectProps = {
+  mode?: "light" | "dark";
+  hue?: number;
+  saturation?: number;
+  brightness?: number;
+  className?: string;
+  style?: CSSProperties;
+};
+
+export const SELECTED_BUTTON_STUDIES = {
+  "glassy-split": { index: 2, title: "Glassy Split", light: "#0e1014", dark: "#0e1014" },
+  "generate-site": { index: 3, title: "Generate Site", light: "#100421", dark: "#100421" },
+  "chrome-upload": { index: 4, title: "Chrome Upload", light: "#d1d1d1", dark: "#16191f" },
+  "book-a-demo": { index: 7, title: "Book a Demo", light: "#fafafa", dark: "#171b1b" },
+  "iridescent-glass": { index: 8, title: "Iridescent Glass", light: "#f2f2f1", dark: "#171b28" },
+  "create-and-get-started": { index: 9, title: "Create & Get Started", light: "#ffffff", dark: "#191d25" },
+  "soft-surface": { index: 10, title: "Soft Surface", light: "#dce1e5", dark: "#222a34" },
+  balloon: { index: 11, title: "Balloon", light: "#11131d", dark: "#11131d" },
+  "light-switch": { index: 14, title: "Light Switch", light: "#e6ebff", dark: "#171c33" },
+  "start-growing": { index: 16, title: "Start Growing", light: "#ecf3e9", dark: "#102019" },
+  "car-controls": { index: 18, title: "Car Controls", light: "#e8eaed", dark: "#191d24" },
+} as const;
+
+export type SelectedButtonStudyVariant = keyof typeof SELECTED_BUTTON_STUDIES;
+
+function focusedSource(index: number, mode: "light" | "dark", background: string) {
+  const style = `<style data-threeui-study-focus>
+    html, body, body > main, .button-list, .button-row[data-index="${index}"],
+    .button-row[data-index="${index}"] .stage-frame,
+    .button-row[data-index="${index}"] .stage { width: 100% !important; height: 100% !important; min-height: 0 !important; }
+    html, body { margin: 0 !important; padding: 0 !important; overflow: hidden !important; background: ${background} !important; }
+    body > main { max-width: none !important; padding: 0 !important; }
+    .list-header, .list-footer, .button-row .number, .button-row .study-meta, .button-row .source { display: none !important; }
+    .button-list { display: block !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+    .button-row { display: none !important; }
+    .button-row[data-index="${index}"] { display: block !important; border: 0 !important; padding: 0 !important; }
+    .button-row[data-index="${index}"] .stage-frame { display: block !important; overflow: hidden !important; }
+    .button-row[data-index="${index}"] .stage { display: block !important; overflow: hidden !important; }
+    .button-row[data-index="${index}"] .artboard {
+      top: 50% !important;
+      transform: translate(-50%, -50%) scale(var(--threeui-study-scale, 1)) !important;
+      transition: none !important;
+    }
+    .button-row[data-index="${index}"] .stage[data-hover=true] .artboard,
+    .button-row[data-index="${index}"] .stage[data-pressed=true] .artboard {
+      transform: translate(-50%, -50%) scale(var(--threeui-study-scale, 1)) !important;
+    }
+  </style>`;
+  const script = `<script data-threeui-study-focus>
+    (() => {
+      const index = ${index};
+      const mode = ${JSON.stringify(mode)};
+      document.querySelector('[data-theme-choice="' + mode + '"]')?.click();
+      const stage = document.querySelector('#study-' + index);
+      if (!stage) return;
+      const fit = () => {
+        const scale = Math.min(innerWidth / 440, innerHeight / 260, 1.4);
+        stage.style.setProperty('--threeui-study-scale', String(scale));
+        stage.style.setProperty('--scale', String(scale));
+      };
+      fit();
+      addEventListener('resize', fit);
+      document.querySelectorAll('.button-row').forEach(row => {
+        if (Number(row.dataset.index) === index) return;
+        row.setAttribute('aria-hidden', 'true');
+        row.inert = true;
+      });
+      document.querySelector('.list-header')?.setAttribute('aria-hidden', 'true');
+      document.querySelector('.list-footer')?.setAttribute('aria-hidden', 'true');
+
+      const dayToggle = stage.querySelector('.day-toggle');
+      if (dayToggle) {
+        const artboard = stage.querySelector('.artboard');
+        const syncVisual = (isDark) => {
+          dayToggle.setAttribute('aria-checked', String(isDark));
+          if (artboard) artboard.classList.toggle('night-mode', isDark);
+          document.documentElement.style.background = isDark ? '#171c33' : '#e6ebff';
+          document.body.style.background = isDark ? '#171c33' : '#e6ebff';
+        };
+        if (mode === 'dark') {
+          syncVisual(true);
+        }
+        dayToggle.addEventListener('click', () => {
+          requestAnimationFrame(() => {
+            const isDark = dayToggle.getAttribute('aria-checked') === 'true';
+            if (artboard) artboard.classList.toggle('night-mode', isDark);
+            document.documentElement.style.background = isDark ? '#171c33' : '#e6ebff';
+            document.body.style.background = isDark ? '#171c33' : '#e6ebff';
+            window.parent.postMessage({ type: 'threeui-light-switch', checked: isDark }, '*');
+          });
+        });
+      }
+    })();
+  </script>`;
+  return source.replace(/<\/head>/i, `${style}</head>`).replace(/<\/body>/i, `${script}</body>`);
+}
+
+export function SelectedButtonStudies({
+  variant,
+  mode = "light",
+  hue = 0,
+  saturation = 1,
+  brightness = 1,
+  className,
+  style,
+  onToggle,
+}: NeuformIsolatedEffectProps & {
+  variant: SelectedButtonStudyVariant;
+  onToggle?: (checked: boolean) => void;
+}) {
+  const definition = SELECTED_BUTTON_STUDIES[variant];
+  const selectedMode = mode === "dark" ? "dark" : "light";
+  const background = definition[selectedMode];
+  const documentHtml = useMemo(
+    () => focusedSource(definition.index, selectedMode, background),
+    [definition.index, selectedMode, background],
+  );
+
+  useEffect(() => {
+    if (!onToggle) return;
+    const handleMessage = (event: MessageEvent) => {
+      if (
+        event.data &&
+        typeof event.data === "object" &&
+        event.data.type === "threeui-light-switch"
+      ) {
+        onToggle(Boolean(event.data.checked));
+      }
+    };
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [onToggle]);
+
+  return (
+    <iframe
+      className={className}
+      data-variant={variant}
+      title={`${definition.title} button study`}
+      srcDoc={documentHtml}
+      sandbox="allow-scripts"
+      loading="eager"
+      style={{
+        display: "block",
+        width: "100%",
+        height: "100%",
+        border: 0,
+        background,
+        filter: `hue-rotate(${hue}deg) saturate(${saturation}) brightness(${brightness})`,
+        ...style,
+      }}
+    />
+  );
+}
