@@ -169,8 +169,16 @@ export function StatsStrip() {
               </h4>
               <div className="mt-3 grid gap-4 sm:grid-cols-2">
                 <div className="flex items-center gap-3.5 rounded-xl border border-primary-border bg-primary-light/60 p-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
-                    {getInitials(selectedDepartment.head.name)}
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary-border bg-primary text-sm font-bold text-white">
+                    {selectedDepartment.head.avatar ? (
+                      <img
+                        src={selectedDepartment.head.avatar}
+                        alt={`Chân dung ${selectedDepartment.head.name}`}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      getInitials(selectedDepartment.head.name)
+                    )}
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -186,8 +194,16 @@ export function StatsStrip() {
                 </div>
 
                 <div className="flex items-center gap-3.5 rounded-xl border border-border bg-surface-muted p-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">
-                    {getInitials(selectedDepartment.deputy.name)}
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-accent text-sm font-bold text-white">
+                    {selectedDepartment.deputy.avatar ? (
+                      <img
+                        src={selectedDepartment.deputy.avatar}
+                        alt={`Chân dung ${selectedDepartment.deputy.name}`}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      getInitials(selectedDepartment.deputy.name)
+                    )}
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
