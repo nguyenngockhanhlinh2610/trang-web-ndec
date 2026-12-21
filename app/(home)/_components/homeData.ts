@@ -9,6 +9,7 @@ export interface DepartmentMember {
   role: string;
   cohort: string;
   email?: string;
+  avatar?: string;
 }
 
 export interface ClubDepartment {
@@ -109,11 +110,13 @@ export const CLUB_LEADERSHIP_OVERVIEW: ClubLeadershipOverview = {
       name: "Lương Nguyễn Gia Huy",
       role: "Chủ nhiệm CLB NDEC",
       cohort: "Điều hành chung • Nhiệm kỳ 2026–2027",
+      avatar: "/images/gioi-thieu/luong-nguyen-gia-huy.png",
     },
     {
       name: "Nguyễn Đào Quỳnh Như",
       role: "Phó Chủ nhiệm CLB NDEC",
       cohort: "Phụ trách Đối ngoại & Vận hành",
+      avatar: "/images/gioi-thieu/nguyen-dao-quynh-nhu.png",
     },
   ],
 };
@@ -135,11 +138,13 @@ export const CLUB_DEPARTMENTS: ClubDepartment[] = [
       name: "Ninh Nguyễn Quang Sơn",
       role: "Trưởng ban Truyền thông",
       cohort: "Ban Truyền thông • NDEC",
+      avatar: "/images/gioi-thieu/ninh-nguyen-quang-son.png",
     },
     deputy: {
       name: "Nguyễn Ngọc Khánh Linh",
       role: "Phó ban Truyền thông",
       cohort: "Ban Truyền thông • NDEC",
+      avatar: "/images/gioi-thieu/nguyen-ngoc-khanh-linh.png",
     },
     members: [
       { name: "Lê Thảo Vy", role: "Content Creator", cohort: "K24" },
@@ -166,6 +171,7 @@ export const CLUB_DEPARTMENTS: ClubDepartment[] = [
       name: "Lý Thị Mỹ Thì",
       role: "Trưởng ban Sự kiện",
       cohort: "Ban Sự kiện • NDEC",
+      avatar: "/images/gioi-thieu/ly-thi-my-thi.jpg",
     },
     deputy: {
       name: "Ngô Bảo Trâm",
@@ -197,6 +203,7 @@ export const CLUB_DEPARTMENTS: ClubDepartment[] = [
       name: "Nguyễn Phạm Khánh Nhi",
       role: "Trưởng ban Học thuật",
       cohort: "Ban Học thuật • NDEC",
+      avatar: "/images/gioi-thieu/nguyen-pham-khanh-nhi.png",
     },
     deputy: {
       name: "Vũ Thị Thanh Trúc",

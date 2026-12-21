@@ -25,6 +25,7 @@ interface MemberFacebookProfile {
   department: string;
   unit: string;
   email?: string;
+  avatar?: string;
   bio: string;
   highlights: string[];
 }
@@ -158,6 +159,7 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     badgeText: "Ban Chủ nhiệm",
     department: "Điều hành chung • CLB Kinh tế Số NDEC",
     unit: "Khoa Quản trị Kinh doanh • Trường Đại học Nguyễn Tất Thành",
+    avatar: "/images/gioi-thieu/luong-nguyen-gia-huy.png",
     bio: "Đại diện CLB điều phối mọi hoạt động nhiệm kỳ, kết nối 3 ban chuyên môn và lan tỏa giá trị số đến sinh viên.",
     highlights: [
       "Lập kế hoạch chiến lược, điều phối chung các dự án và sự kiện toàn CLB",
@@ -171,6 +173,7 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     badgeText: "Ban Chủ nhiệm",
     department: "Phụ trách Đối ngoại & Vận hành",
     unit: "Khoa Quản trị Kinh doanh • Trường Đại học Nguyễn Tất Thành",
+    avatar: "/images/gioi-thieu/nguyen-dao-quynh-nhu.png",
     bio: "Hỗ trợ điều hành nội bộ, kết nối đối ngoại và bảo đảm sự phối hợp nhịp nhàng giữa các ban tại NDEC.",
     highlights: [
       "Điều phối vận hành nội bộ và theo dõi tiến độ triển khai công việc các ban",
@@ -184,6 +187,7 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     badgeText: "Trưởng ban",
     department: "Ban Truyền thông • CLB NDEC",
     unit: "Khoa Quản trị Kinh doanh • Trường Đại học Nguyễn Tất Thành",
+    avatar: "/images/gioi-thieu/ninh-nguyen-quang-son.png",
     bio: "Xây dựng chiến lược truyền thông đa nền tảng, định hình bản sắc hình ảnh hiện đại và năng động cho NDEC.",
     highlights: [
       "Lên kế hoạch truyền thông cho các chiến dịch, sự kiện và cuộc thi lớn",
@@ -197,6 +201,7 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     badgeText: "Phó ban",
     department: "Ban Truyền thông • CLB NDEC",
     unit: "Khoa Quản trị Kinh doanh • Trường Đại học Nguyễn Tất Thành",
+    avatar: "/images/gioi-thieu/nguyen-ngoc-khanh-linh.png",
     bio: "Phối hợp sản xuất nội dung sáng tạo, quản lý tiến độ ấn phẩm truyền thông và kết nối thành viên trong ban.",
     highlights: [
       "Điều phối quy trình biên tập bài viết, thiết kế ấn phẩm và video truyền thông",
@@ -210,6 +215,7 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     badgeText: "Trưởng ban",
     department: "Ban Sự kiện • CLB NDEC",
     unit: "Khoa Quản trị Kinh doanh • Trường Đại học Nguyễn Tất Thành",
+    avatar: "/images/gioi-thieu/ly-thi-my-thi.jpg",
     bio: "Thiết kế trải nghiệm chương trình chuyên nghiệp từ ý tưởng kịch bản đến vận hành thực tế tại hội trường.",
     highlights: [
       "Xây dựng kịch bản tổng thể, timeline và phân công nhân sự vận hành sự kiện",
@@ -223,6 +229,7 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     badgeText: "Trưởng ban",
     department: "Ban Học thuật • CLB NDEC",
     unit: "Khoa Quản trị Kinh doanh • Trường Đại học Nguyễn Tất Thành",
+    avatar: "/images/gioi-thieu/nguyen-pham-khanh-nhi.png",
     bio: "Phụ trách chuyên môn kinh tế số, dữ liệu và đổi mới sáng tạo — nuôi dưỡng tinh thần học thuật thực chiến.",
     highlights: [
       "Xây dựng nội dung chuyên đề, case study về kinh tế số, Fintech và dữ liệu",
@@ -352,17 +359,32 @@ export function Scene() {
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
           >
-            {/* Ảnh bìa (Cover) */}
-            <div className="relative h-32 bg-gradient-to-r from-ink via-primary to-accent sm:h-36">
-              <div
+            {/* Ảnh bìa (Cover) theo nhận diện NDEC */}
+            <div className="relative flex h-36 flex-col items-center justify-center overflow-hidden bg-ink sm:h-40">
+              <span
                 aria-hidden="true"
-                className="absolute inset-0 opacity-20 [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px]"
-              />
+                className="mb-1.5 select-none text-xs font-bold uppercase tracking-[0.28em] text-white/90 sm:text-sm"
+              >
+                {selectedProfile.badgeText === "Ban Cố vấn"
+                  ? "Ban Cố vấn"
+                  : "Ban Điều hành"}
+              </span>
+              <span
+                aria-hidden="true"
+                style={{
+                  textShadow:
+                    "0 2px 0 #1d4ed8, 0 4px 0 #1e40af, 0 8px 18px rgba(2, 6, 23, 0.75)",
+                }}
+                className="select-none text-6xl font-black leading-none tracking-tight text-sky-200 sm:text-7xl"
+              >
+                NDEC
+              </span>
+
               <button
                 type="button"
                 onClick={() => setSelectedProfile(null)}
                 aria-label="Đóng hồ sơ"
-                className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink/45 text-white transition-colors hover:bg-ink/70"
+                className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -371,8 +393,16 @@ export function Scene() {
             {/* Phần đầu hồ sơ: Avatar tròn + Tên + Chức vụ */}
             <div className="relative z-10 px-6 pb-6">
               <div className="-mt-12 flex flex-wrap items-end justify-between gap-3">
-                <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-surface bg-primary text-2xl font-bold text-white shadow-md">
-                  {getInitials(selectedProfile.name)}
+                <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-surface bg-primary text-2xl font-bold text-white shadow-md">
+                  {selectedProfile.avatar ? (
+                    <img
+                      src={selectedProfile.avatar}
+                      alt={`Chân dung ${selectedProfile.name}`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    getInitials(selectedProfile.name)
+                  )}
                 </div>
 
                 {currentIdx >= 0 && (

@@ -146,8 +146,16 @@ export function LeadershipSection() {
                   key={member.name}
                   className="flex items-center gap-3.5 rounded-xl border border-primary-border bg-primary-light/60 p-4"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
-                    {getInitials(member.name)}
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary-border bg-primary text-sm font-bold text-white">
+                    {member.avatar ? (
+                      <img
+                        src={member.avatar}
+                        alt={`Chân dung ${member.name}`}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      getInitials(member.name)
+                    )}
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-ink">
