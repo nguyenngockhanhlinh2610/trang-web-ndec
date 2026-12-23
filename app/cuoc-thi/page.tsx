@@ -33,17 +33,17 @@ export default function CuocThiPage() {
   const stats = [
     {
       icon: Trophy,
-      label: "Giải thưởng CEO Thời đại số",
+      label: "CEO Thời đại số",
       value: "19 Triệu VNĐ",
     },
     {
       icon: Award,
-      label: "Cuộc thi Sáng tạo Gen A.I",
+      label: "Sáng tạo cùng Gen A.I",
       value: "Suất ĐH CJCU",
     },
     {
       icon: CalendarClock,
-      label: "Tổng sân chơi năm 2026",
+      label: "Sân chơi năm 2026",
       value: `${contests.length} cuộc thi`,
     },
     {
