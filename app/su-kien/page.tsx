@@ -33,23 +33,23 @@ export default function SuKienPage() {
   const stats = [
     {
       icon: CalendarClock,
-      label: "Chương trình đang diễn ra",
+      label: "Sắp diễn ra",
       value: `${upcomingEvents.length} sự kiện`,
     },
     {
       icon: Sparkles,
-      label: "Tổng sự kiện năm 2026",
+      label: "Tổng sự kiện 2026",
       value: `${events.length} hoạt động`,
     },
     {
       icon: Mic,
       label: "Đối tác & Diễn giả",
-      value: "HBA • BBO • GSA",
+      value: "10+ đối tác",
     },
     {
       icon: Users,
-      label: "Đơn vị đồng hành",
-      value: "NTTU • QTKD • NDEC",
+      label: "Đối tượng tham dự",
+      value: "Sinh viên NTTU",
     },
   ];
 
@@ -214,11 +214,11 @@ export default function SuKienPage() {
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-primary-border bg-primary-light text-primary">
                   <Icon className="h-6 w-6" />
                 </span>
-                <div>
-                  <p className="text-lg font-bold text-ink sm:text-xl">
+                <div className="min-w-0">
+                  <p className="whitespace-nowrap text-base font-bold text-ink sm:text-lg">
                     {item.value}
                   </p>
-                  <p className="mt-0.5 text-sm font-medium text-muted">
+                  <p className="mt-0.5 whitespace-nowrap text-xs font-medium text-muted sm:text-sm">
                     {item.label}
                   </p>
                 </div>
