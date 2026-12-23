@@ -22,9 +22,7 @@ export const metadata: Metadata = {
 
 export default function CuocThiPage() {
   const contests = getAllContests();
-  const activeCount = contests.filter((c) => c.status !== "ended").length;
-  const featuredContest =
-    contests.find((c) => c.status === "open") ?? contests[0];
+  const featuredContest = contests.find((c) => c.status !== "ended");
 
   const themes = [
     "Gen A.I & Tiếng Anh",
@@ -45,13 +43,13 @@ export default function CuocThiPage() {
     },
     {
       icon: CalendarClock,
-      label: "Tổng sân chơi mùa giải 2026",
+      label: "Tổng sân chơi năm 2026",
       value: `${contests.length} cuộc thi`,
     },
     {
       icon: Users,
-      label: "Đơn vị phối hợp tổ chức",
-      value: "NTTU • QTKD • NDEC",
+      label: "Đơn vị phối hợp",
+      value: "NTTU • NDEC",
     },
   ];
 
@@ -60,7 +58,7 @@ export default function CuocThiPage() {
       <Section className="border-b border-primary-border/70 bg-gradient-to-b from-primary-light via-surface to-surface pt-12 pb-12">
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           {/* Cột trái: Giới thiệu chủ đề cuộc thi */}
-          <div className="lg:col-span-7">
+          <div className={featuredContest ? "lg:col-span-7" : "lg:col-span-12"}>
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge
                 variant="primary"
@@ -221,11 +219,11 @@ export default function CuocThiPage() {
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-primary-border bg-primary-light text-primary">
                   <Icon className="h-6 w-6" />
                 </span>
-                <div>
-                  <p className="text-xl font-bold text-ink sm:text-2xl">
+                <div className="min-w-0">
+                  <p className="whitespace-nowrap text-base font-bold text-ink sm:text-lg">
                     {item.value}
                   </p>
-                  <p className="mt-0.5 text-sm font-medium text-muted">
+                  <p className="mt-0.5 whitespace-nowrap text-xs font-medium text-muted sm:text-sm">
                     {item.label}
                   </p>
                 </div>

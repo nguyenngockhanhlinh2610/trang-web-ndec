@@ -16,14 +16,12 @@ export function ContestStatusBadge({
     return (
       <Badge
         variant="primary"
-        className={`${
-          onImage
-            ? "!border-primary-border !bg-surface/95 !text-primary shadow-sm backdrop-blur-xs"
-            : "!border-primary-border !bg-primary-light !text-primary"
+        className={`!border-emerald-200 !bg-emerald-50 !text-emerald-700 ${
+          onImage ? "shadow-xs backdrop-blur-xs" : ""
         } ${className}`}
       >
-        <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-primary" />
-        Đang mở đăng ký
+        <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-500" />
+        Đang diễn ra
       </Badge>
     );
   }
@@ -32,14 +30,12 @@ export function ContestStatusBadge({
     return (
       <Badge
         variant="accent"
-        className={`${
-          onImage
-            ? "!border-primary-border !bg-surface/95 !text-accent shadow-sm backdrop-blur-xs"
-            : "!border-primary-border !bg-primary-light !text-accent"
+        className={`!border-amber-200 !bg-amber-50 !text-amber-700 ${
+          onImage ? "shadow-xs backdrop-blur-xs" : ""
         } ${className}`}
       >
-        <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-accent" />
-        Sắp mở đăng ký
+        <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-amber-500" />
+        Sắp kết thúc
       </Badge>
     );
   }
@@ -47,10 +43,11 @@ export function ContestStatusBadge({
   return (
     <Badge
       variant="neutral"
-      className={`${
-        onImage ? "!bg-surface/90 shadow-xs backdrop-blur-xs" : ""
+      className={`!border-red-200 !bg-red-50 !text-red-700 ${
+        onImage ? "shadow-xs backdrop-blur-xs" : ""
       } ${className}`}
     >
+      <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500" />
       Đã kết thúc
     </Badge>
   );
