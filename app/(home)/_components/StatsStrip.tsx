@@ -28,11 +28,49 @@ function getInitials(name: string): string {
   return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
 }
 
+function formatMemberMeta(member: {
+  studentId?: string;
+  gender?: string;
+}): string {
+  return [
+    member.studentId ? `MSSV: ${member.studentId}` : null,
+    member.gender ?? null,
+  ]
+    .filter(Boolean)
+    .join(" • ");
+}
+
 export function StatsStrip() {
   const [selectedId, setSelectedId] = useState<ClubDepartment["id"] | null>(null);
 
   const selectedDepartment =
     CLUB_DEPARTMENTS.find((dept) => dept.id === selectedId) ?? null;
+
+  const leadershipMembers = selectedDepartment
+    ? [
+        { ...selectedDepartment.head, badgeLabel: "Trưởng ban", isPrimary: true },
+        ...(selectedDepartment.deputy
+          ? [
+              {
+                ...selectedDepartment.deputy,
+                badgeLabel: "Phó ban",
+                isPrimary: false,
+              },
+            ]
+          : []),
+        ...selectedDepartment.members
+          .filter((member) => member.role !== "Thành viên")
+          .map((member) => ({
+            ...member,
+            badgeLabel: member.role,
+            isPrimary: false,
+          })),
+      ]
+    : [];
+
+  const regularMembers = selectedDepartment
+    ? selectedDepartment.members.filter((member) => member.role === "Thành viên")
+    : [];
 
   const handleToggle = (id: ClubDepartment["id"]) => {
     setSelectedId((prev) => (prev === id ? null : id));
@@ -58,7 +96,8 @@ export function StatsStrip() {
           {CLUB_DEPARTMENTS.map((dept, index) => {
             const Icon = DEPARTMENT_ICONS[dept.id];
             const isSelected = selectedId === dept.id;
-            const totalMembers = dept.members.length + 2;
+            const totalMembers =
+              dept.members.length + 1 + (dept.deputy ? 1 : 0);
 
             return (
               <ScrollReveal key={dept.id} delay={index * 120} className="h-full">
@@ -123,7 +162,10 @@ export function StatsStrip() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="primary">Cơ cấu ban</Badge>
                   <Badge variant="accent">
-                    {selectedDepartment.members.length + 2} nhân sự đang hoạt động
+                    {selectedDepartment.members.length +
+                      1 +
+                      (selectedDepartment.deputy ? 1 : 0)}{" "}
+                    nhân sự đang hoạt động
                   </Badge>
                 </div>
                 <h3 className="mt-3 text-2xl font-bold tracking-tight text-ink">
@@ -161,62 +203,62 @@ export function StatsStrip() {
               </ul>
             </div>
 
-            {/* Trưởng ban & Phó ban */}
+            {/* Ban điều hành (Trưởng ban, Phó ban, Phó Chủ nhiệm) */}
             <div className="mt-6">
               <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
                 <Crown className="h-4 w-4 text-primary" aria-hidden="true" />
-                Ban điều hành
+                Ban điều hành ({leadershipMembers.length})
               </h4>
               <div className="mt-3 grid gap-4 sm:grid-cols-2">
-                <div className="flex items-center gap-3.5 rounded-xl border border-primary-border bg-primary-light/60 p-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary-border bg-primary text-sm font-bold text-white">
-                    {selectedDepartment.head.avatar ? (
-                      <img
-                        src={selectedDepartment.head.avatar}
-                        alt={`Chân dung ${selectedDepartment.head.name}`}
-                        className="h-full w-full object-cover object-top"
-                      />
-                    ) : (
-                      getInitials(selectedDepartment.head.name)
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-ink">
-                        {selectedDepartment.head.name}
-                      </span>
-                      <Badge variant="primary">Trưởng ban</Badge>
+                {leadershipMembers.map((leader) => {
+                  const meta = formatMemberMeta(leader);
+                  return (
+                    <div
+                      key={`${selectedDepartment.id}-leader-${leader.studentId ?? leader.name}`}
+                      className={
+                        leader.isPrimary
+                          ? "flex items-center gap-3.5 rounded-xl border border-primary-border bg-primary-light/60 p-4"
+                          : "flex items-center gap-3.5 rounded-xl border border-border bg-surface-muted p-4"
+                      }
+                    >
+                      <div
+                        className={
+                          leader.isPrimary
+                            ? "flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary-border bg-primary text-sm font-bold text-white"
+                            : "flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-accent text-sm font-bold text-white"
+                        }
+                      >
+                        {leader.avatar ? (
+                          <img
+                            src={leader.avatar}
+                            alt={`Chân dung ${leader.name}`}
+                            className="h-full w-full object-cover object-top"
+                          />
+                        ) : (
+                          getInitials(leader.name)
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-bold text-ink">
+                            {leader.name}
+                          </span>
+                          <Badge variant={leader.isPrimary ? "primary" : "accent"}>
+                            {leader.badgeLabel}
+                          </Badge>
+                        </div>
+                        <p className="mt-0.5 text-xs text-muted">
+                          {leader.cohort}
+                        </p>
+                        {meta && (
+                          <p className="mt-0.5 text-[11px] text-muted/80">
+                            {meta}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <p className="mt-0.5 text-xs text-muted">
-                      {selectedDepartment.head.cohort}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3.5 rounded-xl border border-border bg-surface-muted p-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-accent text-sm font-bold text-white">
-                    {selectedDepartment.deputy.avatar ? (
-                      <img
-                        src={selectedDepartment.deputy.avatar}
-                        alt={`Chân dung ${selectedDepartment.deputy.name}`}
-                        className="h-full w-full object-cover object-top"
-                      />
-                    ) : (
-                      getInitials(selectedDepartment.deputy.name)
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-ink">
-                        {selectedDepartment.deputy.name}
-                      </span>
-                      <Badge variant="accent">Phó ban</Badge>
-                    </div>
-                    <p className="mt-0.5 text-xs text-muted">
-                      {selectedDepartment.deputy.cohort}
-                    </p>
-                  </div>
-                </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -224,27 +266,35 @@ export function StatsStrip() {
             <div className="mt-6">
               <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
                 <Users className="h-4 w-4 text-primary" aria-hidden="true" />
-                Thành viên đang tham gia ({selectedDepartment.members.length})
+                Thành viên đang tham gia ({regularMembers.length})
               </h4>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {selectedDepartment.members.map((member) => (
-                  <div
-                    key={member.name}
-                    className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3"
-                  >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-light text-xs font-bold text-primary">
-                      {getInitials(member.name)}
+                {regularMembers.map((member) => {
+                  const meta = formatMemberMeta(member);
+                  return (
+                    <div
+                      key={`${selectedDepartment.id}-${member.studentId ?? member.name}`}
+                      className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3"
+                    >
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-light text-xs font-bold text-primary">
+                        {getInitials(member.name)}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-ink">
+                          {member.name}
+                        </p>
+                        <p className="mt-0.5 truncate text-xs text-muted">
+                          {member.cohort}
+                        </p>
+                        {meta && (
+                          <p className="mt-0.5 truncate text-[11px] text-muted/80">
+                            {meta}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-ink">
-                        {member.name}
-                      </p>
-                      <p className="truncate text-xs text-muted">
-                        {member.role} • {member.cohort}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
