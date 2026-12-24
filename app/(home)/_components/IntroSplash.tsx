@@ -86,31 +86,31 @@ export function IntroSplash() {
       >
         {/* 3 Logo đặt trên nền trắng, căn giữa */}
         <div
-          className={`flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-primary-border/60 bg-white px-4 py-2.5 shadow-xl transition-all delay-100 duration-700 ease-out sm:gap-4 sm:px-5 ${
+          className={`flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-primary-border/60 bg-surface px-4 py-2.5 shadow-xl [color-scheme:light] transition-all delay-100 duration-700 ease-out sm:gap-5 sm:px-6 ${
             entered ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
           }`}
         >
           <img
-            src="/images/trang-chu/logo-truong-ntt.jpg"
+            src="/images/trang-chu/logo-truong-ntt.png"
             alt="Logo Trường Đại học Nguyễn Tất Thành"
-            className="h-9 w-9 object-contain sm:h-12 sm:w-12"
+            className="h-9 w-auto max-w-[145px] object-contain sm:h-11 sm:max-w-[185px]"
           />
-          <div aria-hidden="true" className="h-7 w-px bg-border" />
+          <div aria-hidden="true" className="h-8 w-px bg-border" />
           <img
             src="/images/trang-chu/logo-khoa-qtkd.png"
             alt="Logo Khoa Quản trị Kinh doanh Trường Đại học Nguyễn Tất Thành"
-            className="h-8 w-auto max-w-[140px] object-contain sm:h-10 sm:max-w-[180px]"
+            className="h-9 w-auto max-w-[145px] object-contain sm:h-11 sm:max-w-[185px]"
           />
-          <div aria-hidden="true" className="h-7 w-px bg-border" />
+          <div aria-hidden="true" className="h-8 w-px bg-border" />
           <img
             src="/images/shared/logo-ndec.png"
             alt="Logo Câu lạc bộ Kinh tế Số NDEC"
-            className="h-9 w-9 object-contain sm:h-12 sm:w-12"
+            className="h-14 w-14 scale-110 object-contain sm:h-20 sm:w-20"
           />
         </div>
 
         <p
-          className={`mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-primary-border drop-shadow-md transition-all delay-200 duration-700 ease-out sm:text-sm ${
+          className={`mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-primary-light drop-shadow-md transition-all delay-200 duration-700 ease-out sm:text-sm ${
             entered ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
           }`}
         >
@@ -118,7 +118,7 @@ export function IntroSplash() {
         </p>
 
         <h2
-          className={`mt-2 bg-gradient-to-b from-white via-primary-light to-primary-border bg-clip-text text-5xl font-bold tracking-[0.16em] text-transparent drop-shadow-lg transition-all delay-300 duration-700 ease-out sm:text-6xl lg:text-7xl ${
+          className={`mt-2 text-5xl font-bold tracking-[0.16em] text-white drop-shadow-lg [color-scheme:light] transition-all delay-300 duration-700 ease-out sm:text-6xl lg:text-7xl ${
             entered ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"
           }`}
         >
@@ -126,7 +126,7 @@ export function IntroSplash() {
         </h2>
 
         <p
-          className={`mx-auto mt-3.5 max-w-lg text-sm font-medium leading-relaxed tracking-wide text-white/95 drop-shadow-md transition-all delay-500 duration-700 ease-out sm:text-base ${
+          className={`mx-auto mt-3.5 text-balance text-sm font-medium leading-relaxed tracking-wide text-white/95 drop-shadow-md transition-all delay-500 duration-700 ease-out sm:whitespace-nowrap sm:text-base ${
             entered ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
           }`}
         >
