@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentMember } from "@/app/api/member-auth/session";
-import { isNewsAdmin } from "@/content/posts/adminAuth";
+import { canModerateNews } from "@/content/posts/adminAuth";
 import {
   approveMemberSubmission,
   deleteMemberSubmission,
@@ -13,9 +13,12 @@ interface RouteParams {
 }
 
 export async function PATCH(request: Request, { params }: RouteParams) {
-  if (!(await isNewsAdmin())) {
+  if (!(await canModerateNews())) {
     return NextResponse.json(
-      { error: "Chỉ quản trị viên (Admin) mới có quyền kiểm duyệt bài viết." },
+      {
+        error:
+          "Chỉ Admin hoặc Trưởng/Phó Ban Truyền thông mới có quyền kiểm duyệt bài viết.",
+      },
       { status: 401 }
     );
   }
@@ -66,12 +69,12 @@ export async function PATCH(request: Request, { params }: RouteParams) {
 }
 
 export async function DELETE(_request: Request, { params }: RouteParams) {
-  const [isAdmin, member] = await Promise.all([
-    isNewsAdmin(),
+  const [canModerate, member] = await Promise.all([
+    canModerateNews(),
     getCurrentMember(),
   ]);
 
-  if (!isAdmin && !member) {
+  if (!canModerate && !member) {
     return NextResponse.json(
       { error: "Bạn không có quyền xóa bài viết này." },
       { status: 401 }
@@ -89,7 +92,7 @@ export async function DELETE(_request: Request, { params }: RouteParams) {
     );
   }
 
-  if (!isAdmin) {
+  if (!canModerate) {
     if (target.authorStudentId !== member?.studentId) {
       return NextResponse.json(
         { error: "Bạn chỉ có thể xóa bài viết của chính mình." },

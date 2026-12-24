@@ -58,6 +58,18 @@ export function verifyMemberSessionToken(
   return studentId;
 }
 
+export function isCommunicationsLead(
+  member: PublicMemberProfile | null
+): boolean {
+  if (!member) return false;
+  return member.affiliations.some(
+    (aff) =>
+      aff.department === "Ban Truyền thông" &&
+      (aff.role === "Trưởng ban Truyền thông" ||
+        aff.role === "Phó ban Truyền thông")
+  );
+}
+
 export async function getCurrentMember(): Promise<PublicMemberProfile | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(MEMBER_COOKIE_NAME)?.value;

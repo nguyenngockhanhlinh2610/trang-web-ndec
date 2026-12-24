@@ -8,7 +8,10 @@ import {
   Newspaper,
   User,
 } from "lucide-react";
-import { getCurrentMember } from "@/app/api/member-auth/session";
+import {
+  getCurrentMember,
+  isCommunicationsLead,
+} from "@/app/api/member-auth/session";
 import { Badge, Button, Card, Section } from "@/components/shared";
 import { NEWS_CATEGORIES } from "@/content/posts";
 import { isNewsAdmin } from "@/content/posts/adminAuth";
@@ -38,6 +41,7 @@ export default async function TinTucPage() {
       readSubmissions(),
       getPendingSubmissionsCount(),
     ]);
+  const isCommsLead = isCommunicationsLead(member);
   const memberSubmissions = member
     ? allSubmissions.filter((item) => item.authorStudentId === member.studentId)
     : [];
@@ -97,6 +101,17 @@ export default async function TinTucPage() {
             </p>
 
             <div className="mt-5 flex flex-wrap gap-3">
+              {isCommsLead && (
+                <Button
+                  href="/tin-tuc/ban-truyen-thong"
+                  variant="outline"
+                  size="sm"
+                >
+                  Quản lý Tin tức (Ban Truyền thông)
+                  {pendingCount > 0 ? ` (${pendingCount} chờ duyệt)` : ""}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              )}
               {isAdmin && (
                 <Button href="/tin-tuc/quan-ly" variant="outline" size="sm">
                   Quản lý &amp; Duyệt bài

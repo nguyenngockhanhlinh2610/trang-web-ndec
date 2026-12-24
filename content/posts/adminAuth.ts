@@ -1,5 +1,9 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import {
+  getCurrentMember,
+  isCommunicationsLead,
+} from "@/app/api/member-auth/session";
 
 export const ADMIN_COOKIE_NAME = "ndec_news_admin";
 const SESSION_TTL_SECONDS = 60 * 60 * 24; // 24 hours
@@ -61,4 +65,10 @@ export async function isNewsAdmin(): Promise<boolean> {
   const cookieStore = await cookies();
   const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
   return verifyAdminSessionToken(token);
+}
+
+export async function canModerateNews(): Promise<boolean> {
+  if (await isNewsAdmin()) return true;
+  const member = await getCurrentMember();
+  return isCommunicationsLead(member);
 }
