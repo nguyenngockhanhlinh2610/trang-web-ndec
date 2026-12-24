@@ -8,10 +8,16 @@ import {
   Newspaper,
   User,
 } from "lucide-react";
+import { getCurrentMember } from "@/app/api/member-auth/session";
 import { Badge, Button, Card, Section } from "@/components/shared";
 import { NEWS_CATEGORIES } from "@/content/posts";
 import { isNewsAdmin } from "@/content/posts/adminAuth";
 import { getAllNewsPostsAsync } from "@/content/posts/store";
+import {
+  getPendingSubmissionsCount,
+  readSubmissions,
+} from "@/content/posts/submissions";
+import { MemberPostComposer } from "./_components/MemberPostComposer";
 import { NewsCatalog } from "./_components/NewsCatalog";
 import { NewsCategoryBadge } from "./_components/NewsCategoryBadge";
 
@@ -24,10 +30,17 @@ export const metadata: Metadata = {
 };
 
 export default async function TinTucPage() {
-  const [posts, isAdmin] = await Promise.all([
-    getAllNewsPostsAsync(),
-    isNewsAdmin(),
-  ]);
+  const [posts, isAdmin, member, allSubmissions, pendingCount] =
+    await Promise.all([
+      getAllNewsPostsAsync(),
+      isNewsAdmin(),
+      getCurrentMember(),
+      readSubmissions(),
+      getPendingSubmissionsCount(),
+    ]);
+  const memberSubmissions = member
+    ? allSubmissions.filter((item) => item.authorStudentId === member.studentId)
+    : [];
   const featuredPost = posts.find((post) => post.featured) ?? posts[0];
 
   const stats = [
@@ -86,10 +99,18 @@ export default async function TinTucPage() {
             <div className="mt-5 flex flex-wrap gap-3">
               {isAdmin && (
                 <Button href="/tin-tuc/quan-ly" variant="outline" size="sm">
-                  Đăng bài &amp; Đồng bộ Facebook
+                  Quản lý &amp; Duyệt bài
+                  {pendingCount > 0 ? ` (${pendingCount} chờ duyệt)` : ""}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               )}
+              <Button
+                href={member ? "#tao-bai-viet" : "/dang-nhap"}
+                size="sm"
+              >
+                {member ? "Đăng bài viết" : "Đăng bài viết (Đăng nhập)"}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
               <a
                 href="https://www.facebook.com/CLBKinhTeSoNTTU"
                 target="_blank"
@@ -173,7 +194,14 @@ export default async function TinTucPage() {
       </Section>
 
       <Section>
-        <NewsCatalog posts={posts} />
+        <MemberPostComposer
+          member={member}
+          initialSubmissions={memberSubmissions}
+        />
+        <NewsCatalog
+          posts={posts}
+          postHref={member ? "#tao-bai-viet" : "/dang-nhap"}
+        />
       </Section>
     </div>
   );
