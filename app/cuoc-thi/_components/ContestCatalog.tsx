@@ -21,10 +21,10 @@ export function ContestCatalog({ contests }: ContestCatalogProps) {
 
   const tabs: { value: ContestFilter; label: string; count: number }[] = [
     { value: "all", label: "Tất cả cuộc thi", count: contests.length },
-    { value: "open", label: "Đang mở đăng ký", count: openContests.length },
+    { value: "open", label: "Đang diễn ra", count: openContests.length },
     {
       value: "upcoming",
-      label: "Sắp mở đăng ký",
+      label: "Sắp kết thúc",
       count: upcomingContests.length,
     },
     { value: "ended", label: "Đã kết thúc", count: endedContests.length },
@@ -97,7 +97,7 @@ export function ContestCatalog({ contests }: ContestCatalogProps) {
                 </p>
               </div>
 
-              <div className="space-y-8">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {activeContests.map((contest) => (
                   <ContestCard key={contest.slug} contest={contest} />
                 ))}
@@ -120,7 +120,7 @@ export function ContestCatalog({ contests }: ContestCatalogProps) {
                 </p>
               </div>
 
-              <div className="space-y-8">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {endedContests.map((contest) => (
                   <ContestCard key={contest.slug} contest={contest} />
                 ))}
@@ -129,7 +129,7 @@ export function ContestCatalog({ contests }: ContestCatalogProps) {
           )}
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {contests
             .filter((contest) => contest.status === filter)
             .map((contest) => (
