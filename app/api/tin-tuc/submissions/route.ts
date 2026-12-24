@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentMember } from "@/app/api/member-auth/session";
 import { NEWS_CATEGORIES, type NewsCategory } from "@/content/posts";
-import { isNewsAdmin } from "@/content/posts/adminAuth";
+import { canModerateNews } from "@/content/posts/adminAuth";
 import {
   createMemberSubmission,
   readSubmissions,
@@ -14,12 +14,12 @@ function buildAutoSummary(paragraphs: string[]): string {
 }
 
 export async function GET() {
-  const [isAdmin, member] = await Promise.all([
-    isNewsAdmin(),
+  const [canModerate, member] = await Promise.all([
+    canModerateNews(),
     getCurrentMember(),
   ]);
 
-  if (!isAdmin && !member) {
+  if (!canModerate && !member) {
     return NextResponse.json(
       { error: "Vui lòng đăng nhập để xem danh sách bài viết." },
       { status: 401, headers: { "Cache-Control": "no-store" } }
@@ -27,7 +27,7 @@ export async function GET() {
   }
 
   const all = await readSubmissions();
-  const submissions = isAdmin
+  const submissions = canModerate
     ? all
     : all.filter((item) => item.authorStudentId === member?.studentId);
 
