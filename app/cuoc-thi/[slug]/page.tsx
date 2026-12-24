@@ -142,7 +142,7 @@ export default async function ContestDetailPage({
                   {fact.label}
                 </p>
                 <p
-                  className={`mt-1.5 text-base font-bold leading-snug ${
+                  className={`mt-1.5 break-words text-base font-bold leading-snug ${
                     fact.highlight ? "text-primary sm:text-lg" : "text-ink"
                   }`}
                 >
@@ -486,7 +486,7 @@ export default async function ContestDetailPage({
                 <p className="text-xs font-bold uppercase tracking-wide text-primary">
                   Tổng giá trị giải thưởng
                 </p>
-                <p className="mt-1 whitespace-nowrap text-2xl font-bold text-primary">
+                <p className="mt-1 break-words text-xl font-bold leading-snug text-primary sm:text-2xl">
                   {contest.totalPrize}
                 </p>
               </div>
