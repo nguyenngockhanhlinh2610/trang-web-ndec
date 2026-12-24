@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { DangNhapPortal } from "./_components/DangNhapPortal";
+import { MemberLoginView } from "./_components/MemberLoginView";
 
 export const metadata: Metadata = {
-  title: "Đăng nhập & Thẻ Thành Viên Số",
+  title: "Đăng nhập",
   description:
-    "Cổng đăng nhập bằng MSSV dành cho thành viên CLB Kinh tế Số (NDEC – Trường ĐH Nguyễn Tất Thành) để mở Thẻ Thành Viên Số QR và điểm danh sự kiện.",
+    "Cổng đăng nhập dành cho thành viên CLB Kinh tế số (NDEC) bằng MSSV và ngày tháng năm sinh.",
 };
 
 export default function DangNhapPage() {
-  return <DangNhapPortal />;
+  return <MemberLoginView />;
 }
