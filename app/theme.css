@@ -81,3 +81,49 @@ html.dark .text-primary-light {
     border-radius: 18px !important;
   }
 }
+
+/* Thiết lập toàn bộ website hiển thị full-screen theo chiều rộng màn hình */
+header > div.max-w-6xl,
+footer > div.max-w-7xl,
+section > div.max-w-6xl {
+  max-width: 100% !important;
+  width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  header > div.max-w-6xl,
+  footer > div.max-w-7xl,
+  section > div.max-w-6xl {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  header > div.max-w-6xl,
+  footer > div.max-w-7xl,
+  section > div.max-w-6xl {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  header > div.max-w-6xl,
+  footer > div.max-w-7xl,
+  section > div.max-w-6xl {
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  header > div.max-w-6xl,
+  footer > div.max-w-7xl,
+  section > div.max-w-6xl {
+    padding-left: 4.5rem;
+    padding-right: 4.5rem;
+  }
+}

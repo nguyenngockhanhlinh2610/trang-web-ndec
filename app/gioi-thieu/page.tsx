@@ -44,7 +44,7 @@ export default function GioiThieuPage() {
     <div className="min-h-screen bg-surface-muted">
       {/* Phần mở đầu */}
       <Section className="border-b border-primary-border/70 bg-gradient-to-b from-primary-light via-primary-light/50 to-surface-muted pt-14 pb-12">
-        <div className="max-w-3xl">
+        <div className="max-w-5xl">
           <Badge>Về chúng tôi</Badge>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-5xl">
             Câu lạc bộ Kinh tế số (NDEC)

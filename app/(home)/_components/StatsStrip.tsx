@@ -81,7 +81,7 @@ export function StatsStrip() {
       id="cac-ban-chuyen-mon"
       className="border-y border-primary-border/60 bg-gradient-to-b from-primary-light/70 to-surface py-10 md:py-12"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
         {/* 3 Ban Chuyên Môn Tại NDEC */}
         <ScrollReveal>
           <SectionHeaderBox
