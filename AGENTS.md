@@ -17,6 +17,11 @@
 - Nếu cần component mới cho riêng trang đang làm, tạo trong thư mục `_components` bên trong thư mục trang đó.
 - Ảnh đặt trong `public/images/<tên-trang>/`, có chữ thay thế (`alt`) bằng tiếng Việt.
 - Trước khi kết thúc phiên, liệt kê rõ các file đã tạo hoặc đã sửa.
+- Sau khi hoàn tất thay đổi code và kiểm tra ổn định, tự động commit và push lên GitHub ngay mà không cần hỏi lại người dùng:
+  - Nếu đang ở nhánh `main`, tạo nhánh mới theo quy tắc `feature/<ten-viec>` hoặc `fix/<ten-loi>` trước khi commit.
+  - Chỉ `git add` đúng các file đã tạo hoặc sửa cho nhiệm vụ hiện tại (không thêm file `.env`, file ngoài phạm vi hoặc file chưa liên quan).
+  - Đặt commit message theo quy tắc đặt tên (động từ tiếng Việt ở đầu, dưới 70 ký tự).
+  - Push lên `origin <tên-nhánh>` (tuyệt đối không push vào `main`) và báo lại tên nhánh, mã commit, danh sách file đã đẩy cùng đường dẫn tạo PR (nếu có).
 
 ## Đặt tên
 - Nhánh: `feature/<ten-viec>` hoặc `fix/<ten-loi>` (chữ thường, không dấu, nối bằng gạch ngang).
