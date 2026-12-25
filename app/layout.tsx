@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "@/styles/globals.css";
 import "./theme.css";
-import { Header } from "@/components/shared/Header";
+import { SiteHeader } from "./_components/SiteHeader";
 import { Footer } from "@/components/shared/Footer";
 import { ThemeToggle } from "./_components/ThemeToggle";
 
@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="vi" className={beVietnamPro.variable}>
       <body className="flex min-h-screen flex-col bg-surface-muted text-ink">
-        <Header />
+        <SiteHeader />
         <main className="flex-1">{children}</main>
         <Footer />
         <ThemeToggle />
