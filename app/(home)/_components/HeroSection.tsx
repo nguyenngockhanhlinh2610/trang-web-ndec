@@ -37,7 +37,7 @@ export function HeroSection() {
       ref={containerRef}
       className="relative bg-ink text-white lg:min-h-[280vh]"
     >
-      <div className="relative overflow-hidden py-16 md:py-20 lg:sticky lg:top-16 lg:flex lg:min-h-[calc(100vh-4rem)] lg:items-center lg:py-24">
+      <div className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden py-12 md:py-16 lg:sticky lg:top-16 lg:py-24">
         <img
           src="/images/trang-chu/hero-digital-economy.jpg"
           alt="Hình nền 3D kinh tế số, công nghệ và tăng trưởng của Câu lạc bộ Kinh tế Số NDEC"
@@ -53,17 +53,17 @@ export function HeroSection() {
 
         <div
           ref={contentRef}
-          className="relative z-10 mx-auto w-full max-w-6xl px-4 will-change-[opacity,transform] sm:px-6 lg:px-8"
+          className="relative z-10 mx-auto w-full px-4 will-change-[opacity,transform] sm:px-6 lg:px-10 xl:px-14 2xl:px-20"
         >
           <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="max-w-2xl lg:col-span-7">
+            <div className="max-w-2xl xl:max-w-3xl lg:col-span-7">
               <Badge className="!border-primary-light/40 !bg-ink/60 !text-white backdrop-blur-sm">
                 Chào mừng đến với CLB Kinh tế Số NDEC
               </Badge>
               <h1 className="mt-4 text-3xl font-bold tracking-tight text-white drop-shadow-sm sm:text-4xl lg:whitespace-nowrap lg:text-[2.15rem] xl:text-[2.35rem] lg:leading-[1.15]">
                 <span className="text-primary-light">NDEC</span> - CÂU LẠC BỘ KINH TẾ SỐ
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/95 drop-shadow-sm sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/95 drop-shadow-sm sm:text-lg">
                 Trực thuộc Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành – NDEC là
                 cộng đồng dành cho sinh viên yêu thích kinh tế số, công nghệ, dữ liệu và đổi mới
                 sáng tạo cùng học tập, trải nghiệm và phát triển.
