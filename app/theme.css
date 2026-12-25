@@ -57,31 +57,6 @@ html.dark .text-primary-light {
   color: #eff6ff !important;
 }
 
-.shader-frame.theme-switch-frame {
-  width: 92px !important;
-  height: 54px !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  border-radius: 16px !important;
-  overflow: hidden !important;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
-  border: 1px solid var(--color-border);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.shader-frame.theme-switch-frame:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.3);
-}
-
-@media (min-width: 640px) {
-  .shader-frame.theme-switch-frame {
-    width: 104px !important;
-    height: 60px !important;
-    border-radius: 18px !important;
-  }
-}
-
 /* Thiết lập toàn bộ website hiển thị full-screen theo chiều rộng màn hình */
 header > div.max-w-6xl,
 footer > div.max-w-7xl,

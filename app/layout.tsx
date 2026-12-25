@@ -4,7 +4,6 @@ import "@/styles/globals.css";
 import "./theme.css";
 import { SiteHeader } from "./_components/SiteHeader";
 import { Footer } from "@/components/shared/Footer";
-import { ThemeToggle } from "./_components/ThemeToggle";
 import { GoogleAnalytics } from "./_components/GoogleAnalytics";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -34,7 +33,6 @@ export default function RootLayout({
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <Footer />
-        <ThemeToggle />
         <GoogleAnalytics />
       </body>
     </html>

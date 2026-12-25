@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/shared/Button";
+import { ThemeToggle } from "./ThemeToggle";
 
 const menuLinks = [
   { href: "/", label: "Trang chủ", mobileLabel: "Trang chủ", icon: Home },
@@ -76,50 +77,62 @@ export function SiteHeader() {
           />
         </Link>
 
-        {/* Menu máy tính (>= 768px): hiển thị đầy đủ các trang, bỏ hẳn nút 3 gạch / drop menu */}
-        <nav
-          className="hidden items-center gap-0.5 md:flex xl:gap-1"
-          aria-label="Điều hướng chính"
-        >
-          {menuLinks.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-xs font-medium transition-colors lg:px-2 lg:py-2 lg:text-[13px] xl:px-2.5 xl:text-sm 2xl:px-3 ${
-                  isActive(item.href)
-                    ? "bg-primary-light font-semibold text-primary"
-                    : "text-muted hover:bg-surface-muted hover:text-ink"
-                }`}
+        {/* Cụm điều hướng + nút chuyển giao diện sáng/tối + nút menu di động */}
+        <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
+          {/* Menu máy tính (>= 768px): hiển thị đầy đủ các trang, bỏ hẳn nút 3 gạch / drop menu */}
+          <nav
+            className="hidden items-center gap-0.5 md:flex xl:gap-1"
+            aria-label="Điều hướng chính"
+          >
+            {menuLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-xs font-medium transition-colors lg:px-2 lg:py-2 lg:text-[13px] xl:px-2.5 xl:text-sm 2xl:px-3 ${
+                    isActive(item.href)
+                      ? "bg-primary-light font-semibold text-primary"
+                      : "text-muted hover:bg-surface-muted hover:text-ink"
+                  }`}
+                >
+                  <Icon className="hidden h-4 w-4 shrink-0 xl:block" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+            {/* Nút chuyển đổi chế độ sáng/tối — bản desktop nằm bên trái nút Đăng nhập */}
+            <div className="ml-1 hidden shrink-0 md:flex md:items-center lg:ml-1.5">
+              <ThemeToggle />
+            </div>
+            <div className="ml-1.5 shrink-0 lg:ml-2">
+              <Button
+                href="/dang-nhap"
+                size="sm"
+                className="whitespace-nowrap px-2.5 text-xs lg:px-3 lg:text-sm"
               >
-                <Icon className="hidden h-4 w-4 shrink-0 xl:block" aria-hidden="true" />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-          <div className="ml-1.5 shrink-0 lg:ml-2">
-            <Button
-              href="/dang-nhap"
-              size="sm"
-              className="whitespace-nowrap px-2.5 text-xs lg:px-3 lg:text-sm"
-            >
-              <LogIn className="h-3.5 w-3.5 shrink-0 lg:h-4 lg:w-4" aria-hidden="true" />
-              <span>Đăng nhập</span>
-            </Button>
-          </div>
-        </nav>
+                <LogIn className="h-3.5 w-3.5 shrink-0 lg:h-4 lg:w-4" aria-hidden="true" />
+                <span>Đăng nhập</span>
+              </Button>
+            </div>
+          </nav>
 
-        {/* Nút 3 gạch chỉ hiển thị trên điện thoại (< 768px) */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg p-2 text-muted transition-colors hover:bg-surface-muted hover:text-ink md:hidden"
-          aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          {/* Nút chuyển đổi sáng/tối trên điện thoại (< 768px) */}
+          <div className="flex items-center md:hidden">
+            <ThemeToggle />
+          </div>
+
+          {/* Nút 3 gạch chỉ hiển thị trên điện thoại (< 768px) */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center rounded-lg p-2 text-muted transition-colors hover:bg-surface-muted hover:text-ink md:hidden"
+            aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Menu điện thoại (< 768px) */}
