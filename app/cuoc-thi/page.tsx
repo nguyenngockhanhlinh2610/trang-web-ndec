@@ -3,31 +3,36 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
+  BookOpen,
   Calendar,
   CalendarClock,
   Compass,
+  FlaskConical,
   Sparkles,
   Trophy,
   Users,
 } from "lucide-react";
 import { Badge, Button, Card, Section } from "@/components/shared";
-import { getAllContests } from "@/content/contests";
+import {
+  getAllContests,
+  getAllResearchActivities,
+} from "@/content/contests";
 import { ContestCatalog } from "./_components/ContestCatalog";
 
 export const metadata: Metadata = {
-  title: "Cuộc thi",
+  title: "Học thuật",
   description:
-    "Khám phá các cuộc thi học thuật, hackathon và giải quyết tình huống kinh tế số do Câu lạc bộ NDEC tổ chức.",
+    "Chuyên trang Học thuật của Câu lạc bộ NDEC gồm 2 mảng trọng tâm: Cuộc thi - Dự án và Hoạt động Nghiên cứu Khoa học.",
 };
 
-export default function CuocThiPage() {
+export default function HocThuatPage() {
   const contests = getAllContests();
+  const researchActivities = getAllResearchActivities();
   const featuredContest = contests.find((c) => c.status !== "ended");
 
   const themes = [
-    "Gen A.I & Tiếng Anh",
-    "CEO Thời đại số",
-    "Sinh viên Kinh doanh số",
+    "Cuộc thi - Dự án",
+    "Hoạt động Nghiên cứu Khoa học",
   ];
 
   const stats = [
@@ -42,9 +47,9 @@ export default function CuocThiPage() {
       value: "Suất ĐH CJCU",
     },
     {
-      icon: CalendarClock,
-      label: "Sân chơi năm 2026",
-      value: `${contests.length} cuộc thi`,
+      icon: BookOpen,
+      label: "Chuyên mục Học thuật",
+      value: "2 mảng trọng tâm",
     },
     {
       icon: Users,
@@ -54,10 +59,10 @@ export default function CuocThiPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-primary-light">
+    <div className="min-h-screen bg-surface-muted">
       <Section className="border-b border-primary-border/70 bg-gradient-to-b from-primary-light via-surface to-surface pt-12 pb-12">
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-          {/* Cột trái: Giới thiệu chủ đề cuộc thi */}
+          {/* Cột trái: Giới thiệu trang Học thuật */}
           <div className={featuredContest ? "lg:col-span-7" : "lg:col-span-12"}>
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge
@@ -65,34 +70,34 @@ export default function CuocThiPage() {
                 className="!px-3.5 !py-1.5 !text-xs sm:!text-sm"
               >
                 <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary" />
-                Đấu trường học thuật CLB NDEC
+                Chuyên trang Học thuật CLB NDEC
               </Badge>
               <Badge
                 variant="accent"
                 className="!px-3.5 !py-1.5 !text-xs sm:!text-sm"
               >
-                Mùa giải 2026 – 2027
+                Năm học 2026 – 2027
               </Badge>
             </div>
 
             <h1 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.15]">
-              Cuộc thi <span className="text-primary">Kinh tế Số</span>
+              Học thuật <span className="text-primary">Kinh tế Số</span>
             </h1>
 
             <p className="mt-2.5 text-lg font-semibold text-accent sm:text-xl">
-              Bứt phá tư duy dữ liệu &amp; Kiến tạo giải pháp thực chiến
+              Cuộc thi – Dự án &amp; Hoạt động Nghiên cứu Khoa học
             </p>
 
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              Khám phá chuỗi sân chơi học thuật trọng điểm của Câu lạc bộ NDEC,
-              nơi sinh viên giải quyết bài toán thực tế từ doanh nghiệp, rèn
-              luyện kỹ năng làm việc nhóm và nhận cố vấn trực tiếp từ chuyên gia.
+              Không gian học thuật trọng điểm của Câu lạc bộ NDEC, kết nối sinh
+              viên qua các sân chơi Cuộc thi – Dự án thực chiến và hoạt động
+              Nghiên cứu Khoa học chuyên sâu.
             </p>
 
             <div className="mt-6">
               <p className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <Compass className="h-4 w-4 text-primary" />
-                Ba mảng chủ đề cuộc thi tại NDEC:
+                Hai mảng hoạt động chính:
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2.5">
                 {themes.map((theme) => (
@@ -107,34 +112,26 @@ export default function CuocThiPage() {
             </div>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Button href="#danh-sach-cuoc-thi" size="lg" variant="primary">
-                Xem danh sách cuộc thi
+              <Button href="#cuoc-thi-du-an" size="lg" variant="primary">
+                <Trophy className="h-4 w-4" />
+                Cuộc thi - Dự án
                 <ArrowRight className="h-4 w-4" />
               </Button>
-              {featuredContest && (
-                <Button
-                  href={`/cuoc-thi/${featuredContest.slug}`}
-                  size="lg"
-                  variant="outline"
-                >
-                  {featuredContest.status === "open"
-                    ? "Chi tiết cuộc thi đang mở"
-                    : "Xem tiêu điểm mùa giải"}
-                </Button>
-              )}
+              <Button href="#nghien-cuu-khoa-hoc" size="lg" variant="outline">
+                <FlaskConical className="h-4 w-4" />
+                Hoạt động Nghiên cứu Khoa học
+              </Button>
             </div>
           </div>
 
-          {/* Cột phải: Khung Tâm điểm mùa giải rõ nét, độ tương phản cao */}
+          {/* Cột phải: Chỉ hiển thị nếu có cuộc thi đang mở / sắp kết thúc */}
           {featuredContest && (
             <div className="lg:col-span-5">
               <Card className="overflow-hidden border-primary-border !p-0 shadow-md">
                 <div className="flex items-center justify-between gap-2 bg-primary px-6 py-3.5 text-white">
                   <span className="inline-flex items-center gap-2 text-sm font-bold">
                     <Sparkles className="h-4 w-4" />
-                    {featuredContest.status === "open"
-                      ? "Tâm điểm đang mở đăng ký"
-                      : "Tiêu điểm mùa giải 2026"}
+                    Tâm điểm đang mở
                   </span>
                   <span className="rounded-full bg-primary-hover px-3 py-0.5 text-xs font-semibold text-primary-light">
                     {featuredContest.season}
@@ -161,7 +158,7 @@ export default function CuocThiPage() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted">
                       Tổng giá trị giải thưởng
                     </p>
-                    <p className="mt-1 text-2xl font-bold text-primary sm:text-3xl">
+                    <p className="mt-1 break-words text-xl font-bold text-primary sm:text-2xl">
                       {featuredContest.totalPrize}
                     </p>
                   </div>
@@ -194,9 +191,7 @@ export default function CuocThiPage() {
                       size="lg"
                       className="w-full"
                     >
-                      {featuredContest.status === "open"
-                        ? "Xem thể lệ & Đăng ký ngay"
-                        : "Xem chi tiết cuộc thi"}
+                      Xem thể lệ &amp; Đăng ký ngay
                       <ArrowRight className="h-4 w-4" />
                     </Button>
                   </div>
@@ -233,8 +228,11 @@ export default function CuocThiPage() {
         </div>
       </Section>
 
-      <Section id="danh-sach-cuoc-thi" className="pt-10">
-        <ContestCatalog contests={contests} />
+      <Section id="hoc-thuat" className="pt-10">
+        <ContestCatalog
+          contests={contests}
+          researchActivities={researchActivities}
+        />
       </Section>
     </div>
   );
