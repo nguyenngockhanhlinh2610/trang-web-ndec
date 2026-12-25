@@ -57,6 +57,22 @@ html.dark .text-primary-light {
   color: #eff6ff !important;
 }
 
+/* Trong chế độ tối, giữ đầu trang và chân trang tông sáng dịu để logo không bị chìm */
+html.dark header,
+html.dark footer {
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-primary-light: #eff6ff;
+  --color-primary-border: #bfdbfe;
+  --color-accent: #0284c7;
+
+  --color-surface: #e2e8f0;
+  --color-surface-muted: #f8fafc;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-border: #e2e8f0;
+}
+
 /* Thiết lập toàn bộ website hiển thị full-screen theo chiều rộng màn hình */
 header > div.max-w-6xl,
 footer > div.max-w-7xl,
