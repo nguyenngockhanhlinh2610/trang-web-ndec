@@ -67,127 +67,112 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
-      <div className="relative mx-auto flex h-16 w-full items-center justify-between gap-2 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+      <div className="relative mx-auto flex h-16 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+        {/* Trái: Logo CLB NDEC */}
         <Link
           href="/"
-          className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2 xl:gap-2.5"
+          className="flex shrink-0 items-center gap-2.5"
           aria-label="Trang chủ Câu lạc bộ Kinh tế số NDEC"
         >
-          <Image
-            src="/images/shared/logo-nttu.png"
-            alt="Logo Trường Đại học Nguyễn Tất Thành"
-            width={160}
-            height={48}
-            className="h-6 w-auto shrink-0 object-contain lg:h-8 xl:h-9"
-            priority
-          />
-          <Image
-            src="/images/shared/logo-fba.png"
-            alt="Logo Khoa Quản trị Kinh doanh - Trường Đại học Nguyễn Tất Thành"
-            width={140}
-            height={48}
-            className="h-6 w-auto shrink-0 object-contain lg:h-8 xl:h-9"
-            priority
-          />
           <Image
             src="/images/shared/logo-ndec.png"
             alt="Logo Câu lạc bộ Kinh tế số NDEC"
             width={64}
             height={64}
-            className="h-9 w-9 shrink-0 object-contain lg:h-12 lg:w-12 xl:h-14 xl:w-14"
+            className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
             priority
           />
+          <div className="flex flex-col leading-tight">
+            <span className="text-base font-bold tracking-tight text-ink sm:text-lg">
+              NDEC
+            </span>
+            <span className="hidden text-[11px] font-medium text-muted lg:block">
+              CLB Kinh tế số
+            </span>
+          </div>
         </Link>
 
-        {/* Cụm điều hướng + nút chuyển giao diện sáng/tối + nút menu di động */}
-        <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
-          {/* Menu máy tính (>= 768px): tinh gọn không biểu tượng trước chữ */}
-          <nav
-            className="hidden items-center gap-0.5 md:flex xl:gap-1"
-            aria-label="Điều hướng chính"
-          >
-            {mainLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`inline-flex items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors lg:px-2.5 lg:py-2 lg:text-[13px] xl:px-3 xl:text-sm ${
-                  isActive(item.href)
-                    ? "bg-primary-light font-semibold text-primary"
-                    : "text-muted hover:bg-surface-muted hover:text-ink"
+        {/* Giữa: Thanh điều hướng chính (desktop >= 768px) */}
+        <nav
+          className="hidden flex-1 items-center justify-center gap-0.5 md:flex lg:gap-1.5 xl:gap-2"
+          aria-label="Điều hướng chính"
+        >
+          {mainLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`inline-flex items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors lg:px-3 lg:py-2 lg:text-sm ${
+                isActive(item.href)
+                  ? "bg-primary-light font-semibold text-primary"
+                  : "text-muted hover:bg-surface-muted hover:text-ink"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+
+          {/* Menu xổ xuống: Gia nhập (Điều lệ CLB & Ứng tuyển) */}
+          <div ref={dropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setDropdownOpen((prev) => !prev)}
+              aria-haspopup="menu"
+              aria-expanded={dropdownOpen}
+              className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors lg:px-3 lg:py-2 lg:text-sm ${
+                isJoinActive
+                  ? "bg-primary-light font-semibold text-primary"
+                  : "text-muted hover:bg-surface-muted hover:text-ink"
+              }`}
+            >
+              <span>Gia nhập</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+                  dropdownOpen ? "rotate-180" : ""
                 }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {dropdownOpen && (
+              <div
+                role="menu"
+                aria-label="Menu Gia nhập"
+                className="absolute right-0 top-full z-50 mt-2 w-52 rounded-xl border border-border bg-surface p-1.5 shadow-lg"
               >
-                {item.label}
-              </Link>
-            ))}
+                {joinSubLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    role="menuitem"
+                    onClick={() => setDropdownOpen(false)}
+                    className={`block rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                      isActive(item.href)
+                        ? "bg-primary-light font-semibold text-primary"
+                        : "text-muted hover:bg-surface-muted hover:text-ink"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </nav>
 
-            {/* Menu xổ xuống: Gia nhập (Điều lệ CLB & Ứng tuyển) */}
-            <div ref={dropdownRef} className="relative">
-              <button
-                type="button"
-                onClick={() => setDropdownOpen((prev) => !prev)}
-                aria-haspopup="menu"
-                aria-expanded={dropdownOpen}
-                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors lg:px-2.5 lg:py-2 lg:text-[13px] xl:px-3 xl:text-sm ${
-                  isJoinActive
-                    ? "bg-primary-light font-semibold text-primary"
-                    : "text-muted hover:bg-surface-muted hover:text-ink"
-                }`}
-              >
-                <span>Gia nhập</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
-                    dropdownOpen ? "rotate-180" : ""
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
+        {/* Phải: Nút chuyển sáng/tối + Đăng nhập (desktop) / nút menu (mobile) */}
+        <div className="flex shrink-0 items-center gap-2 lg:gap-3">
+          <ThemeToggle />
 
-              {dropdownOpen && (
-                <div
-                  role="menu"
-                  aria-label="Menu Gia nhập"
-                  className="absolute right-0 top-full z-50 mt-2 w-52 rounded-xl border border-border bg-surface p-1.5 shadow-lg"
-                >
-                  {joinSubLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      role="menuitem"
-                      onClick={() => setDropdownOpen(false)}
-                      className={`block rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-                        isActive(item.href)
-                          ? "bg-primary-light font-semibold text-primary"
-                          : "text-muted hover:bg-surface-muted hover:text-ink"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Nút chuyển đổi chế độ sáng/tối — bản desktop nằm bên trái nút Đăng nhập */}
-            <div className="ml-1 hidden shrink-0 md:flex md:items-center lg:ml-1.5">
-              <ThemeToggle />
-            </div>
-            <div className="ml-1.5 shrink-0 lg:ml-2">
-              <Button
-                href="/dang-nhap"
-                size="sm"
-                className="whitespace-nowrap px-3 text-xs lg:px-3.5 lg:text-sm"
-              >
-                Đăng nhập
-              </Button>
-            </div>
-          </nav>
-
-          {/* Nút chuyển đổi sáng/tối trên điện thoại (< 768px) */}
-          <div className="flex items-center md:hidden">
-            <ThemeToggle />
+          <div className="hidden md:block">
+            <Button
+              href="/dang-nhap"
+              size="sm"
+              className="whitespace-nowrap px-3 text-xs lg:px-4 lg:text-sm"
+            >
+              Đăng nhập
+            </Button>
           </div>
 
-          {/* Nút 3 gạch chỉ hiển thị trên điện thoại (< 768px) */}
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}

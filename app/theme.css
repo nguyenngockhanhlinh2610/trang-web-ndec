@@ -58,15 +58,11 @@ html.dark .text-primary-light {
 }
 
 /* Trong chế độ tối, giữ nguyên màu nền cũ của đầu/chân trang,
-   chỉ giữ khung sáng bo tròn cho cụm logo để logo luôn sắc nét, không bị chìm */
-html.dark header > div > a[href="/"],
+   chỉ giữ khung sáng bo tròn cho logo NDEC để logo luôn sắc nét, không bị chìm */
+html.dark header img[src*="logo-ndec"],
 html.dark footer img[src*="logo-ndec"] {
   background-color: #f8fafc;
   border-radius: 0.625rem;
-  padding: 0.25rem 0.625rem;
-}
-
-html.dark footer img[src*="logo-ndec"] {
   padding: 0.25rem;
 }
 
