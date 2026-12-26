@@ -71,7 +71,7 @@ export function SiteHeader() {
         {/* Trái: Logo CLB NDEC */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2.5"
+          className="flex shrink-0 items-center"
           aria-label="Trang chủ Câu lạc bộ Kinh tế số NDEC"
         >
           <Image
@@ -79,17 +79,9 @@ export function SiteHeader() {
             alt="Logo Câu lạc bộ Kinh tế số NDEC"
             width={64}
             height={64}
-            className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
+            className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
             priority
           />
-          <div className="flex flex-col leading-tight">
-            <span className="text-base font-bold tracking-tight text-ink sm:text-lg">
-              NDEC
-            </span>
-            <span className="hidden text-[11px] font-medium text-muted lg:block">
-              CLB Kinh tế số
-            </span>
-          </div>
         </Link>
 
         {/* Giữa: Thanh điều hướng chính (desktop >= 768px) */}
