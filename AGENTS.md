@@ -5,15 +5,13 @@
 - Giao diện tiếng Việt, hiển thị tốt trên cả điện thoại và máy tính (Responsive).
 
 ## Tuyệt đối không
-- Không sửa: `package.json`, `package-lock.json`, `styles/`, `components/shared/`, các file cấu hình ở thư mục gốc.
-- Không tự ý cài thêm thư viện.
-- Không tạo hay sửa file `.env`.
-- Không push, không merge trực tiếp vào nhánh `main`.
+- Không tạo hay sửa file `.env` (chứa khóa bí mật/môi trường).
+- Không push, không merge trực tiếp vào nhánh `main` (mọi thay đổi phải đẩy lên nhánh riêng và tạo Pull Request để quản trị viên duyệt trước khi cập nhật lên hệ thống chính).
 
 ## Luôn luôn
-- Chỉ tạo và sửa file trong thư mục người dùng cho phép trong phiên làm việc.
-- Dùng component có sẵn trong `components/shared/` (Button, Card, Section...).
-- Dùng màu sắc và font chữ đã khai báo sẵn, không tự đặt mã màu mới.
+- Có thể chỉnh sửa bất kỳ trang, thư mục dùng chung (`components/shared/`, `styles/`), file cấu hình ở thư mục gốc hoặc cài thêm thư viện khi người dùng yêu cầu để hoàn thành công việc.
+- Khi có sửa file dùng chung (`components/shared/`, `styles/`, `package.json`, `package-lock.json` hoặc file cấu hình gốc), liệt kê rõ và ghi chú trong mô tả PR để quản trị viên dễ duyệt.
+- Ưu tiên dùng component có sẵn trong `components/shared/` (Button, Card, Section...), màu sắc và font chữ đã khai báo sẵn; chỉ tạo mới hoặc chỉnh sửa khi thật sự cần thiết cho yêu cầu.
 - Nếu cần component mới cho riêng trang đang làm, tạo trong thư mục `_components` bên trong thư mục trang đó.
 - Ảnh đặt trong `public/images/<tên-trang>/`, có chữ thay thế (`alt`) bằng tiếng Việt.
 - Trước khi kết thúc phiên, liệt kê rõ các file đã tạo hoặc đã sửa.
