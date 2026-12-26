@@ -79,7 +79,7 @@ export function SiteHeader() {
             alt="Logo Câu lạc bộ Kinh tế số NDEC"
             width={64}
             height={64}
-            className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
+            className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
             priority
           />
         </Link>

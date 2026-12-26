@@ -63,7 +63,7 @@ html.dark header img[src*="logo-ndec"],
 html.dark footer img[src*="logo-ndec"] {
   background-color: #f8fafc;
   border-radius: 0.625rem;
-  padding: 0.25rem;
+  padding: 0.125rem;
 }
 
 /* Thiết lập toàn bộ website hiển thị full-screen theo chiều rộng màn hình */
