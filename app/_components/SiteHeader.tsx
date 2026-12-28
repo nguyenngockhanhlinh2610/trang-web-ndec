@@ -14,7 +14,7 @@ const mainLinks = [
   { href: "/ve-nganh-kinh-te-so", label: "Ngành Kinh tế số" },
   { href: "/tin-tuc", label: "Tin tức" },
   { href: "/su-kien", label: "Sự kiện" },
-  { href: "/cuoc-thi", label: "Cuộc thi" },
+  { href: "/cuoc-thi", label: "Học Thuật" },
 ];
 
 const joinSubLinks = [
