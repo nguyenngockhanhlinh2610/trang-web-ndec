@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import {
   ArrowRight,
-  Award,
   Compass,
   Lightbulb,
   MapPin,
@@ -10,6 +9,8 @@ import {
   Users,
 } from "lucide-react";
 import { Badge, Button, Card, Section } from "@/components/shared";
+import { StatsStrip } from "@/app/(home)/_components/StatsStrip";
+import { LeadershipSection } from "./_components/LeadershipSection";
 
 export const metadata: Metadata = {
   title: "Giới thiệu",
@@ -38,30 +39,12 @@ const coreValues = [
   },
 ];
 
-const departments = [
-  {
-    name: "Ban Truyền thông",
-    description:
-      "Lên ý tưởng nội dung, thiết kế ấn phẩm, quản lý Fanpage và lan tỏa hình ảnh, thông tin hoạt động của CLB đến sinh viên.",
-  },
-  {
-    name: "Ban Sự kiện",
-    description:
-      "Lên kế hoạch, điều phối và tổ chức các buổi talkshow, workshop, cuộc thi học thuật và hoạt động gắn kết thành viên.",
-  },
-  {
-    name: "Ban Học thuật",
-    description:
-      "Nghiên cứu chuyên môn, xây dựng nội dung học tập, chia sẻ kiến thức về kinh tế số, AI, dữ liệu và hỗ trợ thí sinh dự thi.",
-  },
-];
-
 export default function GioiThieuPage() {
   return (
     <div className="min-h-screen bg-surface-muted">
       {/* Phần mở đầu */}
       <Section className="border-b border-primary-border/70 bg-gradient-to-b from-primary-light via-primary-light/50 to-surface-muted pt-14 pb-12">
-        <div className="max-w-3xl">
+        <div className="max-w-5xl">
           <Badge>Về chúng tôi</Badge>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-5xl">
             Câu lạc bộ Kinh tế số (NDEC)
@@ -134,26 +117,11 @@ export default function GioiThieuPage() {
         </div>
       </Section>
 
-      {/* Cơ cấu 3 Ban chuyên môn */}
-      <Section
-        title="Cơ cấu 3 Ban chuyên môn"
-        subtitle="Mỗi ban là một mảnh ghép quan trọng tạo nên sức mạnh tập thể của CLB NDEC."
-        className="bg-surface"
-      >
-        <div className="grid gap-6 md:grid-cols-3">
-          {departments.map((dept) => (
-            <Card key={dept.name} hoverable>
-              <div className="flex items-center gap-2.5">
-                <Award className="h-5 w-5 text-primary" />
-                <h3 className="text-lg font-semibold text-ink">{dept.name}</h3>
-              </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                {dept.description}
-              </p>
-            </Card>
-          ))}
-        </div>
-      </Section>
+      {/* Ban Cố vấn & Điều hành NDEC */}
+      <LeadershipSection />
+
+      {/* Cơ cấu 3 Ban chuyên môn (đồng bộ thông tin và tương tác như trang chủ) */}
+      <StatsStrip />
 
       {/* Thông tin chung & Kêu gọi tham gia */}
       <Section>

@@ -1,0 +1,113 @@
+html.dark {
+  color-scheme: dark;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #60a5fa;
+  --color-primary-light: #1e293b;
+  --color-primary-border: #1e40af;
+  --color-accent: #38bdf8;
+
+  --color-surface: #0f172a;
+  --color-surface-muted: #020617;
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-border: #1e293b;
+}
+
+html.dark body {
+  background-color: var(--color-surface-muted);
+  color: var(--color-ink);
+}
+
+html.dark .bg-white {
+  background-color: var(--color-surface) !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-gray-50 {
+  background-color: var(--color-surface-muted) !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-gray-900 {
+  color: var(--color-ink) !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-gray-600 {
+  color: var(--color-muted) !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-gray-200 {
+  border-color: var(--color-border) !important;
+}
+
+html.dark .bg-ink {
+  background-color: #020617 !important;
+  --color-ink: #0f172a;
+}
+
+html.dark .\!bg-ink\/60 {
+  --color-ink: #0f172a;
+}
+
+html.dark .text-primary-light {
+  color: #eff6ff !important;
+}
+
+/* Trong chế độ tối, giữ nguyên màu nền cũ của đầu/chân trang,
+   chỉ giữ khung sáng bo tròn cho logo NDEC để logo luôn sắc nét, không bị chìm */
+html.dark header img[src*="logo-ndec"],
+html.dark footer img[src*="logo-ndec"] {
+  background-color: #f8fafc;
+  border-radius: 0.625rem;
+  padding: 0.125rem;
+}
+
+/* Thiết lập toàn bộ website hiển thị full-screen theo chiều rộng màn hình */
+header > div.max-w-6xl,
+footer > div.max-w-7xl,
+section > div.max-w-6xl {
+  max-width: 100% !important;
+  width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  header > div.max-w-6xl,
+  footer > div.max-w-7xl,
+  section > div.max-w-6xl {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  header > div.max-w-6xl,
+  footer > div.max-w-7xl,
+  section > div.max-w-6xl {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  header > div.max-w-6xl,
+  footer > div.max-w-7xl,
+  section > div.max-w-6xl {
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  header > div.max-w-6xl,
+  footer > div.max-w-7xl,
+  section > div.max-w-6xl {
+    padding-left: 4.5rem;
+    padding-right: 4.5rem;
+  }
+}

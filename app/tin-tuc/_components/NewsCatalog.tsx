@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { PenSquare, Search, X } from "lucide-react";
 import { Button, Card } from "@/components/shared";
 import {
   NEWS_CATEGORIES,
@@ -14,9 +14,10 @@ type CategoryFilter = "all" | NewsCategory;
 
 interface NewsCatalogProps {
   posts: NewsPost[];
+  postHref?: string;
 }
 
-export function NewsCatalog({ posts }: NewsCatalogProps) {
+export function NewsCatalog({ posts, postHref = "#tao-bai-viet" }: NewsCatalogProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<CategoryFilter>("all");
   const [query, setQuery] = useState("");
@@ -115,16 +116,22 @@ export function NewsCatalog({ posts }: NewsCatalogProps) {
         </div>
       </div>
 
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-primary-border/60 pb-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-primary-border/60 pb-3">
         <div className="flex items-center gap-3">
           <span className="h-6 w-1 rounded-full bg-primary" />
           <h2 className="text-xl font-bold text-ink sm:text-2xl">
             {selectedCategory === "all" ? "Tất cả tin tức" : selectedCategory}
           </h2>
         </div>
-        <p className="text-sm text-muted">
-          Hiển thị {filteredPosts.length} bài viết
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-sm text-muted">
+            Hiển thị {filteredPosts.length} bài viết
+          </p>
+          <Button href={postHref} size="sm">
+            <PenSquare className="h-4 w-4" />
+            Đăng bài viết
+          </Button>
+        </div>
       </div>
 
       {filteredPosts.length > 0 ? (

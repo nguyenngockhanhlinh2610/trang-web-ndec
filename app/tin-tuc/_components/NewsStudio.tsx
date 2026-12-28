@@ -16,9 +16,13 @@ import { NEWS_CATEGORIES, type NewsCategory } from "@/content/posts";
 
 interface NewsStudioProps {
   envConfigured: boolean;
+  hideAdminHeader?: boolean;
 }
 
-export function NewsStudio({ envConfigured }: NewsStudioProps) {
+export function NewsStudio({
+  envConfigured,
+  hideAdminHeader = false,
+}: NewsStudioProps) {
   const router = useRouter();
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState<NewsCategory>("Hoạt động CLB");
@@ -165,15 +169,17 @@ export function NewsStudio({ envConfigured }: NewsStudioProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary-border bg-surface px-5 py-3.5 shadow-xs">
-        <p className="text-sm font-medium text-ink">
-          Đang đăng nhập với quyền <span className="font-bold text-primary">Admin CLB NDEC</span>
-        </p>
-        <Button type="button" variant="outline" size="sm" onClick={handleLogout}>
-          <LogOut className="h-4 w-4" />
-          Đăng xuất Admin
-        </Button>
-      </div>
+      {!hideAdminHeader && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary-border bg-surface px-5 py-3.5 shadow-xs">
+          <p className="text-sm font-medium text-ink">
+            Đang đăng nhập với quyền <span className="font-bold text-primary">Admin CLB NDEC</span>
+          </p>
+          <Button type="button" variant="outline" size="sm" onClick={handleLogout}>
+            <LogOut className="h-4 w-4" />
+            Đăng xuất Admin
+          </Button>
+        </div>
+      )}
 
       <div className="grid gap-8 lg:grid-cols-12">
       <div className="lg:col-span-7">

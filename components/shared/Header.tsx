@@ -46,17 +46,33 @@ export function Header() {
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-2.5 text-sm font-bold tracking-tight text-ink sm:text-base"
+          className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3"
+          aria-label="Trang chủ Câu lạc bộ Kinh tế số NDEC"
         >
           <Image
-            src="/images/shared/logo-ndec.png"
-            alt="Logo NDEC - CÂU LẠC BỘ KINH TẾ SỐ"
-            width={44}
-            height={44}
-            className="h-10 w-10 shrink-0 object-contain"
+            src="/images/shared/logo-nttu.png"
+            alt="Logo Trường Đại học Nguyễn Tất Thành"
+            width={160}
+            height={48}
+            className="h-7 w-auto shrink-0 object-contain sm:h-9"
             priority
           />
-          <span className="truncate">NDEC - CÂU LẠC BỘ KINH TẾ SỐ</span>
+          <Image
+            src="/images/shared/logo-fba.png"
+            alt="Logo Khoa Quản trị Kinh doanh - Trường Đại học Nguyễn Tất Thành"
+            width={140}
+            height={48}
+            className="h-7 w-auto shrink-0 object-contain sm:h-9"
+            priority
+          />
+          <Image
+            src="/images/shared/logo-ndec.png"
+            alt="Logo Câu lạc bộ Kinh tế số NDEC"
+            width={64}
+            height={64}
+            className="h-12 w-12 shrink-0 object-contain sm:h-16 sm:w-16"
+            priority
+          />
         </Link>
 
         <div className="flex items-center gap-2">
