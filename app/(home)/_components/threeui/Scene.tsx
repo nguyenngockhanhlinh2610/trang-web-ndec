@@ -257,6 +257,11 @@ export function Scene() {
     useState<CharacterWaveGroup>("executive");
   const [selectedProfile, setSelectedProfile] =
     useState<MemberFacebookProfile | null>(null);
+  const [bioExpanded, setBioExpanded] = useState(false);
+
+  useEffect(() => {
+    setBioExpanded(false);
+  }, [selectedProfile]);
 
   const handleSelectProfile = (payload: CharacterProfilePayload) => {
     const matched =
@@ -364,7 +369,7 @@ export function Scene() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-border bg-surface shadow-2xl"
           >
             {/* Ảnh bìa (Cover) theo nhận diện NDEC */}
             <div className="relative flex h-36 flex-col items-center justify-center overflow-hidden bg-ink sm:h-40">
@@ -444,9 +449,24 @@ export function Scene() {
                 <p className="mt-1 text-sm font-semibold text-primary">
                   {selectedProfile.role}
                 </p>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                <p
+                  className={`mt-2.5 text-sm leading-relaxed text-muted ${
+                    selectedProfile.bio.length > 160 && !bioExpanded
+                      ? "line-clamp-3"
+                      : ""
+                  }`}
+                >
                   {selectedProfile.bio}
                 </p>
+                {selectedProfile.bio.length > 160 && (
+                  <button
+                    type="button"
+                    onClick={() => setBioExpanded((prev) => !prev)}
+                    className="mt-1 cursor-pointer text-xs font-semibold text-primary transition-colors hover:text-primary-hover"
+                  >
+                    {bioExpanded ? "Thu gọn" : "Xem thêm →"}
+                  </button>
+                )}
               </div>
 
               {/* Khung "Giới thiệu" phong cách Facebook */}
