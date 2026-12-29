@@ -14,7 +14,14 @@ const mainLinks = [
   { href: "/ve-nganh-kinh-te-so", label: "Ngành Kinh tế số" },
   { href: "/tin-tuc", label: "Tin tức" },
   { href: "/su-kien", label: "Sự kiện" },
-  { href: "/cuoc-thi", label: "Cuộc thi" },
+];
+
+const academicSubLinks = [
+  { href: "/cuoc-thi#cuoc-thi-du-an", label: "Cuộc thi - Dự án" },
+  {
+    href: "/cuoc-thi#nghien-cuu-khoa-hoc",
+    label: "Hoạt động Nghiên cứu Khoa học",
+  },
 ];
 
 const joinSubLinks = [
@@ -25,18 +32,30 @@ const joinSubLinks = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [academicDropdownOpen, setAcademicDropdownOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileAcademicOpen, setMobileAcademicOpen] = useState(false);
   const [mobileGroupOpen, setMobileGroupOpen] = useState(false);
+  const academicDropdownRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => {
+    const baseHref = href.split("#")[0];
+    return baseHref === "/" ? pathname === "/" : pathname.startsWith(baseHref);
+  };
 
+  const isAcademicActive = pathname.startsWith("/cuoc-thi");
   const isJoinActive = joinSubLinks.some((item) => isActive(item.href));
 
   // Đóng dropdown desktop khi bấm ra ngoài hoặc nhấn phím Escape
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
+      if (
+        academicDropdownRef.current &&
+        !academicDropdownRef.current.contains(event.target as Node)
+      ) {
+        setAcademicDropdownOpen(false);
+      }
       if (
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target as Node)
@@ -47,6 +66,7 @@ export function SiteHeader() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        setAcademicDropdownOpen(false);
         setDropdownOpen(false);
       }
     };
@@ -61,6 +81,7 @@ export function SiteHeader() {
 
   // Tự đóng menu khi chuyển trang
   useEffect(() => {
+    setAcademicDropdownOpen(false);
     setDropdownOpen(false);
     setMenuOpen(false);
   }, [pathname]);
@@ -103,11 +124,60 @@ export function SiteHeader() {
             </Link>
           ))}
 
+          {/* Menu xổ xuống: Học Thuật (Cuộc thi - Dự án & Hoạt động NCKH) */}
+          <div ref={academicDropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setAcademicDropdownOpen((prev) => !prev);
+                setDropdownOpen(false);
+              }}
+              aria-haspopup="menu"
+              aria-expanded={academicDropdownOpen}
+              className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors lg:px-3 lg:py-2 lg:text-sm ${
+                isAcademicActive
+                  ? "bg-primary-light font-semibold text-primary"
+                  : "text-muted hover:bg-surface-muted hover:text-ink"
+              }`}
+            >
+              <span>Học Thuật</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+                  academicDropdownOpen ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {academicDropdownOpen && (
+              <div
+                role="menu"
+                aria-label="Menu Học Thuật"
+                className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-border bg-surface p-1.5 shadow-lg"
+              >
+                {academicSubLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    role="menuitem"
+                    onClick={() => setAcademicDropdownOpen(false)}
+                    className="block rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface-muted hover:text-ink"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
           {/* Menu xổ xuống: Gia nhập (Điều lệ CLB & Ứng tuyển) */}
           <div ref={dropdownRef} className="relative">
             <button
               type="button"
-              onClick={() => setDropdownOpen((prev) => !prev)}
+              onClick={() => {
+                setDropdownOpen((prev) => !prev);
+                setAcademicDropdownOpen(false);
+              }}
               aria-haspopup="menu"
               aria-expanded={dropdownOpen}
               className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors lg:px-3 lg:py-2 lg:text-sm ${
@@ -195,6 +265,42 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
+
+            {/* Nhóm xổ xuống trên mobile: Học Thuật */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileAcademicOpen((prev) => !prev)}
+                aria-expanded={mobileAcademicOpen}
+                className={`flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left text-sm font-medium ${
+                  isAcademicActive
+                    ? "bg-primary-light font-semibold text-primary"
+                    : "text-muted hover:bg-surface-muted hover:text-ink"
+                }`}
+              >
+                <span>Học Thuật</span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                    mobileAcademicOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+              {mobileAcademicOpen && (
+                <div className="mt-1 flex flex-col gap-1 pl-4">
+                  {academicSubLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center rounded-xl px-4 py-2 text-sm font-medium text-muted hover:bg-surface-muted hover:text-ink"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {/* Nhóm xổ xuống trên mobile: Gia nhập */}
             <div>

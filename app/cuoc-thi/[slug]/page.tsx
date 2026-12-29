@@ -98,7 +98,7 @@ export default async function ContestDetailPage({
         <div className="mb-6">
           <Button href="/cuoc-thi" variant="ghost" size="sm" className="-ml-3">
             <ArrowLeft className="h-4 w-4" />
-            Quay lại danh sách cuộc thi
+            Quay lại trang Học thuật
           </Button>
         </div>
 

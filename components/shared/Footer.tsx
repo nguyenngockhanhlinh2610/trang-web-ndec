@@ -9,7 +9,7 @@ const quickLinks = [
   { href: "/gioi-thieu", label: "Giới thiệu" },
   { href: "/tin-tuc", label: "Tin tức" },
   { href: "/su-kien", label: "Sự kiện" },
-  { href: "/cuoc-thi", label: "Cuộc thi" },
+  { href: "/cuoc-thi", label: "Học Thuật" },
   { href: "/ung-tuyen", label: "Ứng tuyển thành viên" },
   { href: "/dieu-le-clb", label: "Điều lệ CLB" },
   { href: "/ve-nganh-kinh-te-so", label: "Về ngành Kinh tế số" },

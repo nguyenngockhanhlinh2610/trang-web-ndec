@@ -301,8 +301,72 @@ export const CLUB_CONTESTS: ClubContest[] = [
   },
 ];
 
+export interface ResearchActivity {
+  id: string;
+  title: string;
+  category: string;
+  status: ContestStatus;
+  timeline: string;
+  target: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+}
+
+export const RESEARCH_ACTIVITIES: ResearchActivity[] = [
+  {
+    id: "nhom-nckh-sinh-vien-kinh-te-so",
+    title: "Nhóm Nghiên cứu Khoa học Sinh viên Kinh tế Số (NDEC Research)",
+    category: "Đề tài NCKH",
+    status: "open",
+    timeline: "Năm học 2026 – 2027",
+    target: "Sinh viên NTTU yêu thích nghiên cứu",
+    location: "Khoa QTKD & Ngành Kinh tế số – NTTU",
+    summary:
+      "Kết nối sinh viên thành lập nhóm thực hiện đề tài nghiên cứu khoa học cấp Khoa, cấp Trường và hướng tới các hội thảo học thuật.",
+    highlights: [
+      "Ghép nhóm nghiên cứu theo chủ đề kinh tế số, AI, thương mại điện tử và tài chính số.",
+      "Kết nối giảng viên hướng dẫn chuyên môn từ Ngành Kinh tế số – NTTU.",
+    ],
+  },
+  {
+    id: "seminar-phuong-phap-nghien-cuu-du-lieu",
+    title: "Chuỗi Seminar: Phương pháp Nghiên cứu & Phân tích Dữ liệu Kinh tế Số",
+    category: "Seminar Học thuật",
+    status: "upcoming",
+    timeline: "Định kỳ theo học kỳ",
+    target: "Thành viên CLB NDEC & Sinh viên toàn trường",
+    location: "Cơ sở 331 Đỗ Mười (An Phú Đông), NTTU",
+    summary:
+      "Trang bị kỹ năng tìm tài liệu khoa học, thiết kế bảng hỏi, xử lý dữ liệu định lượng và trình bày báo cáo nghiên cứu chuẩn học thuật.",
+    highlights: [
+      "Hướng dẫn cấu trúc bài nghiên cứu khoa học và cách trích dẫn chuẩn.",
+      "Thực hành xử lý số liệu phục vụ đề tài NCKH và khóa luận tốt nghiệp.",
+    ],
+  },
+  {
+    id: "hoi-thao-sinh-vien-nghien-cuu-khoa-hoc",
+    title: "Đồng hành Hội nghị Sinh viên Nghiên cứu Khoa học NTTU",
+    category: "Hội nghị Khoa học",
+    status: "ended",
+    timeline: "Tổng kết năm học",
+    target: "Các nhóm đề tài sinh viên Ngành Kinh tế số",
+    location: "Trường Đại học Nguyễn Tất Thành (NTTU)",
+    summary:
+      "Hỗ trợ truyền thông, rà soát hình thức trình bày poster/slide và cổ vũ các nhóm đề tài sinh viên Ngành Kinh tế số tham gia báo cáo.",
+    highlights: [
+      "Lan tỏa tinh thần nghiên cứu khoa học trong cộng đồng sinh viên Kinh tế số.",
+      "Lưu trữ và chia sẻ kinh nghiệm từ các đề tài đã bảo vệ thành công.",
+    ],
+  },
+];
+
 export function getAllContests(): ClubContest[] {
   return CLUB_CONTESTS;
+}
+
+export function getAllResearchActivities(): ResearchActivity[] {
+  return RESEARCH_ACTIVITIES;
 }
 
 export function getContestBySlug(slug: string): ClubContest | undefined {

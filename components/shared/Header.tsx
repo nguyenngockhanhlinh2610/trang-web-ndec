@@ -24,7 +24,7 @@ const navLinks = [
   { href: "/gioi-thieu", label: "Giới thiệu", icon: Info },
   { href: "/tin-tuc", label: "Tin tức", icon: Newspaper },
   { href: "/su-kien", label: "Sự kiện", icon: CalendarDays },
-  { href: "/cuoc-thi", label: "Cuộc thi", icon: Trophy },
+  { href: "/cuoc-thi", label: "Học Thuật", icon: Trophy },
 ];
 
 const drawerLinks = [
