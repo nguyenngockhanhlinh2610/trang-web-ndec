@@ -15,6 +15,7 @@ export interface DepartmentMember {
   gender?: string;
   email?: string;
   avatar?: string;
+  bio?: string;
 }
 
 export interface ClubDepartment {
@@ -64,18 +65,24 @@ export const CLUB_LEADERSHIP_OVERVIEW: ClubLeadershipOverview = {
       role: "Phó Trưởng Khoa • Tiến sĩ",
       cohort: "Khoa QTKD, Trường Đại học Nguyễn Tất Thành",
       email: "bvthoi@ntt.edu.vn",
+      avatar: "/images/gioi-thieu/bui-van-thoi.jpg",
+      bio: "TS. Bùi Văn Thời hiện là Phó Trưởng Khoa Quản trị Kinh doanh tại Trường Đại học Nguyễn Tất Thành (NTTU), TP. Hồ Chí Minh. Ông nhận bằng Tiến sĩ (2022) chuyên ngành Quản trị Kinh doanh tại Trường Đại học Kinh tế TP. Hồ Chí Minh (UEH).\n\nTrước khi chuyển sang lĩnh vực giảng dạy và quản lý giáo dục từ năm 2011, ông có hơn 15 năm kinh nghiệm thực tiễn trong lĩnh vực kinh doanh và điều hành, từng giữ các vị trí quản lý cấp cao như Giám đốc Kinh doanh tại Tập đoàn Nhựa Đông Á và Trưởng Chi nhánh VIFON Cần Thơ (Công ty CP Kỹ nghệ Thực phẩm Việt Nam).\n\nTrong hoạt động học thuật, TS. Bùi Văn Thời tập trung nghiên cứu chuyên sâu về vốn xã hội doanh nghiệp, đổi mới sáng tạo sản phẩm, quản trị nguồn nhân lực, phát triển bền vững và trải nghiệm sinh viên. Ông là chủ nhiệm của nhiều đề tài nghiên cứu khoa học cấp trường và tác giả của hàng chục bài báo khoa học công bố trên các tạp chí chuyên ngành uy tín trong nước và quốc tế.",
     },
     {
       name: "ThS. Trần Thanh Tùng",
       role: "Phó Trưởng Bộ môn Kinh tế số • Thạc sĩ",
       cohort: "Khoa QTKD, Trường Đại học Nguyễn Tất Thành",
       email: "tran.tung@ntt.edu.vn",
+      avatar: "/images/gioi-thieu/tran-thanh-tung.jpg",
+      bio: "ThS. Trần Thanh Tùng hiện là Phó Trưởng Bộ môn Kinh tế số kiêm Giảng viên cơ hữu tại Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành (NTTU), TP. Hồ Chí Minh. Ông tốt nghiệp Thạc sĩ Quản trị Kinh doanh (MBA) và Cử nhân Quản trị Kinh doanh tại Đại học Kinh tế TP. Hồ Chí Minh (UEH).\n\nTrước khi gắn bó toàn thời gian với giảng dạy và nghiên cứu học thuật, ông có gần 10 năm kinh nghiệm thực tiễn ở vị trí trưởng nhóm/chuyên viên cao cấp về Digital Marketing tại các tập đoàn đa quốc gia và doanh nghiệp công nghệ hàng đầu như KPMG Vietnam, Chailease International Leasing, VeXeRe và Prime Group.\n\nTại NTTU, ông phụ trách thiết kế chương trình đào tạo ngành Kinh tế số và tham gia công tác đảm bảo chất lượng, kiểm định chương trình đào tạo đại học (theo Thông tư 04 & 17 của Bộ GD&ĐT và chuẩn đối sánh UPM). Đồng thời, ông là Nhà sáng lập & Quản trị viên VNEconomics — nền tảng giáo dục mở về Kinh tế số, Blockchain, Trí tuệ nhân tạo và Nghiên cứu khoa học.",
     },
     {
       name: "Nguyễn Minh Phú",
       role: "Trưởng Ban Hoạt động • Cử nhân",
       cohort: "Chi hội Blockchain TP. HCM",
       email: "phunm@hcmba.vn",
+      avatar: "/images/gioi-thieu/nguyen-minh-phu.png",
+      bio: "Trưởng ban Hoạt động HCMC Blockchain Association",
     },
     {
       name: "Đỗ Anh Việt",
@@ -88,11 +95,15 @@ export const CLUB_LEADERSHIP_OVERVIEW: ClubLeadershipOverview = {
       role: "Chuyên gia đào tạo Công nghệ số • Kỹ sư",
       cohort: "Cardano Vietnam Community",
       email: "nguyenminhsang1508@gmail.com",
+      avatar: "/images/gioi-thieu/nguyen-minh-sang.jpeg",
+      bio: "- Đồng sáng lập – Viet Cardano Community (Co-founder): Tham gia định hướng, xây dựng và phát triển cộng đồng Cardano tại Việt Nam; kết nối các nhà phát triển, sinh viên, doanh nghiệp và các thành viên trong hệ sinh thái; thúc đẩy phổ cập kiến thức và ứng dụng công nghệ blockchain.\n\n- Cố vấn dự án khởi nghiệp Blockchain (Blockchain Startup Advisor): Tư vấn và hỗ trợ các dự án khởi nghiệp trong lĩnh vực blockchain về định hướng phát triển, chiến lược tiếp cận thị trường và xây dựng, phát triển cộng đồng.\n\n- Diễn giả – Giáo dục Blockchain (Public Speaking & Blockchain Education): Diễn giả tại các hội thảo chuyên đề và chương trình UniTour tại các trường đại học; chia sẻ kiến thức về Blockchain, Web3 và hệ sinh thái Cardano, góp phần nâng cao nhận thức và thúc đẩy sự quan tâm của sinh viên đối với công nghệ blockchain.\n\n- Giảng viên đào tạo – Cardano SEA Hackathon 2026 (Trainer): Tham gia đào tạo, hướng dẫn và chia sẻ kiến thức chuyên môn, hỗ trợ các hoạt động phát triển năng lực cho cộng đồng lập trình viên trong hệ sinh thái Cardano.",
     },
     {
       name: "Đỗ Đức Châu",
       role: "Giám Đốc • Cử nhân",
       cohort: "Công Ty TNHH Giải Pháp Công Nghệ Tre Việt",
+      avatar: "/images/gioi-thieu/do-duc-chau.jpeg",
+      bio: "Giám đốc – Công ty TNHH Giải pháp Công nghệ Tre Việt (BBO Tech / BamBoo Team)\n\nTôi là Đỗ Đức Châu, một người làm công nghệ và điều hành doanh nghiệp tại TP. Hồ Chí Minh. Hiện tôi giữ vai trò Giám đốc tại Công ty TNHH Giải pháp Công nghệ Tre Việt, hoạt động dưới thương hiệu BBO Tech và BamBoo Team.\n\nCùng đội ngũ của mình, tôi tập trung xây dựng các giải pháp thực tế giúp doanh nghiệp vận hành hiệu quả hơn trên môi trường số: từ thiết kế website (studio.bbotech.vn), mô hình Tech as a Service (store.bbotech.vn), công cụ khai thác dữ liệu kinh doanh, cho đến tự động hóa quy trình bằng AI.\n\nSong song với mảng phần mềm và dịch vụ doanh nghiệp, tôi cũng tham gia phát triển hệ sinh thái blockchain tại Việt Nam — đặc biệt trong cộng đồng Cardano và World Mobile — thông qua việc vận hành stake pool [BBO], xây dựng các công cụ giám sát on-chain, cũng như đồng hành tổ chức các buổi chia sẻ kỹ thuật và kết nối cộng đồng.\n\nMục tiêu của tôi là biến những công nghệ phức tạp thành công cụ dễ dùng, tạo ra giá trị thật cho khách hàng và cộng đồng.",
     },
     {
       name: "Bùi Văn Hưng",
@@ -103,11 +114,15 @@ export const CLUB_LEADERSHIP_OVERVIEW: ClubLeadershipOverview = {
       name: "Mai Thanh Nhã",
       role: "Giám Đốc • Cử nhân",
       cohort: "Công ty TNHH OLYM3",
+      avatar: "/images/gioi-thieu/mai-thanh-nha.jpeg",
+      bio: "Ông Mai Thanh Nhã hiện là Giám đốc Công ty TNHH OLYM3, Đại sứ Cộng đồng và Chuyên gia Phát triển tại Chainlink Labs.\n\nVới hơn 17 năm kinh nghiệm trong lĩnh vực Công nghệ phần mềm, cùng kinh nghiệm thực tiễn về AI, Blockchain và Web3, ông có nhiều đóng góp trong phát triển công nghệ, kết nối cộng đồng lập trình viên trong nước và quốc tế, đào tạo và hỗ trợ các thế hệ nhà phát triển trẻ.\n\nÔng đặc biệt quan tâm đến ứng dụng AI Agent, các hệ thống AI tự động và khả năng kết hợp AI với Blockchain trong giáo dục, tài chính và doanh nghiệp.",
     },
     {
       name: "Bùi Quang Minh",
       role: "Ambassador Leader • Cử nhân",
       cohort: "Midnight Network",
+      avatar: "/images/gioi-thieu/bui-quang-minh.jpeg",
+      bio: "Cardano Stakepool Operator • Midnight Ambassador Lead • Catalyst MR • Software Dev",
     },
   ],
   executives: [

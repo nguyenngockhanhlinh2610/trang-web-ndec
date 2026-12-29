@@ -38,11 +38,12 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     department: "Phó Trưởng Khoa Quản trị Kinh doanh",
     unit: "Khoa QTKD, Trường Đại học Nguyễn Tất Thành",
     email: "bvthoi@ntt.edu.vn",
-    bio: "Đồng hành định hướng chiến lược phát triển, bảo trợ học thuật và kết nối nguồn lực cho CLB Kinh tế Số NDEC.",
+    avatar: "/images/gioi-thieu/bui-van-thoi.jpg",
+    bio: "TS. Bùi Văn Thời hiện là Phó Trưởng Khoa Quản trị Kinh doanh tại Trường Đại học Nguyễn Tất Thành (NTTU), TP. Hồ Chí Minh. Ông nhận bằng Tiến sĩ (2022) chuyên ngành Quản trị Kinh doanh tại Trường Đại học Kinh tế TP. Hồ Chí Minh (UEH). Trước khi chuyển sang lĩnh vực giảng dạy và quản lý giáo dục từ năm 2011, ông có hơn 15 năm kinh nghiệm thực tiễn ở các vị trí quản lý cấp cao như Giám đốc Kinh doanh tại Tập đoàn Nhựa Đông Á và Trưởng Chi nhánh VIFON Cần Thơ.",
     highlights: [
-      "Định hướng chiến lược và bảo trợ chuyên môn cho hoạt động của CLB",
-      "Kết nối Khoa Quản trị Kinh doanh, Nhà trường và mạng lưới chuyên gia",
-      "Cố vấn phát triển các chương trình học thuật quy mô lớn cho sinh viên",
+      "Nghiên cứu chuyên sâu về vốn xã hội doanh nghiệp, đổi mới sáng tạo sản phẩm, nhân lực và phát triển bền vững",
+      "Chủ nhiệm nhiều đề tài nghiên cứu khoa học cấp trường và tác giả hàng chục bài báo khoa học uy tín",
+      "Cố vấn chiến lược và bảo trợ học thuật cho các hoạt động quy mô lớn của CLB NDEC",
     ],
   },
   {
@@ -52,11 +53,12 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     department: "Phó Trưởng Bộ môn Kinh tế số",
     unit: "Khoa QTKD, Trường Đại học Nguyễn Tất Thành",
     email: "tran.tung@ntt.edu.vn",
-    bio: "Đồng hành định hướng học thuật, cố vấn chuyên môn và kết nối mạng lưới nghiên cứu kinh tế số cho CLB NDEC.",
+    avatar: "/images/gioi-thieu/tran-thanh-tung.jpg",
+    bio: "ThS. Trần Thanh Tùng hiện là Phó Trưởng Bộ môn Kinh tế số kiêm Giảng viên cơ hữu tại Khoa QTKD, Trường Đại học Nguyễn Tất Thành (NTTU). Tốt nghiệp MBA tại UEH, ông có gần 10 năm kinh nghiệm Digital Marketing tại KPMG Vietnam, Chailease International Leasing, VeXeRe và Prime Group, đồng thời là Nhà sáng lập VNEconomics.",
     highlights: [
-      "Định hướng nội dung chuyên môn về kinh tế số và chuyển đổi số cho CLB",
-      "Cố vấn đề tài nghiên cứu khoa học, cuộc thi học thuật và dự án sinh viên",
-      "Kết nối giảng viên, chuyên gia ngành và đối tác doanh nghiệp cùng NDEC",
+      "Phụ trách thiết kế và đảm bảo chất lượng, kiểm định chương trình đào tạo ngành Kinh tế số tại NTTU",
+      "Nhà sáng lập & Quản trị viên VNEconomics — nền tảng giáo dục mở về Kinh tế số, Blockchain, AI & NCKH",
+      "Cố vấn học thuật, đề tài nghiên cứu khoa học và các cuộc thi chuyên môn cho sinh viên NDEC",
     ],
   },
   {
@@ -66,7 +68,8 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     department: "Trưởng Ban Hoạt động Chi hội Blockchain TP. HCM",
     unit: "Chi hội Blockchain TP. HCM",
     email: "phunm@hcmba.vn",
-    bio: "Cố vấn kết nối hệ sinh thái Web3, Blockchain và các chương trình cộng đồng công nghệ cho sinh viên NDEC.",
+    avatar: "/images/gioi-thieu/nguyen-minh-phu.png",
+    bio: "Trưởng ban Hoạt động HCMC Blockchain Association.",
     highlights: [
       "Cố vấn tổ chức các chương trình tọa đàm công nghệ và Onchain Campus",
       "Kết nối mạng lưới chuyên gia, cộng đồng Blockchain TP. HCM (HBA)",
@@ -94,11 +97,12 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     department: "Chuyên gia đào tạo Công nghệ số",
     unit: "Cardano Vietnam Community",
     email: "nguyenminhsang1508@gmail.com",
-    bio: "Chuyên gia đào tạo công nghệ số, đồng hành chia sẻ kiến thức công nghệ nền tảng và đổi mới sáng tạo cùng NDEC.",
+    avatar: "/images/gioi-thieu/nguyen-minh-sang.jpeg",
+    bio: "Đồng sáng lập Viet Cardano Community, Cố vấn dự án khởi nghiệp Blockchain, Diễn giả Giáo dục Blockchain và Giảng viên đào tạo Cardano SEA Hackathon 2026.",
     highlights: [
-      "Cố vấn nội dung đào tạo về công nghệ số và ứng dụng thực tế",
-      "Đồng hành hướng dẫn sinh viên tiếp cận các hệ sinh thái công nghệ mới",
-      "Hỗ trợ chuyên môn cho các buổi workshop và cuộc thi công nghệ",
+      "Đồng sáng lập – Viet Cardano Community (Co-founder), kết nối sinh viên, developer và doanh nghiệp",
+      "Cố vấn chiến lược tiếp cận thị trường và cộng đồng cho dự án khởi nghiệp Blockchain",
+      "Diễn giả UniTour & Giảng viên đào tạo tại Cardano SEA Hackathon 2026",
     ],
   },
   {
@@ -107,11 +111,12 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     badgeText: "Ban Cố vấn",
     department: "Giám Đốc",
     unit: "Công Ty TNHH Giải Pháp Công Nghệ Tre Việt",
-    bio: "Cố vấn định hướng giải pháp công nghệ, chuyển đổi số doanh nghiệp và kỹ năng triển khai dự án thực tế.",
+    avatar: "/images/gioi-thieu/do-duc-chau.jpeg",
+    bio: "Giám đốc Công ty TNHH Giải pháp Công nghệ Tre Việt (BBO Tech / BamBoo Team), tập trung xây dựng website, mô hình Tech as a Service, công cụ dữ liệu kinh doanh, tự động hóa AI và phát triển hệ sinh thái blockchain tại Việt Nam.",
     highlights: [
-      "Cố vấn góc nhìn doanh nghiệp về giải pháp công nghệ và chuyển đổi số",
-      "Góp ý hoàn thiện sản phẩm, mô hình dự án cho các đội thi sinh viên",
-      "Mở rộng cơ hội kết nối doanh nghiệp công nghệ với CLB NDEC",
+      "Triển khai giải pháp số cho doanh nghiệp (studio.bbotech.vn, store.bbotech.vn), dữ liệu & tự động hóa AI",
+      "Vận hành stake pool [BBO] và công cụ giám sát on-chain trong cộng đồng Cardano & World Mobile",
+      "Đồng hành tổ chức các buổi chia sẻ kỹ thuật và kết nối cộng đồng công nghệ",
     ],
   },
   {
@@ -133,11 +138,12 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     badgeText: "Ban Cố vấn",
     department: "Giám Đốc",
     unit: "Công ty TNHH OLYM3",
-    bio: "Cố vấn phát triển cộng đồng công nghệ, Web3 và hỗ trợ các sáng kiến đổi mới sáng tạo của sinh viên.",
+    avatar: "/images/gioi-thieu/mai-thanh-nha.jpeg",
+    bio: "Giám đốc Công ty TNHH OLYM3, Đại sứ Cộng đồng và Chuyên gia Phát triển tại Chainlink Labs với hơn 17 năm kinh nghiệm Công nghệ phần mềm, AI, Blockchain và Web3.",
     highlights: [
-      "Cố vấn xây dựng các sân chơi công nghệ và hackathon cho sinh viên",
-      "Kết nối nguồn lực mentor và cộng đồng công nghệ OLYM3",
-      "Định hướng phát triển kỹ năng hội nhập trong ngành kinh tế số",
+      "Hơn 17 năm kinh nghiệm phần mềm, thực tiễn về AI, Blockchain và Web3",
+      "Chuyên sâu về AI Agent, hệ thống AI tự động và kết hợp AI với Blockchain",
+      "Đào tạo, kết nối và hỗ trợ thế hệ nhà phát triển trẻ trong nước và quốc tế",
     ],
   },
   {
@@ -146,7 +152,8 @@ const NDEC_MEMBER_PROFILES: MemberFacebookProfile[] = [
     badgeText: "Ban Cố vấn",
     department: "Ambassador Leader",
     unit: "Midnight Network",
-    bio: "Cố vấn mở rộng kết nối cộng đồng công nghệ quốc tế và nâng cao năng lực ngoại ngữ – chuyên môn số.",
+    avatar: "/images/gioi-thieu/bui-quang-minh.jpeg",
+    bio: "Cardano Stakepool Operator • Midnight Ambassador Lead • Catalyst MR • Software Dev.",
     highlights: [
       "Chia sẻ kinh nghiệm phát triển cộng đồng đại sứ công nghệ",
       "Cố vấn chuyên đề về bảo mật dữ liệu và ứng dụng công nghệ mới",
@@ -250,6 +257,11 @@ export function Scene() {
     useState<CharacterWaveGroup>("executive");
   const [selectedProfile, setSelectedProfile] =
     useState<MemberFacebookProfile | null>(null);
+  const [bioExpanded, setBioExpanded] = useState(false);
+
+  useEffect(() => {
+    setBioExpanded(false);
+  }, [selectedProfile]);
 
   const handleSelectProfile = (payload: CharacterProfilePayload) => {
     const matched =
@@ -357,7 +369,7 @@ export function Scene() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-border bg-surface shadow-2xl"
           >
             {/* Ảnh bìa (Cover) theo nhận diện NDEC */}
             <div className="relative flex h-36 flex-col items-center justify-center overflow-hidden bg-ink sm:h-40">
@@ -437,9 +449,24 @@ export function Scene() {
                 <p className="mt-1 text-sm font-semibold text-primary">
                   {selectedProfile.role}
                 </p>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                <p
+                  className={`mt-2.5 text-sm leading-relaxed text-muted ${
+                    selectedProfile.bio.length > 160 && !bioExpanded
+                      ? "line-clamp-3"
+                      : ""
+                  }`}
+                >
                   {selectedProfile.bio}
                 </p>
+                {selectedProfile.bio.length > 160 && (
+                  <button
+                    type="button"
+                    onClick={() => setBioExpanded((prev) => !prev)}
+                    className="mt-1 cursor-pointer text-xs font-semibold text-primary transition-colors hover:text-primary-hover"
+                  >
+                    {bioExpanded ? "Thu gọn" : "Xem thêm →"}
+                  </button>
+                )}
               </div>
 
               {/* Khung "Giới thiệu" phong cách Facebook */}

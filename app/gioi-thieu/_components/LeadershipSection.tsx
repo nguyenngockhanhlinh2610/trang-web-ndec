@@ -16,6 +16,7 @@ function getInitials(name: string): string {
 
 export function LeadershipSection() {
   const [leadershipOpen, setLeadershipOpen] = useState(false);
+  const [expandedAdvisor, setExpandedAdvisor] = useState<string | null>(null);
 
   return (
     <Section
@@ -173,35 +174,83 @@ export function LeadershipSection() {
 
           {/* Ban Cố vấn */}
           <div className="mt-6">
-            <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+            <h4 className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
               <ShieldCheck className="h-4 w-4 text-accent" aria-hidden="true" />
-              Ban Cố vấn ({CLUB_LEADERSHIP_OVERVIEW.advisors.length})
+              <span>
+                Ban Cố vấn ({CLUB_LEADERSHIP_OVERVIEW.advisors.length}) — Nhiệm
+                kỳ 1, năm học 2025 - 2026
+              </span>
             </h4>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {CLUB_LEADERSHIP_OVERVIEW.advisors.map((member) => (
-                <div
-                  key={member.name}
-                  className="flex items-center gap-3 rounded-xl border border-border bg-surface-muted p-3.5"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">
-                    {getInitials(member.name)}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-ink">
-                      {member.name}
-                    </p>
-                    <p className="truncate text-xs font-medium text-primary">
-                      {member.role}
-                    </p>
-                    <p className="truncate text-xs text-muted">{member.cohort}</p>
-                    {member.email && (
-                      <p className="truncate text-[11px] text-accent">
-                        {member.email}
-                      </p>
+            <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {CLUB_LEADERSHIP_OVERVIEW.advisors.map((member) => {
+                const isExpanded = expandedAdvisor === member.name;
+                const hasLongBio = Boolean(member.bio && member.bio.length > 160);
+
+                return (
+                  <div
+                    key={member.name}
+                    className="flex flex-col rounded-xl border border-border bg-surface-muted p-4"
+                  >
+                    <div className="flex items-start gap-3.5">
+                      {member.avatar ? (
+                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-primary-border bg-surface">
+                          <img
+                            src={member.avatar}
+                            alt={`Chân dung ${member.name}`}
+                            className="h-full w-full object-cover object-top"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          aria-label={`Chưa có hình ảnh của ${member.name}`}
+                          className="h-14 w-14 shrink-0 rounded-full border border-dashed border-border bg-surface"
+                        />
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-bold text-ink">
+                          {member.name}
+                        </p>
+                        <p className="mt-0.5 text-xs font-medium text-primary">
+                          {member.role}
+                        </p>
+                        <p className="mt-0.5 text-xs text-muted">
+                          {member.cohort}
+                        </p>
+                        {member.email && (
+                          <p className="mt-0.5 truncate text-[11px] text-accent">
+                            {member.email}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {member.bio && (
+                      <div className="mt-3 border-t border-border/70 pt-3">
+                        <p
+                          className={`whitespace-pre-line text-xs leading-relaxed text-muted ${
+                            hasLongBio && !isExpanded ? "line-clamp-4" : ""
+                          }`}
+                        >
+                          {member.bio}
+                        </p>
+                        {hasLongBio && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedAdvisor((prev) =>
+                                prev === member.name ? null : member.name
+                              )
+                            }
+                            className="mt-1.5 cursor-pointer text-xs font-semibold text-primary transition-colors hover:text-primary-hover"
+                          >
+                            {isExpanded ? "Thu gọn" : "Xem thêm →"}
+                          </button>
+                        )}
+                      </div>
                     )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
